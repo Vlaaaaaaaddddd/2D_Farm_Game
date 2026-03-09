@@ -1,7 +1,10 @@
 # player.py
 from config import *
 
+
 class Player:
+    """Класс игрока с инвентарём и крафтом."""
+    
     def __init__(self, x, y):
         self.x = x
         self.y = y
@@ -14,34 +17,34 @@ class Player:
         }
 
     def move(self, dx, dy, world):
+        """Перемещение игрока с проверкой границ и коллизий."""
         new_x = self.x + dx
         new_y = self.y + dy
-        
-        # Проверка границ
+
         if not (0 <= new_x < world.cols and 0 <= new_y < world.rows):
             return
-        
-        # Проверка коллизий (камень)
+
         if world.get_cell(new_x, new_y) == STONE:
             return
-            
+
         self.x = new_x
         self.y = new_y
 
     def can_afford(self, recipe):
-        return self.wood >= recipe["cost_wood"] and self.seeds >= recipe["cost_seeds"]
+        """Проверка достаточности ресурсов для крафта."""
+        return (self.wood >= recipe["cost_wood"] and 
+                self.seeds >= recipe["cost_seeds"])
 
     def craft(self, recipe):
+        """Создание предмета. Возвращает (успех, сообщение)."""
         if not self.can_afford(recipe):
             return False, "Не хватает ресурсов!"
 
         item_key = recipe["key"]
-        
-        # Особая проверка для инструментов (нельзя создать дважды)
-        if item_key == "hoe" and self.tools["hoe"]:
+
+        if item_key == "hoe" and self.tools.get("hoe"):
             return False, "У вас уже есть мотыга!"
 
-        # Списание и выдача
         self.wood -= recipe["cost_wood"]
         self.seeds -= recipe["cost_seeds"]
 
@@ -49,5 +52,5 @@ class Player:
             self.tools["hoe"] = True
         else:
             self.tools[item_key] += 1
-            
+
         return True, f"Скрафчено: {recipe['name']}"
