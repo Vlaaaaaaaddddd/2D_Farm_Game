@@ -11,6 +11,7 @@ from world import World
 from player import Player
 from interface import Renderer, CraftMenu, ShopMenu
 from input_handler import InputHandler
+from events import EventManager
 
 
 class Game:
@@ -32,6 +33,7 @@ class Game:
         self.renderer = Renderer(self.screen)
         self.craft_menu = CraftMenu(self.renderer)
         self.shop_menu = ShopMenu(self.renderer)
+        self.event_manager = EventManager()
 
         # Обработчик ввода
         self.input_handler = InputHandler(
@@ -40,6 +42,7 @@ class Game:
             craft_menu=self.craft_menu,
             shop_menu=self.shop_menu,
             on_state_change=self._set_state,
+            event_manager=self.event_manager,
         )
 
         # Состояние
@@ -92,11 +95,15 @@ class Game:
 
         self.world.random_spawn(RANDOM_TREE_CHANCE)
 
+        # Очистка старых событий
+        self.event_manager.clear_old()
+
     def _draw(self) -> None:
         """Отрисовка."""
         self.renderer.draw_world(self.world)
         self.renderer.draw_player(self.player)
         self.renderer.draw_hud(self.player)
+        self.renderer.draw_events(self.event_manager)
 
         if self.state == GameState.CRAFT:
             self.craft_menu.draw(self.player)
