@@ -1,0 +1,104 @@
+"""Основной класс игры."""
+from __future__ import annotations
+import pygame
+
+from enums import (
+    GameState, FPS, WIDTH, HEIGHT,
+    FOREST_SPREAD_INTERVAL, FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
+    SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME,
+)
+from world import World
+from player import Player
+from interface import Renderer, CraftMenu, ShopMenu
+from input_handler import InputHandler
+
+
+class Game:
+    """Основной класс игры, управляющий циклом и состояниями."""
+
+    def __init__(self):
+        pygame.init()
+        pygame.mixer.init()
+
+        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        pygame.display.set_caption("Sberma Farm")
+        self.clock = pygame.time.Clock()
+
+        self._load_music()
+
+        # Игровые объекты
+        self.world = World()
+        self.player = Player(5, 5)
+        self.renderer = Renderer(self.screen)
+        self.craft_menu = CraftMenu(self.renderer)
+        self.shop_menu = ShopMenu(self.renderer)
+
+        # Обработчик ввода
+        self.input_handler = InputHandler(
+            player=self.player,
+            world=self.world,
+            craft_menu=self.craft_menu,
+            shop_menu=self.shop_menu,
+            on_state_change=self._set_state,
+        )
+
+        # Состояние
+        self.state = GameState.GAME
+        self.running = True
+        self.tick = 0
+
+    def _load_music(self) -> None:
+        """Загрузить фоновую музыку."""
+        try:
+            pygame.mixer.music.load(f"{SOUND_DIR}/{BGMUSIC_FILE}")
+            pygame.mixer.music.play(-1)
+            pygame.mixer.music.set_volume(BGMUSIC_VOLUME)
+        except pygame.error as e:
+            print(f"Не удалось загрузить музыку: {e}")
+
+    def _set_state(self, state: GameState) -> None:
+        """Установить состояние игры."""
+        self.state = state
+
+    def run(self) -> None:
+        """Запустить игровой цикл."""
+        while self.running:
+            self.clock.tick(FPS)
+            self.tick += 1
+
+            self._handle_events()
+            self._update()
+            self._draw()
+
+            pygame.display.flip()
+
+        pygame.quit()
+
+    def _handle_events(self) -> None:
+        """Обработка событий."""
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                self.running = False
+                return
+
+            self.input_handler.handle_event(event, self.state)
+
+    def _update(self) -> None:
+        """Обновление игрового мира."""
+        self.world.update_plants()
+
+        if self.tick % FOREST_SPREAD_INTERVAL == 0:
+            self.world.spread_forest(FOREST_SPREAD_CHANCE)
+
+        self.world.random_spawn(RANDOM_TREE_CHANCE)
+
+    def _draw(self) -> None:
+        """Отрисовка."""
+        self.renderer.draw_world(self.world)
+        self.renderer.draw_player(self.player)
+        self.renderer.draw_hud(self.player)
+
+        if self.state == GameState.CRAFT:
+            self.craft_menu.draw(self.player)
+        elif self.state == GameState.SHOP:
+            self.shop_menu.draw(self.player)
