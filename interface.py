@@ -112,7 +112,7 @@ class Renderer:
 
     def draw_hud(self, player: Player) -> None:
         """Отрисовка HUD."""
-        text = f"{player.get_inventory_str()} | TAB - меню"
+        text = f"{player.inventory.get_inventory_str()} | TAB - меню"
         text_surf = self.font.render(text, True, COLORS['TEXT'])
         padding = 5
 
@@ -211,7 +211,7 @@ class CraftMenu(Menu):
             self.move_selection(-1, len(self.recipes))
         elif event.key == pygame.K_SPACE:
             recipe = self.get_selected_recipe()
-            return player.craft(recipe)
+            return player.inventory.craft(recipe)
         return None
 
     def get_selected_recipe(self) -> CraftRecipe:
@@ -231,12 +231,12 @@ class CraftMenu(Menu):
         )
         screen.blit(hint, (self.x + 80, self.y + self.height - 30))
 
-    def _draw_recipe(self, recipe: CraftRecipe, index: int, 
+    def _draw_recipe(self, recipe: CraftRecipe, index: int,
                      player: Player, screen: pygame.Surface) -> None:
         """Отрисовка рецепта."""
         is_selected = index == self.selected_index
-        has_item = player.tools.get(recipe.key, False)
-        can_craft = recipe.can_craft(player.wood, player.seeds, bool(has_item))
+        has_item = player.inventory.tools.get(recipe.key, False)
+        can_craft = recipe.can_craft(player.inventory.wood, player.inventory.seeds, bool(has_item))
 
         if is_selected:
             color = COLORS['SELECTION'] if can_craft else COLORS['ERROR']
@@ -273,9 +273,9 @@ class ShopMenu(Menu):
         elif event.key == pygame.K_SPACE:
             item = self.get_selected_item()
             if item.is_buyable():
-                return player.buy_item(item)
+                return player.inventory.buy_item(item)
             else:
-                return player.sell_resource(item)
+                return player.inventory.sell_resource(item)
         return None
 
     def get_selected_item(self) -> ShopItem:
@@ -290,7 +290,7 @@ class ShopMenu(Menu):
 
         # Баланс
         balance = self.renderer.menu_font.render(
-            f"Монеты: {player.coins}", True, COLORS['BALANCE']
+            f"Монеты: {player.inventory.coins}", True, COLORS['BALANCE']
         )
         screen.blit(balance, (self.x + 140, self.y + 55))
 
@@ -302,21 +302,21 @@ class ShopMenu(Menu):
         )
         screen.blit(hint, (self.x + 80, self.y + self.height - 30))
 
-    def _draw_item(self, item: ShopItem, index: int, 
+    def _draw_item(self, item: ShopItem, index: int,
                    player: Player, screen: pygame.Surface) -> None:
         """Отрисовка товара."""
         is_selected = index == self.selected_index
         can_afford = True
 
         if item.is_buyable():
-            can_afford = player.coins >= item.cost
-            if item.resource == "hoe" and player.has_hoe:
+            can_afford = player.inventory.coins >= item.cost
+            if item.resource == "hoe" and player.inventory.has_hoe:
                 can_afford = False
         elif item.is_sellable():
             if item.resource == "wood":
-                can_afford = player.wood >= item.amount
+                can_afford = player.inventory.wood >= item.amount
             elif item.resource == "seeds":
-                can_afford = player.seeds >= item.amount
+                can_afford = player.inventory.seeds >= item.amount
 
         if is_selected:
             color = COLORS['SELECTION'] if can_afford else COLORS['ERROR']
