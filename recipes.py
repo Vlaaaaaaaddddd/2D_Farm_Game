@@ -35,15 +35,30 @@ class ShopItem:
     def is_sellable(self) -> bool:
         return self.item_type == "sell"
 
+@dataclass
+class BuildRecipe:
+    """Рецепт строительства."""
+    name: str
+    cost_wood: int
+    cost_seeds: int
+    cell_type: CellType  # какой тип клетки создаётся
 
-# === РЕЦЕПТЫ КРАФТА ===
+@dataclass
+class PlantRecipe:
+    """Рецепт посадки."""
+    name: str
+    cost_seeds: int
+    cell_type: CellType
+
+
+# КРАФТЫ
 CRAFT_RECIPES = [
     CraftRecipe(name="Мотыга", cost_wood=3, cost_seeds=0, key="hoe"),
     CraftRecipe(name="Супер-семя", cost_wood=0, cost_seeds=5, key="super_seed"),
     CraftRecipe(name="Забор", cost_wood=2, cost_seeds=0, key="fence"),
 ]
 
-# === ТОВАРЫ МАГАЗИНА ===
+# ТОВАРЫ В МАГАЗИНЕ
 SHOP_ITEMS = [
     ShopItem(name="Семена (3 шт)", item_type="buy", resource="seeds", amount=3, cost=5),
     ShopItem(name="Дерево (2 шт)", item_type="buy", resource="wood", amount=2, cost=8),
@@ -51,3 +66,13 @@ SHOP_ITEMS = [
     ShopItem(name="Продать дерево (1 шт)", item_type="sell", resource="wood", amount=1, price=3),
     ShopItem(name="Продать семена (1 шт)", item_type="sell", resource="seeds", amount=1, price=2),
 ]
+
+# СТРОИТЕЛЬСТВА
+BUILD_RECIPES = {
+    CellType.FARM_PLOT: BuildRecipe(name="Грядка", cost_wood=2, cost_seeds=0, cell_type=CellType.FARM_PLOT),
+}
+
+# ПОСАДКИ
+PLANT_RECIPES = {
+    CellType.TREE: PlantRecipe(name="Дерево", cost_seeds=1, cell_type=CellType.TREE),
+}

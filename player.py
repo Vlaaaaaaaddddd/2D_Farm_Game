@@ -2,7 +2,7 @@
 from __future__ import annotations
 from typing import Tuple, Optional, TYPE_CHECKING
 from enums import CellType
-from recipes import CraftRecipe, ShopItem
+from recipes import CraftRecipe, ShopItem, BUILD_RECIPES, PLANT_RECIPES
 
 if TYPE_CHECKING:
     from world import World
@@ -78,27 +78,32 @@ class Player:
     def dig_plot(self, world: World) -> Tuple[bool, str]:
         """Вскопать грядку. Возвращает (успех, сообщение)."""
         cell = world.get_cell(self.x, self.y)
+        recipe = BUILD_RECIPES[CellType.FARM_PLOT]
         if cell != CellType.EMPTY:
             return False, "Место не подходит для грядки"
 
         if not self.has_hoe:
             return False, "Нужна мотыга (TAB - крафт)"
 
+        if self.wood < recipe.cost_wood:
+            return False, f"Недостаточно дерева (нужно {recipe.cost_wood})"
+
         world.set_cell(self.x, self.y, CellType.FARM_PLOT)
-        return True, "Грядка вскопана!"
+        self.wood -= recipe.cost_wood
+        return True, f"{recipe.name} построена!"
 
     def plant_seed(self, world: World) -> Tuple[bool, str]:
         """Посадить семя. Возвращает (успех, сообщение)."""
         cell = world.get_cell(self.x, self.y)
         if cell != CellType.FARM_PLOT:
             return False, "Сажать можно только в грядку"
-
-        if self.seeds <= 0:
+        recipe = PLANT_RECIPES[CellType.TREE]
+        if self.seeds < recipe.cost_seeds:
             return False, "Нет семян"
 
         world.set_cell(self.x, self.y, CellType.STAGE_1)
         world.set_plant_age(self.x, self.y, 0)
-        self.seeds -= 1
+        self.seeds -= recipe.cost_seeds
         return True, "Семя посажено"
 
     def craft(self, recipe: CraftRecipe) -> Tuple[bool, str]:
