@@ -21,29 +21,34 @@ class Inventory:
     def has_hoe(self) -> bool:
         return bool(self.tools.get("hoe"))
 
-    def _modify_resource(self, resource: str, amount: int, add: bool = True) -> Tuple[bool, str]:
-        """
-        Изменить количество ресурса.
-        
-        Args:
-            resource: Тип ресурса ("wood", "seeds", "coins")
-            amount: Количество
-            add: True — добавить, False — убрать
-            
-        Returns:
-            (успех, сообщение)
-        """
-        current = getattr(self, resource, None)
-        if current is None:
-            return False, f"Неизвестный ресурс: {resource}"
-        
-        if not add and current < amount:
-            return False, f"Недостаточно {resource}"
-        
-        if add:
-            setattr(self, resource, current + amount)
+    def _add_resources(self, resource: str, amount: int) -> bool:
+        """Добавить ресурс. Возвращает False если ресурс неизвестен."""
+        if resource == "wood":
+            self.wood += amount
+        elif resource == "seeds":
+            self.seeds += amount
+        elif resource == "coins":
+            self.coins += amount
         else:
-            setattr(self, resource, current - amount)
+            return False
+        return True
+
+    def _remove_resources(self, resource: str, amount: int) -> Tuple[bool, str]:
+        """Убрать ресурс. Возвращает (успех, сообщение)."""
+        if resource == "wood":
+            if self.wood < amount:
+                return False, "Недостаточно дерева"
+            self.wood -= amount
+        elif resource == "seeds":
+            if self.seeds < amount:
+                return False, "Недостаточно семян"
+            self.seeds -= amount
+        elif resource == "coins":
+            if self.coins < amount:
+                return False, "Недостаточно монет"
+            self.coins -= amount
+        else:
+            return False, f"Неизвестный ресурс: {resource}"
         
         return True, ""
 
@@ -80,9 +85,7 @@ class Inventory:
         self.coins -= item.cost
 
         if item.resource in ("wood", "seeds"):
-            success, msg = self._modify_resource(item.resource, item.amount, add=True)
-            if not success:
-                return False, msg
+            self._add_resources(item.resource, item.amount)
         elif item.resource == "hoe":
             self.tools["hoe"] = True
 
@@ -96,16 +99,11 @@ class Inventory:
         if item.resource not in ("wood", "seeds"):
             return False, "Неизвестный ресурс"
 
-        # Проверка количества
-        current = getattr(self, item.resource, 0)
-        if current < item.amount:
-            return False, f"Недостаточно {item.resource}"
-
-        # Списываем ресурс и добавляем монеты
-        success, msg = self._modify_resource(item.resource, item.amount, add=False)
+        # Проверка и списание ресурса
+        success, msg = self._remove_resources(item.resource, item.amount)
         if not success:
             return False, msg
-        
+
         self.coins += item.price
         return True, f"Продано: {item.amount} {item.resource} за {item.price} монет"
 

@@ -56,6 +56,22 @@ class Renderer:
     HUD_PADDING = 5
     HUD_BG_COLOR = (0, 0, 0)
 
+    # Маппинг типов клеток к текстурам объектов
+    OBJECT_TEXTURES = {
+        CellType.TREE: 'tree',
+        CellType.STONE: 'stone',
+        CellType.STAGE_1: 'stage1',
+        CellType.STAGE_2: 'stage2',
+        CellType.STAGE_3: 'stage3',
+        CellType.PLANTED: 'tree',
+    }
+
+    # Типы клеток, которые используют текстуру грядки
+    FARM_CELLS = frozenset({
+        CellType.FARM_PLOT, CellType.STAGE_1, CellType.STAGE_2,
+        CellType.STAGE_3, CellType.PLANTED
+    })
+
     def __init__(self, screen: pygame.Surface):
         self.screen = screen
         self.font = pygame.font.SysFont(None, 24)
@@ -86,8 +102,7 @@ class Renderer:
         if cell == CellType.EMPTY:
             if grass:
                 self.screen.blit(grass, rect)
-        elif cell in (CellType.FARM_PLOT, CellType.STAGE_1, CellType.STAGE_2, 
-                      CellType.STAGE_3, CellType.PLANTED):
+        elif cell in self.FARM_CELLS:
             if farm:
                 self.screen.blit(farm, rect)
         elif grass:
@@ -95,24 +110,11 @@ class Renderer:
 
     def _draw_object(self, cell: CellType, rect: pygame.Rect) -> None:
         """Отрисовка объекта клетки."""
-        tree = self.textures.get('tree')
-        stone = self.textures.get('stone')
-        stage1 = self.textures.get('stage1')
-        stage2 = self.textures.get('stage2')
-        stage3 = self.textures.get('stage3')
-
-        if cell == CellType.TREE and tree:
-            self.screen.blit(tree, rect)
-        elif cell == CellType.STONE and stone:
-            self.screen.blit(stone, rect)
-        elif cell == CellType.STAGE_1 and stage1:
-            self.screen.blit(stage1, rect)
-        elif cell == CellType.STAGE_2 and stage2:
-            self.screen.blit(stage2, rect)
-        elif cell == CellType.STAGE_3 and stage3:
-            self.screen.blit(stage3, rect)
-        elif cell == CellType.PLANTED and tree:
-            self.screen.blit(tree, rect)
+        texture_name = self.OBJECT_TEXTURES.get(cell)
+        if texture_name:
+            texture = self.textures.get(texture_name)
+            if texture:
+                self.screen.blit(texture, rect)
 
     def draw_player(self, player: Player) -> None:
         """Отрисовка игрока."""
@@ -169,6 +171,15 @@ class Renderer:
 class Menu:
     """Базовый класс меню."""
 
+    # Константы позиционирования
+    WINDOW_BORDER_WIDTH = 3
+    TITLE_Y_OFFSET = 20
+    HINT_Y_OFFSET = 30
+    HINT_X_OFFSET = 80
+    ITEM_X_OFFSET = 40
+    ITEM_Y_OFFSET = 40
+    ITEM_Y_START = 80
+
     def __init__(self, renderer: Renderer, width: int, height: int, title: str):
         self.renderer = renderer
         self.width = width
@@ -192,17 +203,17 @@ class Menu:
     def _draw_window(self) -> None:
         """Отрисовка окна меню."""
         screen = self.renderer.screen
-        pygame.draw.rect(screen, COLORS['MENU_BG'], 
+        pygame.draw.rect(screen, COLORS['MENU_BG'],
                         (self.x, self.y, self.width, self.height))
-        pygame.draw.rect(screen, COLORS['MENU_BORDER'], 
-                        (self.x, self.y, self.width, self.height), 3)
+        pygame.draw.rect(screen, COLORS['MENU_BORDER'],
+                        (self.x, self.y, self.width, self.height), self.WINDOW_BORDER_WIDTH)
 
         # Заголовок
         title_surf = self.renderer.title_font.render(
             self.title, True, COLORS['TEXT']
         )
         title_x = self.x + (self.width - title_surf.get_width()) // 2
-        screen.blit(title_surf, (title_x, self.y + 20))
+        screen.blit(title_surf, (title_x, self.y + self.TITLE_Y_OFFSET))
 
 
 class CraftMenu(Menu):
@@ -238,7 +249,7 @@ class CraftMenu(Menu):
         hint = self.renderer.hint_font.render(
             "SPACE - создать | TAB - выход", True, (150, 150, 150)
         )
-        screen.blit(hint, (self.x + 80, self.y + self.height - 30))
+        screen.blit(hint, (self.x + self.HINT_X_OFFSET, self.y + self.height - self.HINT_Y_OFFSET))
 
     def _draw_recipe(self, recipe: CraftRecipe, index: int,
                      player: Player, screen: pygame.Surface) -> None:
@@ -263,11 +274,15 @@ class CraftMenu(Menu):
 
         text = f"{prefix}{recipe.name} ({cost_str})"
         text_surf = self.renderer.menu_font.render(text, True, color)
-        screen.blit(text_surf, (self.x + 40, self.y + 80 + index * 40))
+        screen.blit(text_surf, (self.x + self.ITEM_X_OFFSET, self.y + self.ITEM_Y_START + index * self.ITEM_Y_OFFSET))
 
 
 class ShopMenu(Menu):
     """Меню магазина."""
+
+    BALANCE_X_OFFSET = 140
+    BALANCE_Y_OFFSET = 55
+    SHOP_ITEM_Y_START = 100
 
     def __init__(self, renderer: Renderer):
         super().__init__(renderer, width=450, height=350, title="МАГАЗИН")
@@ -301,7 +316,7 @@ class ShopMenu(Menu):
         balance = self.renderer.menu_font.render(
             f"Монеты: {player.inventory.coins}", True, COLORS['BALANCE']
         )
-        screen.blit(balance, (self.x + 140, self.y + 55))
+        screen.blit(balance, (self.x + self.BALANCE_X_OFFSET, self.y + self.BALANCE_Y_OFFSET))
 
         for i, item in enumerate(self.items):
             self._draw_item(item, i, player, screen)
@@ -309,7 +324,7 @@ class ShopMenu(Menu):
         hint = self.renderer.hint_font.render(
             "SPACE - купить/продать | TAB - выход", True, (150, 150, 150)
         )
-        screen.blit(hint, (self.x + 80, self.y + self.height - 30))
+        screen.blit(hint, (self.x + self.HINT_X_OFFSET, self.y + self.height - self.HINT_Y_OFFSET))
 
     def _draw_item(self, item: ShopItem, index: int,
                    player: Player, screen: pygame.Surface) -> None:
@@ -341,4 +356,4 @@ class ShopMenu(Menu):
 
         text = f"{prefix}{item.name} ({cost_str})"
         text_surf = self.renderer.menu_font.render(text, True, color)
-        screen.blit(text_surf, (self.x + 40, self.y + 100 + index * 40))
+        screen.blit(text_surf, (self.x + self.ITEM_X_OFFSET, self.y + self.SHOP_ITEM_Y_START + index * self.ITEM_Y_OFFSET))
