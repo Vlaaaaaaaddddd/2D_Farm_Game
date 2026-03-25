@@ -1,5 +1,6 @@
 """Класс игрока."""
 from __future__ import annotations
+import random
 from typing import Tuple, Optional, TYPE_CHECKING
 from game.core.enums import CellType
 from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES
@@ -46,7 +47,6 @@ class Player:
         world.set_cell(self.x, self.y, CellType.EMPTY)
         self.inventory.wood += 1
 
-        import random
         if random.random() < 0.5:
             self.inventory.seeds += 1
             return True, "Срублено дерево + найдены семена!"
@@ -58,18 +58,17 @@ class Player:
         if cell not in (CellType.PLANTED, CellType.STAGE_3):
             return False, "Здесь нечего собирать"
 
-        import random
         age = world.get_plant_age(self.x, self.y)
         if age < world.GROWTH_TIME:
             return False, "Растение ещё не созрело"
 
         world.set_cell(self.x, self.y, CellType.FARM_PLOT)
         world.reset_plant_age(self.x, self.y)
-        
+
         self.inventory.wood += 1
         harvested = random.randint(1, 3)
         self.inventory.seeds += harvested
-        
+
         if harvested > 1:
             return True, f"Собрано {harvested} семян и 1 дерево"
         return True, f"Собрано {harvested} семя и 1 дерево"

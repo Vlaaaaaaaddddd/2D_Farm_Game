@@ -1,6 +1,6 @@
 """Обработчик ввода игрока."""
 from __future__ import annotations
-from typing import Callable
+from typing import Callable, Optional, Tuple
 import pygame
 
 from game.core.enums import GameState, CellType
@@ -28,6 +28,12 @@ class InputHandler:
         self.shop_menu = shop_menu
         self.on_state_change = on_state_change
         self.event_manager = event_manager
+
+    def _add_event_from_result(self, result: Optional[Tuple[bool, str]]) -> None:
+        """Добавить событие по результату действия."""
+        if result:
+            event_type = "success" if result[0] else "error"
+            self.event_manager.add(result[1], event_type)
 
     def handle_event(self, event: pygame.event.Event, state: GameState) -> None:
         """
@@ -71,16 +77,14 @@ class InputHandler:
             self.player.move(0, 1, self.world)
 
         # Действия
-        elif event.key == pygame.K_SPACE:
-            self._action_primary()
         elif event.key == pygame.K_b:
             result = self.player.dig_plot(self.world)
-            event_type = "success" if result[0] else "error"
-            self.event_manager.add(result[1], event_type)
+            self._add_event_from_result(result)
         elif event.key == pygame.K_s:
             result = self.player.plant_seed(self.world)
-            event_type = "success" if result[0] else "error"
-            self.event_manager.add(result[1], event_type)
+            self._add_event_from_result(result)
+        elif event.key == pygame.K_SPACE:
+            self._action_primary()
 
     def _action_primary(self) -> None:
         """Основное действие (SPACE)."""
@@ -88,23 +92,17 @@ class InputHandler:
 
         if cell == CellType.TREE:
             result = self.player.chop_tree(self.world)
-            event_type = "success" if result[0] else "error"
-            self.event_manager.add(result[1], event_type)
+            self._add_event_from_result(result)
         elif cell in (CellType.PLANTED, CellType.STAGE_3):
             result = self.player.harvest_crop(self.world)
-            event_type = "success" if result[0] else "error"
-            self.event_manager.add(result[1], event_type)
+            self._add_event_from_result(result)
 
     def _handle_craft_input(self, event: pygame.event.Event) -> None:
         """Ввод в меню крафта."""
         result = self.craft_menu.handle_input(event, self.player)
-        if result:
-            event_type = "success" if result[0] else "error"
-            self.event_manager.add(result[1], event_type)
+        self._add_event_from_result(result)
 
     def _handle_shop_input(self, event: pygame.event.Event) -> None:
         """Ввод в меню магазина."""
         result = self.shop_menu.handle_input(event, self.player)
-        if result:
-            event_type = "success" if result[0] else "error"
-            self.event_manager.add(result[1], event_type)
+        self._add_event_from_result(result)
