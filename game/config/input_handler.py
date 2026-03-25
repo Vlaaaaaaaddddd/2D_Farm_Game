@@ -3,11 +3,11 @@ from __future__ import annotations
 from typing import Callable
 import pygame
 
-from enums import GameState, CellType
-from player import Player
-from world import World
-from interface import CraftMenu, ShopMenu
-from events import EventManager
+from game.core.enums import GameState, CellType
+from game.entities import Player
+from game.world import World
+from game.ui import CraftMenu, ShopMenu
+from game.core.events import EventManager
 
 
 class InputHandler:

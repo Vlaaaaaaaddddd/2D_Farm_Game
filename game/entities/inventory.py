@@ -1,7 +1,7 @@
 """Класс инвентаря игрока."""
 from __future__ import annotations
 from typing import Tuple
-from recipes import CraftRecipe, ShopItem
+from game.config.recipes import CraftRecipe, ShopItem
 
 
 class Inventory:

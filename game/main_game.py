@@ -2,16 +2,16 @@
 from __future__ import annotations
 import pygame
 
-from enums import (
+from game.core import (
     GameState, FPS, WIDTH, HEIGHT,
     FOREST_SPREAD_INTERVAL, FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
     SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME,
 )
-from world import World
-from player import Player
-from interface import Renderer, CraftMenu, ShopMenu
-from input_handler import InputHandler
-from events import EventManager
+from game.world import World
+from game.entities import Player
+from game.ui import Renderer, CraftMenu, ShopMenu
+from game.config.input_handler import InputHandler
+from game.core import EventManager
 
 
 class Game:

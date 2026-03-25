@@ -3,15 +3,15 @@ from __future__ import annotations
 from typing import Optional, TYPE_CHECKING
 import pygame
 
-from enums import (
+from game.core.enums import (
     CellType, GameState, COLORS, WIDTH, HEIGHT, CELL, ASSETS_DIR, TEXTURE_FILES
 )
-from recipes import CraftRecipe, ShopItem, CRAFT_RECIPES, SHOP_ITEMS
-from events import EventManager
+from game.config.recipes import CraftRecipe, ShopItem, CRAFT_RECIPES, SHOP_ITEMS
+from game.core.events import EventManager
 
 if TYPE_CHECKING:
-    from world import World
-    from player import Player
+    from game.world import World
+    from game.entities import Player
 
 
 class TextureManager:

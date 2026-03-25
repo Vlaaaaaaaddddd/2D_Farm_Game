@@ -2,7 +2,7 @@
 from __future__ import annotations
 import random
 from typing import Optional
-from enums import (
+from game.core.enums import (
     CellType, HEIGHT_CELLS, WIDTH_CELLS,
     GROWTH_TIME, STAGE_2_AGE, STAGE_3_AGE,
     FOREST_SPREAD_CHANCE, FOREST_SPREAD_INTERVAL, RANDOM_TREE_CHANCE

@@ -1,7 +1,7 @@
 """Рецепты крафта и товары магазина."""
 from dataclasses import dataclass
 from typing import Optional
-from enums import CellType
+from game.core.enums import CellType
 
 
 @dataclass
@@ -74,5 +74,5 @@ BUILD_RECIPES = {
 
 # ПОСАДКИ
 PLANT_RECIPES = {
-    CellType.TREE: PlantRecipe(name="Дерево", cost_seeds=1, cell_type=CellType.TREE),
+    CellType.STAGE_1: PlantRecipe(name="Семя", cost_seeds=1, cell_type=CellType.STAGE_1),
 }

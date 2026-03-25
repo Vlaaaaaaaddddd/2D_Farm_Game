@@ -1,12 +1,12 @@
 """Класс игрока."""
 from __future__ import annotations
 from typing import Tuple, Optional, TYPE_CHECKING
-from enums import CellType
-from recipes import BUILD_RECIPES, PLANT_RECIPES
-from inventory import Inventory
+from game.core.enums import CellType
+from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES
+from game.entities.inventory import Inventory
 
 if TYPE_CHECKING:
-    from world import World
+    from game.world import World
 
 
 class Player:
@@ -65,9 +65,14 @@ class Player:
 
         world.set_cell(self.x, self.y, CellType.FARM_PLOT)
         world.reset_plant_age(self.x, self.y)
+        
+        self.inventory.wood += 1
         harvested = random.randint(1, 3)
         self.inventory.seeds += harvested
-        return True, f"Собрано {harvested} семян"
+        
+        if harvested > 1:
+            return True, f"Собрано {harvested} семян и 1 дерево"
+        return True, f"Собрано {harvested} семя и 1 дерево"
 
     def dig_plot(self, world: World) -> Tuple[bool, str]:
         """Вскопать грядку. Возвращает (успех, сообщение)."""
@@ -91,7 +96,7 @@ class Player:
         cell = world.get_cell(self.x, self.y)
         if cell != CellType.FARM_PLOT:
             return False, "Сажать можно только в грядку"
-        recipe = PLANT_RECIPES[CellType.TREE]
+        recipe = PLANT_RECIPES[CellType.STAGE_1]
         if self.inventory.seeds < recipe.cost_seeds:
             return False, "Нет семян"
 

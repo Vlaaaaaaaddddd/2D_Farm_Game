@@ -59,8 +59,8 @@ COLORS = {
 }
 
 # === АССЕТЫ ===
-ASSETS_DIR = "assets"
-SOUND_DIR = "sound"
+ASSETS_DIR = "game/assets/images"
+SOUND_DIR = "game/assets/sounds"
 BGMUSIC_FILE = "background.mp3"
 BGMUSIC_VOLUME = 0.5
 
