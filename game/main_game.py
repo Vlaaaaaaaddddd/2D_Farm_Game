@@ -15,7 +15,11 @@ from game.core import EventManager
 
 
 class Game:
-    """Основной класс игры, управляющий циклом и состояниями."""
+    """
+    Основной класс игры, управляющий циклом и состояниями.
+    
+    Composition Root — место сборки всех зависимостей.
+    """
 
     def __init__(self):
         pygame.init()
@@ -31,11 +35,11 @@ class Game:
         self.world = World()
         self.player = Player(5, 5)
         self.renderer = Renderer(self.screen)
-        self.craft_menu = CraftMenu(self.renderer)
-        self.shop_menu = ShopMenu(self.renderer)
+        self.craft_menu = CraftMenu(self.screen)
+        self.shop_menu = ShopMenu(self.screen)
         self.event_manager = EventManager()
 
-        # Обработчик ввода
+        # Обработчик ввода (использует интерфейсы)
         self.input_handler = InputHandler(
             player=self.player,
             world=self.world,

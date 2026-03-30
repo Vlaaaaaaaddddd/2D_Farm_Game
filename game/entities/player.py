@@ -2,27 +2,39 @@
 from __future__ import annotations
 import random
 from typing import Tuple, Optional, TYPE_CHECKING
+
 from game.core.enums import CellType
 from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES
-from game.entities.inventory import Inventory
+from game.entities.resources import ResourceStorage
+from game.entities.crafting import CraftingSystem
+from game.entities.trading import TradingSystem
 
 if TYPE_CHECKING:
-    from game.world import World
+    from game.core.interfaces import IWorld
 
 
 class Player:
-    """Игрок с инвентарём и действиями."""
+    """
+    Игрок с системами управления ресурсами.
+
+    Использует композицию: делегирует задачи специализированным системам.
+    """
 
     def __init__(self, x: int, y: int):
         self.x = x
         self.y = y
-        self.inventory = Inventory()
+
+        # Компоненты (разделение ответственности)
+        self.storage = ResourceStorage()
+        self.crafting = CraftingSystem(self.storage)
+        self.trading = TradingSystem(self.storage)
 
     @property
     def has_hoe(self) -> bool:
-        return self.inventory.has_hoe
+        """Проверить наличие мотыги."""
+        return self.storage.has_hoe
 
-    def move(self, dx: int, dy: int, world: World) -> bool:
+    def move(self, dx: int, dy: int, world: IWorld) -> bool:
         """Перемещение игрока. Возвращает True если успешно."""
         new_x = self.x + dx
         new_y = self.y + dy
@@ -38,21 +50,21 @@ class Player:
         self.y = new_y
         return True
 
-    def chop_tree(self, world: World) -> Tuple[bool, str]:
+    def chop_tree(self, world: IWorld) -> Tuple[bool, str]:
         """Срубить дерево. Возвращает (успех, сообщение)."""
         cell = world.get_cell(self.x, self.y)
         if cell != CellType.TREE:
             return False, "Здесь нет дерева"
 
         world.set_cell(self.x, self.y, CellType.EMPTY)
-        self.inventory.wood += 1
+        self.storage.wood += 1
 
         if random.random() < 0.5:
-            self.inventory.seeds += 1
+            self.storage.seeds += 1
             return True, "Срублено дерево + найдены семена!"
         return True, "Срублено дерево"
 
-    def harvest_crop(self, world: World) -> Tuple[bool, str]:
+    def harvest_crop(self, world: IWorld) -> Tuple[bool, str]:
         """Собрать урожай. Возвращает (успех, сообщение)."""
         cell = world.get_cell(self.x, self.y)
         if cell not in (CellType.PLANTED, CellType.STAGE_3):
@@ -65,15 +77,15 @@ class Player:
         world.set_cell(self.x, self.y, CellType.FARM_PLOT)
         world.reset_plant_age(self.x, self.y)
 
-        self.inventory.wood += 1
+        self.storage.wood += 1
         harvested = random.randint(1, 3)
-        self.inventory.seeds += harvested
+        self.storage.seeds += harvested
 
         if harvested > 1:
             return True, f"Собрано {harvested} семян и 1 дерево"
         return True, f"Собрано {harvested} семя и 1 дерево"
 
-    def dig_plot(self, world: World) -> Tuple[bool, str]:
+    def dig_plot(self, world: IWorld) -> Tuple[bool, str]:
         """Вскопать грядку. Возвращает (успех, сообщение)."""
         cell = world.get_cell(self.x, self.y)
         recipe = BUILD_RECIPES[CellType.FARM_PLOT]
@@ -83,23 +95,23 @@ class Player:
         if not self.has_hoe:
             return False, "Нужна мотыга (TAB - крафт)"
 
-        if self.inventory.wood < recipe.cost_wood:
+        if self.storage.wood < recipe.cost_wood:
             return False, f"Недостаточно дерева (нужно {recipe.cost_wood})"
 
         world.set_cell(self.x, self.y, CellType.FARM_PLOT)
-        self.inventory.wood -= recipe.cost_wood
+        self.storage.wood -= recipe.cost_wood
         return True, f"{recipe.name} построена!"
 
-    def plant_seed(self, world: World) -> Tuple[bool, str]:
+    def plant_seed(self, world: IWorld) -> Tuple[bool, str]:
         """Посадить семя. Возвращает (успех, сообщение)."""
         cell = world.get_cell(self.x, self.y)
         if cell != CellType.FARM_PLOT:
             return False, "Сажать можно только в грядку"
         recipe = PLANT_RECIPES[CellType.STAGE_1]
-        if self.inventory.seeds < recipe.cost_seeds:
+        if self.storage.seeds < recipe.cost_seeds:
             return False, "Нет семян"
 
         world.set_cell(self.x, self.y, CellType.STAGE_1)
         world.set_plant_age(self.x, self.y, 0)
-        self.inventory.seeds -= recipe.cost_seeds
+        self.storage.seeds -= recipe.cost_seeds
         return True, "Семя посажено"
