@@ -6,11 +6,6 @@ from game.core.interfaces.protocols import (
     IEventManager,
     IStateHandler,
 )
-from game.core.interfaces.services import (
-    ICraftingService,
-    ITradingService,
-    IRecipeProvider,
-)
 
 __all__ = [
     "IWorld",
@@ -18,7 +13,4 @@ __all__ = [
     "IStorage",
     "IEventManager",
     "IStateHandler",
-    "ICraftingService",
-    "ITradingService",
-    "IRecipeProvider",
 ]

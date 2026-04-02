@@ -13,7 +13,7 @@ class ResourceStorage:
     wood: int = 5
     seeds: int = 0
     coins: int = 10
-    tools: dict[str, int | bool] = field(default_factory=lambda: {
+    _tools: dict[str, int | bool] = field(default_factory=lambda: {
         "hoe": False,
         "fence": 0,
         "super_seed": 0
@@ -22,7 +22,7 @@ class ResourceStorage:
     @property
     def has_hoe(self) -> bool:
         """Проверить наличие мотыги."""
-        return bool(self.tools.get("hoe"))
+        return bool(self._tools.get("hoe"))
 
     def add_resource(self, resource: ResourceType, amount: int) -> bool:
         """
@@ -87,19 +87,19 @@ class ResourceStorage:
 
     def get_tool_count(self, tool: str) -> int | bool:
         """Получить количество инструмента или False."""
-        return self.tools.get(tool, False)
+        return self._tools.get(tool, False)
 
     def add_tool(self, tool: str, amount: int = 1) -> None:
         """Добавить инструмент (увеличить счётчик)."""
-        current = self.tools.get(tool, 0)
+        current = self._tools.get(tool, 0)
         if isinstance(current, int):
-            self.tools[tool] = current + amount
+            self._tools[tool] = current + amount
         else:
-            self.tools[tool] = amount
+            self._tools[tool] = amount
 
     def set_tool(self, tool: str, value: int | bool) -> None:
         """Установить значение инструмента."""
-        self.tools[tool] = value
+        self._tools[tool] = value
 
     def get_inventory_str(self) -> str:
         """Получить строку инвентаря для HUD."""
