@@ -1,5 +1,4 @@
 """Основной рендерер, объединяющий все компоненты."""
-from __future__ import annotations
 import pygame
 
 from game.ui.renderers.world import WorldRenderer

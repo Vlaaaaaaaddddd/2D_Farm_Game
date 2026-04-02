@@ -1,5 +1,4 @@
 """Команды действий игрока."""
-from __future__ import annotations
 from typing import Tuple, Optional, TYPE_CHECKING
 
 from game.core.commands.base import Command

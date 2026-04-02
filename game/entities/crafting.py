@@ -1,5 +1,4 @@
 """Система крафта."""
-from __future__ import annotations
 from typing import Tuple, TYPE_CHECKING
 
 from game.core.enums import ResourceType

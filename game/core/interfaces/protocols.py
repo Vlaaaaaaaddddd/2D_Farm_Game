@@ -1,5 +1,4 @@
 """Интерфейсы (Protocol) для основных компонентов игры."""
-from __future__ import annotations
 from typing import Optional, Tuple, Protocol, runtime_checkable
 from game.core.enums import CellType
 

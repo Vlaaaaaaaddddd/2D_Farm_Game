@@ -1,5 +1,4 @@
 """Основной класс игры."""
-from __future__ import annotations
 import pygame
 
 from game.core import (

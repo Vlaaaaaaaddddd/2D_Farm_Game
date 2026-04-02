@@ -1,5 +1,4 @@
 """Реестр команд для регистрации и выполнения действий."""
-from __future__ import annotations
 from typing import Dict, Callable, Optional
 from game.core.commands.base import Command
 

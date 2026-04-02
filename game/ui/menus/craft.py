@@ -1,5 +1,4 @@
 """Меню крафта."""
-from __future__ import annotations
 from typing import Optional, Tuple, TYPE_CHECKING
 import pygame
 
@@ -46,7 +45,6 @@ class CraftMenu(BaseMenu):
             self.move_selection(-1, len(self.recipes))
         elif event.key == pygame.K_SPACE:
             recipe: CraftRecipe = self.get_selected_recipe()
-            # Используем фасад Player.craft()
             return player.craft(recipe)
         return None
 

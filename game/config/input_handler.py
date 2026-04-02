@@ -1,5 +1,4 @@
 """Обработчик ввода игрока на основе команд."""
-from __future__ import annotations
 from typing import Callable, Optional, Tuple
 import pygame
 

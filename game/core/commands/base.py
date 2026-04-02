@@ -1,5 +1,4 @@
 """Базовый класс для команд."""
-from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Tuple, Optional
 

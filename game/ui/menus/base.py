@@ -1,5 +1,4 @@
 """Базовый класс меню."""
-from __future__ import annotations
 import pygame
 
 from game.core import (
