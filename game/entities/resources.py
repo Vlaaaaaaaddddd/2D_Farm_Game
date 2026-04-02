@@ -3,14 +3,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Tuple
 
+from game.core.enums import ResourceType
+from game.core.errors import Errors
+
 
 @dataclass
 class ResourceStorage:
-    """
-    Хранит ресурсы игрока.
-    
-    Отвечает за хранение и простые операции с ресурсами.
-    """
+    """Хранение ресурсов игрока."""
     wood: int = 5
     seeds: int = 0
     coins: int = 10
@@ -25,61 +24,69 @@ class ResourceStorage:
         """Проверить наличие мотыги."""
         return bool(self.tools.get("hoe"))
 
-    def add_resource(self, resource: str, amount: int) -> bool:
+    def add_resource(self, resource: ResourceType, amount: int) -> bool:
         """
         Добавить ресурс.
-        
+
+        Args:
+            resource: Тип ресурса (ResourceType)
+            amount: Количество
+
         Returns:
             True если ресурс добавлен, False если тип ресурса неизвестен.
         """
-        if resource == "wood":
+        if resource == ResourceType.WOOD:
             self.wood += amount
-        elif resource == "seeds":
+        elif resource == ResourceType.SEEDS:
             self.seeds += amount
-        elif resource == "coins":
+        elif resource == ResourceType.COINS:
             self.coins += amount
         else:
             return False
         return True
 
-    def remove_resource(self, resource: str, amount: int) -> Tuple[bool, str]:
+    def remove_resource(self, resource: ResourceType, amount: int) -> Tuple[bool, str]:
         """
         Убрать ресурс.
-        
+
+        Args:
+            resource: Тип ресурса (ResourceType)
+            amount: Количество
+
         Returns:
             (успех, сообщение об ошибке или пустая строка)
         """
-        if resource == "wood":
+        if resource == ResourceType.WOOD:
             if self.wood < amount:
-                return False, "Недостаточно дерева"
+                return False, Errors.NOT_ENOUGH_WOOD
             self.wood -= amount
-            
-        elif resource == "seeds":
+
+        elif resource == ResourceType.SEEDS:
             if self.seeds < amount:
-                return False, "Недостаточно семян"
+                return False, Errors.NOT_ENOUGH_SEEDS
             self.seeds -= amount
-            
-        elif resource == "coins":
+
+        elif resource == ResourceType.COINS:
             if self.coins < amount:
-                return False, "Недостаточно монет"
+                return False, Errors.NOT_ENOUGH_COINS
             self.coins -= amount
         else:
-            return False, f"Неизвестный ресурс: {resource}"
+            return False, f"{Errors.UNKNOWN_RESOURCE}: {resource.value}"
 
         return True, ""
 
-    def has_resource(self, resource: str, amount: int) -> bool:
+    def has_resource(self, resource: ResourceType, amount: int) -> bool:
         """Проверить наличие ресурса в нужном количестве."""
-        if resource == "wood":
+        if resource == ResourceType.WOOD:
             return self.wood >= amount
-        elif resource == "seeds":
+        elif resource == ResourceType.SEEDS:
             return self.seeds >= amount
-        elif resource == "coins":
+        elif resource == ResourceType.COINS:
             return self.coins >= amount
         return False
 
     def get_tool_count(self, tool: str) -> int | bool:
-        """Получить количество инструмента или False если нет."""
+        """Получить количество инструмента или False."""
         return self.tools.get(tool, False)
 
     def add_tool(self, tool: str, amount: int = 1) -> None:

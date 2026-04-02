@@ -5,7 +5,8 @@ from typing import Optional
 from game.core.enums import (
     CellType, HEIGHT_CELLS, WIDTH_CELLS,
     GROWTH_TIME, STAGE_2_AGE, STAGE_3_AGE,
-    FOREST_SPREAD_CHANCE, FOREST_SPREAD_INTERVAL, RANDOM_TREE_CHANCE
+    FOREST_SPREAD_CHANCE, FOREST_SPREAD_INTERVAL, RANDOM_TREE_CHANCE,
+    TREE_SPAWN_CHANCE, STONE_SPAWN_CHANCE, FOREST_SPREAD_RANGE,
 )
 
 
@@ -24,15 +25,15 @@ class World:
         """Генерация начального мира."""
         self.grid = []
         self.plant_age = []
-        
+
         for y in range(self.rows):
             row = []
             age_row = []
             for x in range(self.cols):
                 r = random.random()
-                if r < 0.1:
+                if r < TREE_SPAWN_CHANCE:
                     row.append(CellType.TREE)
-                elif r < 0.2:
+                elif r < STONE_SPAWN_CHANCE:
                     row.append(CellType.STONE)
                 else:
                     row.append(CellType.EMPTY)
@@ -95,10 +96,15 @@ class World:
             for x in range(self.cols):
                 if self.grid[y][x] == CellType.TREE:
                     if random.random() < chance:
-                        neighbors = [(x+2, y), (x-2, y), (x, y+2), (x, y-2)]
+                        neighbors = [
+                            (x + FOREST_SPREAD_RANGE, y),
+                            (x - FOREST_SPREAD_RANGE, y),
+                            (x, y + FOREST_SPREAD_RANGE),
+                            (x, y - FOREST_SPREAD_RANGE)
+                        ]
                         random.shuffle(neighbors)
                         for nx, ny in neighbors:
-                            if (self.is_valid_position(nx, ny) and 
+                            if (self.is_valid_position(nx, ny) and
                                     self.grid[ny][nx] == CellType.EMPTY):
                                 new_trees.append((nx, ny))
                                 break

@@ -4,7 +4,6 @@ from typing import Tuple, Optional, TYPE_CHECKING
 
 from game.core.commands.base import Command
 from game.core.enums import CellType
-from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES
 
 if TYPE_CHECKING:
     from game.entities import Player
@@ -21,7 +20,7 @@ class MoveCommand(Command):
         self.dy = dy
 
     def execute(self) -> Optional[Tuple[bool, str]]:
-        success = self.player.move(self.dx, self.dy, self.world)
+        self.player.move(self.dx, self.dy, self.world)
         return None
 
 
@@ -72,7 +71,6 @@ class PlantSeedCommand(Command):
 class ActionPrimaryCommand(Command):
     """
     Команда основного действия (SPACE).
-
     Автоматически определяет действие на основе клетки под игроком.
     """
 
@@ -88,4 +86,4 @@ class ActionPrimaryCommand(Command):
         elif cell in (CellType.PLANTED, CellType.STAGE_3):
             return HarvestCropCommand(self.player, self.world).execute()
 
-        return None  # Нет доступного действия
+        return None

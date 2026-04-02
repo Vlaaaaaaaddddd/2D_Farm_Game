@@ -2,6 +2,9 @@
 from __future__ import annotations
 from typing import Tuple, TYPE_CHECKING
 
+from game.core.enums import ResourceType
+from game.core.errors import Errors, Messages
+
 if TYPE_CHECKING:
     from game.entities.resources import ResourceStorage
     from game.config.recipes import ShopItem
@@ -33,79 +36,79 @@ class TradingSystem:
         # Проверка монет
         if self.storage.coins < item.cost:
             return False
-            
+
         # Проверка на уникальный предмет (мотыга)
-        if item.resource == "hoe" and self.storage.has_hoe:
+        if item.resource == ResourceType.HOE and self.storage.has_hoe:
             return False
-            
+
         return True
 
     def can_sell(self, item: ShopItem) -> bool:
         """
         Проверить возможность продажи товара.
-        
+
         Args:
             item: Товар для проверки
-            
+
         Returns:
             True если можно продать
         """
         if not item.is_sellable():
             return False
-            
+
         # Проверка наличия ресурса
-        if item.resource == "wood":
+        if item.resource == ResourceType.WOOD:
             return self.storage.wood >= item.amount
-        elif item.resource == "seeds":
+        elif item.resource == ResourceType.SEEDS:
             return self.storage.seeds >= item.amount
-            
+
         return False
 
     def buy_item(self, item: ShopItem) -> Tuple[bool, str]:
         """
         Купить товар.
-        
+
         Args:
             item: Товар для покупки
-            
+
         Returns:
             (успех, сообщение)
         """
         if not item.is_buyable():
-            return False, "Этот товар нельзя купить"
+            return False, Errors.CANT_BUY
 
         if self.storage.coins < item.cost:
-            return False, "Недостаточно монет"
+            return False, Errors.NOT_ENOUGH_COINS
 
-        if item.resource == "hoe" and self.storage.has_hoe:
-            return False, "У вас уже есть мотыга"
+        if item.resource == ResourceType.HOE and self.storage.has_hoe:
+            return False, Errors.ALREADY_HAS_HOE
 
         # Списываем монеты
         self.storage.coins -= item.cost
 
         # Добавляем товар
-        if item.resource in ("wood", "seeds"):
+        if item.resource in (ResourceType.WOOD, ResourceType.SEEDS):
             self.storage.add_resource(item.resource, item.amount)
-        elif item.resource == "hoe":
-            self.storage.set_tool("hoe", True)
+        elif item.resource == ResourceType.HOE:
+            self.storage.set_tool(item.resource.value, True)
 
-        return True, f"Куплено: {item.name}"
+        return True, Messages.ITEM_BOUGHT.format(item.name)
 
     def sell_resource(self, item: ShopItem) -> Tuple[bool, str]:
         """
         Продать ресурс.
-        
+
         Args:
             item: Товар для продажи
-            
+
         Returns:
             (успех, сообщение)
         """
         if not item.is_sellable():
-            return False, "Этот товар нельзя продать"
+            return False, Errors.CANT_SELL
 
-        if item.resource not in ("wood", "seeds"):
-            return False, "Неизвестный ресурс"
+        if item.resource not in (ResourceType.WOOD, ResourceType.SEEDS):
+            return False, f"{Errors.UNKNOWN_RESOURCE}: {item.resource.value}"
 
         # Проверка и списание ресурса
         success, msg = self.storage.remove_resource(item.resource, item.amount)
@@ -114,5 +117,7 @@ class TradingSystem:
 
         # Добавляем монеты
         self.storage.coins += item.price
-        
-        return True, f"Продано: {item.amount} {item.resource} за {item.price} монет"
+
+        return True, Messages.RESOURCE_SOLD.format(
+            item.amount, item.resource.value, item.price
+        )

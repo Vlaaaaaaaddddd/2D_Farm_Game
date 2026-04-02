@@ -1,7 +1,7 @@
 """Рецепты крафта и товары магазина."""
 from dataclasses import dataclass
 from typing import Optional
-from game.core.enums import CellType
+from game.core.enums import CellType, ResourceType
 
 
 @dataclass
@@ -10,11 +10,11 @@ class CraftRecipe:
     name: str
     cost_wood: int
     cost_seeds: int
-    key: str
+    key: ResourceType  # Используем ResourceType вместо str
 
     def can_craft(self, wood: int, seeds: int, has_item: bool = False) -> bool:
         """Проверка возможности крафта."""
-        if has_item and self.key == "hoe":
+        if has_item and self.key == ResourceType.HOE:
             return False
         return wood >= self.cost_wood and seeds >= self.cost_seeds
 
@@ -24,7 +24,7 @@ class ShopItem:
     """Товар магазина."""
     name: str
     item_type: str  # "buy" или "sell"
-    resource: str
+    resource: ResourceType  # Используем ResourceType вместо str
     amount: int
     cost: int = 0  # Для покупки
     price: int = 0  # Для продажи
@@ -53,18 +53,18 @@ class PlantRecipe:
 
 # КРАФТЫ
 CRAFT_RECIPES = [
-    CraftRecipe(name="Мотыга", cost_wood=3, cost_seeds=0, key="hoe"),
-    CraftRecipe(name="Супер-семя", cost_wood=0, cost_seeds=5, key="super_seed"),
-    CraftRecipe(name="Забор", cost_wood=2, cost_seeds=0, key="fence"),
+    CraftRecipe(name="Мотыга", cost_wood=3, cost_seeds=0, key=ResourceType.HOE),
+    CraftRecipe(name="Супер-семя", cost_wood=0, cost_seeds=5, key=ResourceType.SUPER_SEED),
+    CraftRecipe(name="Забор", cost_wood=2, cost_seeds=0, key=ResourceType.FENCE),
 ]
 
 # ТОВАРЫ В МАГАЗИНЕ
 SHOP_ITEMS = [
-    ShopItem(name="Семена (3 шт)", item_type="buy", resource="seeds", amount=3, cost=5),
-    ShopItem(name="Дерево (2 шт)", item_type="buy", resource="wood", amount=2, cost=8),
-    ShopItem(name="Мотыга", item_type="buy", resource="hoe", amount=1, cost=15),
-    ShopItem(name="Продать дерево (1 шт)", item_type="sell", resource="wood", amount=1, price=3),
-    ShopItem(name="Продать семена (1 шт)", item_type="sell", resource="seeds", amount=1, price=2),
+    ShopItem(name="Семена (3 шт)", item_type="buy", resource=ResourceType.SEEDS, amount=3, cost=5),
+    ShopItem(name="Дерево (2 шт)", item_type="buy", resource=ResourceType.WOOD, amount=2, cost=8),
+    ShopItem(name="Мотыга", item_type="buy", resource=ResourceType.HOE, amount=1, cost=15),
+    ShopItem(name="Продать дерево (1 шт)", item_type="sell", resource=ResourceType.WOOD, amount=1, price=3),
+    ShopItem(name="Продать семена (1 шт)", item_type="sell", resource=ResourceType.SEEDS, amount=1, price=2),
 ]
 
 # СТРОИТЕЛЬСТВА
