@@ -1,12 +1,10 @@
 """Команды действий игрока."""
-from typing import Tuple, Optional, TYPE_CHECKING
+from typing import Tuple, Optional
 
 from game.core.commands.base import Command
 from game.core.enums import CellType
-
-if TYPE_CHECKING:
-    from game.entities import Player
-    from game.core.interfaces import IWorld
+from game.core.interfaces import IWorld
+from game.entities import Player
 
 
 class MoveCommand(Command):

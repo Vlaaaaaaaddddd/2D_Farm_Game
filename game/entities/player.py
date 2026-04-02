@@ -1,16 +1,14 @@
 """Класс игрока."""
 import random
-from typing import Tuple, Optional, TYPE_CHECKING
+from typing import Tuple, Optional
 
 from game.core.enums import CellType, SEED_DROP_CHANCE
 from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES, CraftRecipe, ShopItem
 from game.core.errors import Errors, Messages
+from game.core.interfaces import IWorld
 from game.entities.resources import ResourceStorage
 from game.entities.crafting import CraftingSystem
 from game.entities.trading import TradingSystem
-
-if TYPE_CHECKING:
-    from game.core.interfaces import IWorld
 
 
 class Player:

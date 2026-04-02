@@ -1,5 +1,5 @@
 """Меню крафта."""
-from typing import Optional, Tuple, TYPE_CHECKING
+from typing import Optional, Tuple
 import pygame
 
 from game.core import (
@@ -8,9 +8,7 @@ from game.core import (
 )
 from game.ui.menus.base import BaseMenu
 from game.config.recipes import CraftRecipe, CRAFT_RECIPES
-
-if TYPE_CHECKING:
-    from game.entities import Player
+from game.entities import Player
 
 
 class CraftMenu(BaseMenu):

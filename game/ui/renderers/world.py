@@ -1,12 +1,9 @@
 """Рендерер игрового мира."""
-from typing import TYPE_CHECKING
 import pygame
 
 from game.core.enums import CellType, COLORS, CELL
+from game.core.interfaces import IWorld
 from game.ui.renderers.textures import TextureManager
-
-if TYPE_CHECKING:
-    from game.core.interfaces import IWorld
 
 
 class WorldRenderer:

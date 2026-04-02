@@ -1,5 +1,5 @@
 """Меню магазина."""
-from typing import Optional, Tuple, TYPE_CHECKING
+from typing import Optional, Tuple
 import pygame
 
 from game.core import (
@@ -9,9 +9,7 @@ from game.core import (
 )
 from game.ui.menus.base import BaseMenu
 from game.config.recipes import ShopItem, SHOP_ITEMS
-
-if TYPE_CHECKING:
-    from game.entities import Player
+from game.entities import Player
 
 
 class ShopMenu(BaseMenu):

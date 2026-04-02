@@ -1,12 +1,10 @@
 """Система крафта."""
-from typing import Tuple
+from typing import Tuple, TYPE_CHECKING
 
 from game.core.enums import ResourceType
 from game.core.errors import Errors, Messages
 from game.entities.resources import ResourceStorage
-
-if TYPE_CHECKING:
-    from game.config.recipes import CraftRecipe
+from game.config.recipes import CraftRecipe
 
 
 class CraftingSystem:
