@@ -2,6 +2,7 @@
 from __future__ import annotations
 from typing import Tuple, TYPE_CHECKING
 
+from game.core.enums import ResourceType
 from game.core.errors import Errors, Messages
 
 if TYPE_CHECKING:
