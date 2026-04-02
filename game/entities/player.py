@@ -4,7 +4,7 @@ import random
 from typing import Tuple, Optional, TYPE_CHECKING
 
 from game.core.enums import CellType, SEED_DROP_CHANCE
-from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES
+from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES, CraftRecipe, ShopItem
 from game.core.errors import Errors, Messages
 from game.entities.resources import ResourceStorage
 from game.entities.crafting import CraftingSystem
@@ -58,6 +58,31 @@ class Player:
     def has_hoe(self) -> bool:
         """Проверить наличие мотыги."""
         return self._storage.has_hoe
+
+
+    def craft(self, recipe: CraftRecipe) -> Tuple[bool, str]:
+        """Скрафтить предмет (фасад для CraftingSystem)."""
+        return self._crafting.craft(recipe)
+
+    def buy_item(self, item: ShopItem) -> Tuple[bool, str]:
+        """Купить товар (фасад для TradingSystem)."""
+        return self._trading.buy_item(item)
+
+    def sell_resource(self, item: ShopItem) -> Tuple[bool, str]:
+        """Продать ресурс (фасад для TradingSystem)."""
+        return self._trading.sell_resource(item)
+
+    def can_craft(self, recipe: CraftRecipe) -> bool:
+        """Проверить возможность крафта (фасад для CraftingSystem)."""
+        return self._crafting.can_craft(recipe)
+
+    def can_buy(self, item: ShopItem) -> bool:
+        """Проверить возможность покупки (фасад для TradingSystem)."""
+        return self._trading.can_buy(item)
+
+    def can_sell(self, item: ShopItem) -> bool:
+        """Проверить возможность продажи (фасад для TradingSystem)."""
+        return self._trading.can_sell(item)
 
     def move(self, dx: int, dy: int, world: IWorld) -> bool:
         """Перемещение игрока. Возвращает True если успешно."""

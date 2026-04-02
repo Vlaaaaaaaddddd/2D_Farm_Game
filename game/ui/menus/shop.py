@@ -51,11 +51,10 @@ class ShopMenu(BaseMenu):
             self.move_selection(-1, len(self.items))
         elif event.key == pygame.K_SPACE:
             item: ShopItem = self.get_selected_item()
-            # Делегируем логику торговли TradingSystem
             if item.is_buyable():
-                return player.trading.buy_item(item)
+                return player.buy_item(item)
             else:
-                return player.trading.sell_resource(item)
+                return player.sell_resource(item)
         return None
 
     def get_selected_item(self) -> ShopItem:
@@ -117,7 +116,7 @@ class ShopMenu(BaseMenu):
     def _can_afford(self, item: ShopItem, player: Player) -> bool:
         """Проверить доступность товара."""
         if item.is_buyable():
-            return player.trading.can_buy(item)
+            return player.can_buy(item)
         elif item.is_sellable():
-            return player.trading.can_sell(item)
+            return player.can_sell(item)
         return False

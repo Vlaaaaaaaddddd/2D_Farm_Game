@@ -46,8 +46,8 @@ class CraftMenu(BaseMenu):
             self.move_selection(-1, len(self.recipes))
         elif event.key == pygame.K_SPACE:
             recipe: CraftRecipe = self.get_selected_recipe()
-            # Делегируем логику крафта CraftingSystem
-            return player.crafting.craft(recipe)
+            # Используем фасад Player.craft()
+            return player.craft(recipe)
         return None
 
     def get_selected_recipe(self) -> CraftRecipe:
@@ -99,8 +99,8 @@ class CraftMenu(BaseMenu):
         is_selected: bool,
     ) -> Tuple[int, int, int]:
         """Определить цвет рецепта на основе доступности."""
-        can_craft: bool = player.crafting.can_craft(recipe)
-        
+        can_craft: bool = player.can_craft(recipe)
+
         if is_selected:
             return COLORS['SELECTION'] if can_craft else COLORS['ERROR']
         return COLORS['INACTIVE']
