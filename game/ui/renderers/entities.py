@@ -47,7 +47,7 @@ class NPCRenderer:
         self.textures = TextureManager()
     def draw(self, npc):
         rect = pygame.Rect(npc.x * CELL, npc.y * CELL, CELL, CELL)
-        texture = self.textures.get('trader')
+        texture = self.textures.get('merchant')
         if texture:
             self.screen.blit(texture, rect)
 

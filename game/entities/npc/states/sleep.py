@@ -1,6 +1,7 @@
 """Состояние SLEEP — торговец спит в точке спавна."""
 import random
 from game.core.fsm.state import State
+from game.core.enums import MERCHANT_SLEEP_MIN, MERCHANT_SLEEP_MAX
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -24,30 +25,24 @@ class SleepState(State):
         Args:
             merchant: Ссылка на торговца
         """
-        # TODO: Сохрани ссылку на merchant
-        # TODO: Можно добавить sleep_timer — сколько кадров спать
-        pass
+        self.merchant = merchant
+        self.sleep_timer = 0
 
     def enter(self) -> None:
         """Вызывается при входе в состояние."""
-        # TODO: Верни торговца в точку спавна:
-        # merchant._x = merchant.sleep_point[0]
-        # merchant._y = merchant.sleep_point[1]
-        #
         # TODO: Установи случайный таймер сна:
         # self.sleep_timer = random.randint(100, 300)  # кадров
-        pass
+
+        merchant._x = merchant.merchant[0]
+        merchant._y = merchant.merchant[1]
+
+        self.sleep_timer = random.randint(MERCHANT_SLEEP_MIN, MERCHANT_SLEEP_MAX)
 
     def update(self) -> None:
         """Вызывается каждый кадр."""
-        # TODO: Основная логика:
-        # 1. Уменьши sleep_timer на 1
-        # 2. Если sleep_timer <= 0 — переключись на WALK
-        #    merchant.fsm.set_state("walk")
-        #
-        # 3. (Опционально) Проверь, рядом ли игрок
-        #    Если да — можно отобразить подсказку "TAB - магазин"
-        pass
+        self.sleep_timer -= 1
+        if self.sleep_timer <= 0:
+            self.merchant.fsm.set_state("walk")
 
     def exit(self) -> None:
         """Вызывается при выходе из состояния."""

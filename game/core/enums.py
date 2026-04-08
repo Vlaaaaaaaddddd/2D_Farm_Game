@@ -60,6 +60,10 @@ GROWTH_TIME = 1200
 STAGE_2_AGE = 300
 STAGE_3_AGE = 600
 
+# NPC
+MERCHANT_SLEEP_MIN = 300  # Минимальное время сна
+MERCHANT_SLEEP_MAX = 1000  # Максимальное время сна 
+
 # Генерация мира
 TREE_SPAWN_CHANCE = 0.1       # 10% шанс дерева
 STONE_SPAWN_CHANCE = 0.2      # 20% шанс камня (после дерева)
@@ -130,6 +134,6 @@ TEXTURE_FILES = {
     'stage2': 'stage2.png',
     'stage3': 'stage3.png',
     'character': 'character_front.png',
-    'trader': 'trader.png',
-    'trader_sleep': 'trader_sleep.png',
+    'merchant': 'merchant.png',
+    'merchant_sleep': 'merchant_sleep.png',
 }
