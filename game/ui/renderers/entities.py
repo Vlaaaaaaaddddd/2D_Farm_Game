@@ -38,6 +38,18 @@ class PlayerRenderer:
             center: Tuple[int, int] = (player.x * CELL + CELL // 2, player.y * CELL + CELL // 2)
             pygame.draw.circle(self.screen, (0, 0, 0), center, 5)
 
+class NPCRenderer:
+    """
+    Отрисовка NPC.
+    """
+    def __init__(self, screen):
+        self.screen = screen
+        self.textures = TextureManager()
+    def draw(self, npc):
+        rect = pygame.Rect(npc.x * CELL, npc.y * CELL, CELL, CELL)
+        texture = self.textures.get('trader')
+        if texture:
+            self.screen.blit(texture, rect)
 
 class HUDRenderer:
     """

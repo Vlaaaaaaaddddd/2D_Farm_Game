@@ -8,7 +8,6 @@ __all__ = [
     "CellType",
     "GameState",
     "PlantStage",
-    "TextureType",
     "ResourceType",
     # Константы
     "CELL",

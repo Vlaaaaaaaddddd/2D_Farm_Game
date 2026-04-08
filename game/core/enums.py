@@ -119,19 +119,7 @@ SOUND_DIR = "game/assets/sounds"
 BGMUSIC_FILE = "background.mp3"
 BGMUSIC_VOLUME = 0.5
 
-
-class TextureType(Enum):
-    """Типы текстур."""
-    GRASS = 'grass.png'
-    FARM_PLOT = 'farm_plot.png'
-    TREE = 'tree.png'
-    STONE = 'stone.png'
-    STAGE1 = 'stage1.png'
-    STAGE2 = 'stage2.png'
-    STAGE3 = 'stage3.png'
-    CHARACTER = 'character_front.png'
-
-
+# === ТЕКСТУРЫ ===
 # Словарь для загрузки текстур
 TEXTURE_FILES = {
     'grass': 'grass.png',
@@ -142,4 +130,6 @@ TEXTURE_FILES = {
     'stage2': 'stage2.png',
     'stage3': 'stage3.png',
     'character': 'character_front.png',
+    'trader': 'trader.png',
+    'trader_sleep': 'trader_sleep.png',
 }

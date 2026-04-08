@@ -1,9 +1,11 @@
 """Класс торговца (Merchant NPC)."""
-import pygame
+import random
 from typing import Tuple, TYPE_CHECKING
 
 from game.entities.npc.base import NPC
 from game.core.fsm.fsm import FSM
+from game.core.enums import WIDTH_CELLS, HEIGHT_CELLS
+from game.entities.npc.states import SleepState, WalkState
 
 if TYPE_CHECKING:
     from game.entities import Player
@@ -34,22 +36,18 @@ class Merchant(NPC):
             x: Начальная позиция X (точка спавна)
             y: Начальная позиция Y (точка спавна)
         """
-        super().__init__(x, y, "merchant")
+        super().__init__(x, y)
 
-        # TODO: Сохрани точку спавна
-        # self.sleep_point: Tuple[int, int] = (x, y)
-
-        # TODO: Инициализируй FSM
-        # self.fsm = FSM()
-        # self.fsm.add_state("sleep", SleepState(self))
-        # self.fsm.add_state("walk", WalkState(self))
-        # self.fsm.set_state("sleep")
+        self._sleep_point: Tuple[int, int] = (x, y)
+        self.fsm = FSM()
+        self.fsm.add_state("sleep", SleepState(self))
+        self.fsm.add_state("walk", WalkState(self))
+        self.fsm.set_state("sleep")
 
     @property
     def sleep_point(self) -> Tuple[int, int]:
         """Точка спавна (откуда начинает и куда возвращается)."""
-        # TODO: Верни точку спавна
-        pass
+        return self._sleep_point
 
     def is_player_nearby(self, player: "Player", distance: int = 2) -> bool:
         """
@@ -62,7 +60,4 @@ class Merchant(NPC):
         Returns:
             True если игрок рядом
         """
-        # TODO: Вычисли расстояние до игрока
-        # TODO: Верни True, если расстояние <= distance
-        # Подсказка: использ метод self.distance_to(player)
-        pass
+        return self.distance_to(player) <= distance
