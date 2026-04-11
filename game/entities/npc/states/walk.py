@@ -44,9 +44,10 @@ class WalkState(State):
         self.path = []
         self.path_index = 0
         self.waypoint_index = 0
+        self.merchant.texture_name = "merchant"
 
         num_points = random.randint(3, 5)
-        for _ in range(num_points):
+        while len(self.route) < num_points:
             x = random.randint(0, WIDTH_CELLS - 1)
             y = random.randint(0, HEIGHT_CELLS - 1)
             cell = self.merchant.world.get_cell(x, y)

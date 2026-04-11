@@ -8,19 +8,22 @@ class NPC:
 
     Отвечает за:
     - Позицию NPC на карте
+    - Текстуру для отрисовки
     - Базовое обновление (делегирование FSM)
     """
 
-    def __init__(self, x: int, y: int):
+    def __init__(self, x: int, y: int, texture_name: str):
         """
         Инициализация NPC.
 
         Args:
             x: Начальная позиция X (в клетках)
             y: Начальная позиция Y (в клетках)
+            texture_name: Ключ текстуры из TEXTURE_FILES
         """
         self._x = x
         self._y = y
+        self.texture_name = texture_name
 
     @property
     def x(self) -> int:
@@ -38,8 +41,9 @@ class NPC:
 
         Вызывается каждый кадр в игровом цикле.
         """
-        if hasattr(self, 'fsm') and self.fsm is not None:
-            self.fsm.update()
+        fsm = getattr(self, 'fsm', None)
+        if fsm is not None:
+            fsm.update()
 
     def distance_to(self, other) -> float:
         """

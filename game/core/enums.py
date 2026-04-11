@@ -48,8 +48,8 @@ class ResourceType(str, Enum):
 
 # === ВИДЕО ===
 CELL = 64
-WIDTH_CELLS = 16
-HEIGHT_CELLS = 9
+WIDTH_CELLS = 32
+HEIGHT_CELLS = 18
 WIDTH = CELL * WIDTH_CELLS
 HEIGHT = CELL * HEIGHT_CELLS
 FPS = 60

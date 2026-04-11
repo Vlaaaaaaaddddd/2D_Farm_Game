@@ -1,6 +1,7 @@
 """Основной рендерер, объединяющий все компоненты."""
 import pygame
 
+from game.ui.renderers.textures import TextureManager
 from game.ui.renderers.world import WorldRenderer
 from game.ui.renderers.entities import PlayerRenderer, HUDRenderer, NPCRenderer
 from game.core.interfaces import IWorld, IPlayer
@@ -10,16 +11,17 @@ from game.core.events import EventManager
 class Renderer:
     """
     Фасад для всех рендереров.
-    
+
     Предоставляет единый интерфейс для отрисовки всех компонентов.
     """
 
     def __init__(self, screen: pygame.Surface):
         self.screen = screen
-        self.world_renderer = WorldRenderer(screen)
-        self.player_renderer = PlayerRenderer(screen)
+        self.texture_manager = TextureManager()
+        self.world_renderer = WorldRenderer(screen, self.texture_manager)
+        self.player_renderer = PlayerRenderer(screen, self.texture_manager)
         self.hud_renderer = HUDRenderer(screen)
-        self.npc_renderer = NPCRenderer(screen)
+        self.npc_renderer = NPCRenderer(screen, self.texture_manager)
 
     def draw_world(self, world: IWorld) -> None:
         """Отрисовать мир."""

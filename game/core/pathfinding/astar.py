@@ -1,7 +1,8 @@
 """Алгоритм A* для поиска кратчайшего пути."""
-from game.core.enums import CellType
 import heapq
-from typing import List, Tuple, Optional, Dict, Set
+from typing import List, Tuple, Optional, Dict
+
+from game.core.enums import CellType
 
 
 class PathFinder:

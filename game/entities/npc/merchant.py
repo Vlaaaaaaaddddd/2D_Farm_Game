@@ -9,6 +9,7 @@ from game.entities.npc.states import SleepState, WalkState
 from game.core.pathfinding import PathFinder
 
 if TYPE_CHECKING:
+    from game.core.interfaces import IWorld
     from game.entities import Player
 
 
@@ -29,15 +30,16 @@ class Merchant(NPC):
     - WALK: Идёт по случайному маршруту
     """
 
-    def __init__(self, x: int, y: int, world):
+    def __init__(self, x: int, y: int, world: "IWorld"):
         """
         Инициализация торговца.
 
         Args:
             x: Начальная позиция X (точка спавна)
             y: Начальная позиция Y (точка спавна)
+            world: Объект мира для проверки клеток
         """
-        super().__init__(x, y)
+        super().__init__(x, y, "merchant")
 
         self._sleep_point: Tuple[int, int] = (x, y)
         self.world = world

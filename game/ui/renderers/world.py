@@ -29,9 +29,9 @@ class WorldRenderer:
         CellType.STAGE_3, CellType.PLANTED
     })
 
-    def __init__(self, screen: pygame.Surface):
+    def __init__(self, screen: pygame.Surface, texture_manager: TextureManager):
         self.screen = screen
-        self.textures = TextureManager()
+        self.textures = texture_manager
 
     def draw(self, world: IWorld) -> None:
         """
