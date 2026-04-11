@@ -63,6 +63,7 @@ STAGE_3_AGE = 600
 # NPC
 MERCHANT_SLEEP_MIN = 300  # Минимальное время сна
 MERCHANT_SLEEP_MAX = 1000  # Максимальное время сна 
+MERCHANT_MOVE_INTERVAL = 60 # Интервал перемещения торговца
 
 # Генерация мира
 TREE_SPAWN_CHANCE = 0.1       # 10% шанс дерева

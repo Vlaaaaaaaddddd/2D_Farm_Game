@@ -11,12 +11,14 @@ from game.entities import Player
 from game.ui import Renderer, CraftMenu, ShopMenu
 from game.config.input_handler import InputHandler
 from game.core import EventManager
+from game.entities.npc.merchant import Merchant
+
 
 
 class Game:
     """
     Основной класс игры, управляющий циклом и состояниями.
-    
+
     Composition Root — место сборки всех зависимостей.
     """
 
@@ -38,6 +40,8 @@ class Game:
         self.shop_menu = ShopMenu(self.screen)
         self.event_manager = EventManager()
 
+        self.merchant = Merchant(8, 5, self.world)
+
         # Обработчик ввода (использует интерфейсы)
         self.input_handler = InputHandler(
             player=self.player,
@@ -46,6 +50,7 @@ class Game:
             shop_menu=self.shop_menu,
             on_state_change=self._set_state,
             event_manager=self.event_manager,
+            npc=self.merchant,
         )
 
         # Состояние
@@ -97,8 +102,7 @@ class Game:
             self.world.spread_forest(FOREST_SPREAD_CHANCE)
 
         self.world.random_spawn(RANDOM_TREE_CHANCE)
-
-        # Очистка старых событий
+        self.merchant.update()
         self.event_manager.clear_old()
 
     def _draw(self) -> None:
@@ -107,6 +111,7 @@ class Game:
         self.renderer.draw_player(self.player)
         self.renderer.draw_hud(self.player)
         self.renderer.draw_events(self.event_manager)
+        self.renderer.draw_npc(self.merchant)
 
         if self.state == GameState.CRAFT:
             self.craft_menu.draw(self.player)

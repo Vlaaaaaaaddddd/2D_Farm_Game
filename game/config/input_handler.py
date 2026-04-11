@@ -28,6 +28,7 @@ class InputHandler:
         shop_menu: ShopMenu,
         on_state_change: IStateHandler,
         event_manager: IEventManager,
+        npc=None,
     ):
         self.player = player
         self.world = world
@@ -35,18 +36,19 @@ class InputHandler:
         self.shop_menu = shop_menu
         self.on_state_change = on_state_change
         self.event_manager = event_manager
+        self.npc = npc
 
         # Реестр команд
         self.registry = CommandRegistry()
         self._register_commands()
-
+        
     def _register_commands(self) -> None:
         """Зарегистрировать все команды."""
         # Движение
-        self.registry.register("move_left", lambda: MoveCommand(self.player, self.world, -1, 0))
-        self.registry.register("move_right", lambda: MoveCommand(self.player, self.world, 1, 0))
-        self.registry.register("move_up", lambda: MoveCommand(self.player, self.world, 0, -1))
-        self.registry.register("move_down", lambda: MoveCommand(self.player, self.world, 0, 1))
+        self.registry.register("move_left", lambda: MoveCommand(self.player, self.world, -1, 0, self.npc))
+        self.registry.register("move_right", lambda: MoveCommand(self.player, self.world, 1, 0, self.npc))
+        self.registry.register("move_up", lambda: MoveCommand(self.player, self.world, 0, -1, self.npc))
+        self.registry.register("move_down", lambda: MoveCommand(self.player, self.world, 0, 1, self.npc))
 
         # Действия
         self.registry.register("dig_plot", lambda: DigPlotCommand(self.player, self.world))

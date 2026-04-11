@@ -81,13 +81,16 @@ class Player:
         """Проверить возможность продажи (фасад для TradingSystem)."""
         return self._trading.can_sell(item)
 
-    def move(self, dx: int, dy: int, world: IWorld) -> bool:
+    def move(self, dx: int, dy: int, world: IWorld, npc_position: Tuple[int, int] = None) -> bool:
         """Перемещение игрока. Возвращает True если успешно."""
         new_x = self._x + dx
         new_y = self._y + dy
 
         if not world.is_valid_position(new_x, new_y):
             return False
+        
+        if npc_position is not None and npc_position.x == new_x and npc_position.y == new_y:
+            return False  # NPC стоит на клетке
 
         cell = world.get_cell(new_x, new_y)
         if cell == CellType.STONE:

@@ -2,7 +2,7 @@
 import pygame
 
 from game.ui.renderers.world import WorldRenderer
-from game.ui.renderers.entities import PlayerRenderer, HUDRenderer
+from game.ui.renderers.entities import PlayerRenderer, HUDRenderer, NPCRenderer
 from game.core.interfaces import IWorld, IPlayer
 from game.core.events import EventManager
 
@@ -19,6 +19,7 @@ class Renderer:
         self.world_renderer = WorldRenderer(screen)
         self.player_renderer = PlayerRenderer(screen)
         self.hud_renderer = HUDRenderer(screen)
+        self.npc_renderer = NPCRenderer(screen)
 
     def draw_world(self, world: IWorld) -> None:
         """Отрисовать мир."""
@@ -31,6 +32,10 @@ class Renderer:
     def draw_hud(self, player: IPlayer) -> None:
         """Отрисовать HUD."""
         self.hud_renderer.draw_hud(player)
+
+    def draw_npc(self, npc) -> None:
+        """Отрисовать NPC."""
+        self.npc_renderer.draw(npc)
 
     def draw_events(self, event_manager: EventManager) -> None:
         """Отрисовать события."""

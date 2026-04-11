@@ -30,11 +30,8 @@ class SleepState(State):
 
     def enter(self) -> None:
         """Вызывается при входе в состояние."""
-        # TODO: Установи случайный таймер сна:
-        # self.sleep_timer = random.randint(100, 300)  # кадров
-
-        merchant._x = merchant.merchant[0]
-        merchant._y = merchant.merchant[1]
+        self.merchant._x = self.merchant.sleep_point[0] 
+        self.merchant._y = self.merchant.sleep_point[1] 
 
         self.sleep_timer = random.randint(MERCHANT_SLEEP_MIN, MERCHANT_SLEEP_MAX)
 
@@ -46,5 +43,4 @@ class SleepState(State):
 
     def exit(self) -> None:
         """Вызывается при выходе из состояния."""
-        # TODO: Можно добавить сообщение "Торговец проснулся!"
         pass

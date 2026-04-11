@@ -41,13 +41,29 @@ class PlayerRenderer:
 class NPCRenderer:
     """
     Отрисовка NPC.
+
+    Отвечает за отображение NPC на экране по их позициям.
     """
-    def __init__(self, screen):
-        self.screen = screen
-        self.textures = TextureManager()
-    def draw(self, npc):
-        rect = pygame.Rect(npc.x * CELL, npc.y * CELL, CELL, CELL)
-        texture = self.textures.get('merchant')
+
+    def __init__(self, screen: pygame.Surface):
+        self.screen: pygame.Surface = screen
+        self.textures: TextureManager = TextureManager()
+
+    def draw(self, npc) -> None:
+        """
+        Отрисовать NPC.
+
+        Args:
+            npc: Объект NPC с атрибутами x и y
+        """
+        rect: pygame.Rect = pygame.Rect(npc.x * CELL, npc.y * CELL, CELL, CELL)
+
+        # Определяем текстуру по состоянию FSM
+        if hasattr(npc, 'fsm') and npc.fsm.current_state_name == "sleep":
+            texture = self.textures.get('merchant_sleep')
+        else:
+            texture = self.textures.get('merchant')
+
         if texture:
             self.screen.blit(texture, rect)
 

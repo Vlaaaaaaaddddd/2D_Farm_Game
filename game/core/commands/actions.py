@@ -10,14 +10,15 @@ from game.entities import Player
 class MoveCommand(Command):
     """Команда перемещения игрока."""
 
-    def __init__(self, player: Player, world: IWorld, dx: int, dy: int):
+    def __init__(self, player: Player, world: IWorld, dx: int, dy: int, npc=None):
         self.player = player
         self.world = world
         self.dx = dx
         self.dy = dy
+        self.npc = npc
 
     def execute(self) -> Optional[Tuple[bool, str]]:
-        self.player.move(self.dx, self.dy, self.world)
+        self.player.move(self.dx, self.dy, self.world, self.npc)
         return None
 
 
