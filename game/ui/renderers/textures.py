@@ -2,7 +2,8 @@
 from typing import Optional
 import pygame
 
-from game.core.enums import ASSETS_DIR, TEXTURE_FILES, CELL
+from game.config.config import CELL
+from game.core.enums import ASSETS_DIR, TEXTURE_FILES
 
 
 class TextureManager:

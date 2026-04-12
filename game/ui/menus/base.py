@@ -1,8 +1,9 @@
 """Базовый класс меню."""
 import pygame
 
+from game.config.config import WIDTH, HEIGHT
 from game.core import (
-    COLORS, WIDTH, HEIGHT,
+    COLORS,
     MENU_BORDER_WIDTH, MENU_TITLE_Y_OFFSET, MENU_HINT_Y_OFFSET,
     MENU_HINT_X_OFFSET, MENU_ITEM_X_OFFSET, MENU_ITEM_Y_OFFSET, MENU_ITEM_Y_START,
 )

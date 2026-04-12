@@ -49,6 +49,7 @@ class PathFinder:
         """
         start_cell = self.world.get_cell(*start)
         end_cell = self.world.get_cell(*end)
+        
         if start_cell == CellType.STONE or end_cell == CellType.STONE:
             return None
 

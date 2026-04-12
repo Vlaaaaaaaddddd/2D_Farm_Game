@@ -2,14 +2,18 @@
 import pygame
 
 from game.core import (
-    GameState, FPS, WIDTH, HEIGHT,
+    GameState, FPS,
     FOREST_SPREAD_INTERVAL, FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
     SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME,
 )
+from game.config.config import init_from_display
+from game.config import config as game_config
+from game.config.display import get_display_config
 from game.world import World
 from game.entities import Player
 from game.ui import Renderer, CraftMenu, ShopMenu
 from game.config.input_handler import InputHandler
+from game.config.display import get_display_config
 from game.core import EventManager
 from game.entities.npc.merchant import Merchant
 
@@ -26,7 +30,11 @@ class Game:
         pygame.init()
         pygame.mixer.init()
 
-        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        # Рассчитать размеры экрана
+        display_config = get_display_config()
+        init_from_display(display_config)
+
+        self.screen = pygame.display.set_mode((game_config.WIDTH, game_config.HEIGHT))
         pygame.display.set_caption("Sberma Farm")
         self.clock = pygame.time.Clock()
 

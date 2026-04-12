@@ -1,7 +1,8 @@
 """Рендерер игрового мира."""
 import pygame
 
-from game.core.enums import CellType, COLORS, CELL
+from game.core.enums import CellType, COLORS
+from game.config.config import CELL
 from game.core.interfaces import IWorld
 from game.ui.renderers.textures import TextureManager
 

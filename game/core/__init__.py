@@ -1,5 +1,6 @@
 """Базовые системы: константы, события, утилиты."""
 from game.core.enums import *
+from game.config.config import CELL, WIDTH, HEIGHT
 from game.core.events import *
 from game.core.errors import Errors, Messages
 
@@ -9,7 +10,7 @@ __all__ = [
     "GameState",
     "PlantStage",
     "ResourceType",
-    # Константы
+    # Константы 
     "CELL",
     "WIDTH_CELLS",
     "HEIGHT_CELLS",

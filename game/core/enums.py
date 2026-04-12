@@ -1,7 +1,6 @@
 """Перечисления и константы игры."""
 from enum import Enum, auto
 
-
 class CellType(Enum):
     """Типы клеток игрового мира."""
     EMPTY = 0
@@ -47,11 +46,8 @@ class ResourceType(str, Enum):
 
 
 # === ВИДЕО ===
-CELL = 64
 WIDTH_CELLS = 32
 HEIGHT_CELLS = 18
-WIDTH = CELL * WIDTH_CELLS
-HEIGHT = CELL * HEIGHT_CELLS
 FPS = 60
 
 # === БАЛАНС ИГРЫ ===

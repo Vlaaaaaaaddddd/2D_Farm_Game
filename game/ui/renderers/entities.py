@@ -2,8 +2,9 @@
 from typing import Tuple
 import pygame
 
+from game.config.config import CELL, WIDTH, HEIGHT
 from game.core import (
-    COLORS, CELL, WIDTH, HEIGHT,
+    COLORS,
     HUD_PADDING, HUD_BG_COLOR,
     EVENT_PADDING, EVENT_LINE_HEIGHT, EVENT_MARGIN,
 )
