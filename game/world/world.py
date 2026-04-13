@@ -1,8 +1,9 @@
 """Игровой мир с генерацией и обновлением объектов."""
 import random
 from typing import Optional
-from game.core.enums import (
-    CellType, HEIGHT_CELLS, WIDTH_CELLS,
+from game.core.enums import CellType
+from game.config.settings import (
+    WIDTH_CELLS, HEIGHT_CELLS,
     GROWTH_TIME, STAGE_2_AGE, STAGE_3_AGE,
     FOREST_SPREAD_CHANCE, FOREST_SPREAD_INTERVAL, RANDOM_TREE_CHANCE,
     TREE_SPAWN_CHANCE, STONE_SPAWN_CHANCE, FOREST_SPREAD_RANGE,

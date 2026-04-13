@@ -1,7 +1,7 @@
 """Сущности игры: игрок, ресурсы, системы."""
-from game.entities.resources import ResourceStorage
-from game.entities.crafting import CraftingSystem
-from game.entities.trading import TradingSystem
+from game.entities.systems.resource_storage import ResourceStorage
+from game.entities.systems.crafting import CraftingSystem
+from game.entities.systems.trading import TradingSystem
 from game.entities.player import Player
 
 __all__ = [

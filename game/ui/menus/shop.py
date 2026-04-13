@@ -15,13 +15,9 @@ from game.entities import Player
 class ShopMenu(BaseMenu):
     """
     Меню магазина.
-    
+
     Отвечает за отображение товаров и навигацию.
     """
-
-    BALANCE_X_OFFSET = 140
-    BALANCE_Y_OFFSET = 55
-    SHOP_ITEM_Y_START = 100
 
     def __init__(self, screen: pygame.Surface):
         super().__init__(screen, width=450, height=350, title="МАГАЗИН")

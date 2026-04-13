@@ -4,7 +4,7 @@ from typing import Tuple, TYPE_CHECKING
 
 from game.entities.npc.base import NPC
 from game.core.fsm.fsm import FSM
-from game.core.enums import WIDTH_CELLS, HEIGHT_CELLS
+from game.config.settings import WIDTH_CELLS, HEIGHT_CELLS
 from game.entities.npc.states import SleepState, WalkState
 from game.core.pathfinding import PathFinder
 

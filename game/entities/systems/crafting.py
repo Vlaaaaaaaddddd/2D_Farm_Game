@@ -3,7 +3,7 @@ from typing import Tuple, TYPE_CHECKING
 
 from game.core.enums import ResourceType
 from game.core.errors import Errors, Messages
-from game.entities.resources import ResourceStorage
+from game.entities.systems.resource_storage import ResourceStorage
 from game.config.recipes import CraftRecipe
 
 

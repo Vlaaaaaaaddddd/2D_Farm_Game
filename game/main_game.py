@@ -12,7 +12,7 @@ from game.config.display import get_display_config
 from game.world import World
 from game.entities import Player
 from game.ui import Renderer, CraftMenu, ShopMenu
-from game.config.input_handler import InputHandler
+from game.core.input_handler import InputHandler
 from game.config.display import get_display_config
 from game.core import EventManager
 from game.entities.npc.merchant import Merchant

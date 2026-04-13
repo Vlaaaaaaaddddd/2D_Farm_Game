@@ -1,6 +1,6 @@
 """Динамическая конфигурация дисплея."""
 import pygame
-from game.core.enums import WIDTH_CELLS, HEIGHT_CELLS
+from game.config.settings import WIDTH_CELLS, HEIGHT_CELLS
 
 
 def get_display_config(

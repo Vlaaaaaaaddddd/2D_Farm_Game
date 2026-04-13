@@ -3,6 +3,7 @@ from typing import Callable, Optional, Tuple
 import pygame
 
 from game.core.enums import GameState
+from game.config.keybinds import GAME_KEYBINDS, TOGGLE_STATE_KEY
 from game.entities import Player
 from game.core.interfaces import IWorld, IEventManager, IStateHandler
 from game.ui import CraftMenu, ShopMenu
@@ -72,7 +73,7 @@ class InputHandler:
         if event.type != pygame.KEYDOWN:
             return
 
-        if event.key == pygame.K_TAB:
+        if event.key == TOGGLE_STATE_KEY:
             self._handle_tab(state)
         elif state == GameState.GAME:
             self._handle_game_input(event)
@@ -93,21 +94,10 @@ class InputHandler:
     def _handle_game_input(self, event: pygame.event.Event) -> None:
         """
         Ввод в режиме игры.
-        
+
         Использует реестр команд вместо прямых вызовов.
         """
-        # Карта привязки клавиш к командам
-        key_to_command = {
-            pygame.K_LEFT: "move_left",
-            pygame.K_RIGHT: "move_right",
-            pygame.K_UP: "move_up",
-            pygame.K_DOWN: "move_down",
-            pygame.K_b: "dig_plot",
-            pygame.K_s: "plant_seed",
-            pygame.K_SPACE: "action_primary",
-        }
-
-        command_key = key_to_command.get(event.key)
+        command_key = GAME_KEYBINDS.get(event.key)
         if command_key:
             result = self.registry.execute(command_key)
             self._add_event_from_result(result)

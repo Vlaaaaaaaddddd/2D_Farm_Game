@@ -1,0 +1,30 @@
+"""Настройки и баланс игры."""
+
+# === ВИДЕО ===
+WIDTH_CELLS = 32
+HEIGHT_CELLS = 18
+FPS = 60
+
+# === БАЛАНС ИГРЫ ===
+# Рост растений
+GROWTH_TIME = 1200
+STAGE_2_AGE = 300
+STAGE_3_AGE = 600
+
+# NPC
+MERCHANT_SLEEP_MIN = 300
+MERCHANT_SLEEP_MAX = 1000
+MERCHANT_MOVE_INTERVAL = 60
+
+# Генерация мира
+TREE_SPAWN_CHANCE = 0.1
+STONE_SPAWN_CHANCE = 0.2
+RANDOM_TREE_CHANCE = 0.00015
+
+# Распространение леса
+FOREST_SPREAD_CHANCE = 0.003
+FOREST_SPREAD_INTERVAL = 480
+FOREST_SPREAD_RANGE = 2
+
+# Шансы действий
+SEED_DROP_CHANCE = 0.5

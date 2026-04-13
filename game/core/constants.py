@@ -1,0 +1,60 @@
+"""Визуальные константы, цвета и пути к ассетам."""
+
+# === UI КОНСТАНТЫ ===
+# Меню
+MENU_BORDER_WIDTH = 3
+MENU_TITLE_Y_OFFSET = 20
+MENU_HINT_Y_OFFSET = 30
+MENU_HINT_X_OFFSET = 80
+MENU_ITEM_X_OFFSET = 40
+MENU_ITEM_Y_OFFSET = 40
+MENU_ITEM_Y_START = 80
+
+# HUD
+HUD_PADDING = 5
+HUD_BG_COLOR = (0, 0, 0)
+
+# События
+EVENT_PADDING = 5
+EVENT_LINE_HEIGHT = 25
+EVENT_MARGIN = 10
+
+# ShopMenu
+SHOP_BALANCE_X_OFFSET = 140
+SHOP_BALANCE_Y_OFFSET = 55
+SHOP_ITEM_Y_START = 100
+
+# === ЦВЕТА ===
+COLORS = {
+    'BG': (21, 120, 0),
+    'TEXT': (255, 255, 255),
+    'MENU_BG': (50, 50, 50),
+    'MENU_BORDER': (255, 255, 255),
+    'SELECTION': (255, 255, 0),
+    'ERROR': (255, 100, 100),
+    'INACTIVE': (200, 200, 200),
+    'BALANCE': (255, 215, 0),
+    'EVENT_SUCCESS': (100, 255, 100),
+    'EVENT_ERROR': (255, 100, 100),
+    'EVENT_INFO': (255, 255, 100),
+}
+
+# === АССЕТЫ ===
+ASSETS_DIR = "game/assets/images"
+SOUND_DIR = "game/assets/sounds"
+BGMUSIC_FILE = "background.mp3"
+BGMUSIC_VOLUME = 0.5
+
+# === ТЕКСТУРЫ ===
+TEXTURE_FILES = {
+    'grass': 'grass.png',
+    'farm_plot': 'farm_plot.png',
+    'tree': 'tree.png',
+    'stone': 'stone.png',
+    'stage1': 'stage1.png',
+    'stage2': 'stage2.png',
+    'stage3': 'stage3.png',
+    'character': 'character_front.png',
+    'merchant': 'merchant.png',
+    'merchant_sleep': 'merchant_sleep.png',
+}

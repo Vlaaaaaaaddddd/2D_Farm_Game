@@ -1,7 +1,7 @@
 """Состояние SLEEP — торговец спит в точке спавна."""
 import random
 from game.core.fsm.state import State
-from game.core.enums import MERCHANT_SLEEP_MIN, MERCHANT_SLEEP_MAX
+from game.config.settings import MERCHANT_SLEEP_MIN, MERCHANT_SLEEP_MAX
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

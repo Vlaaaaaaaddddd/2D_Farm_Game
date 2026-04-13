@@ -1,7 +1,8 @@
 """Состояние WALK — торговец гуляет."""
 import random
 from game.core.fsm.state import State
-from game.core.enums import WIDTH_CELLS, HEIGHT_CELLS, CellType, MERCHANT_MOVE_INTERVAL
+from game.core.enums import CellType
+from game.config.settings import WIDTH_CELLS, HEIGHT_CELLS, MERCHANT_MOVE_INTERVAL
 from typing import TYPE_CHECKING, List, Tuple
 
 if TYPE_CHECKING:
