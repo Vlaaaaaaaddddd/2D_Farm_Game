@@ -89,7 +89,7 @@ class Player:
 
         if not world.is_valid_position(new_x, new_y):
             return False
-        
+
         if npc_position is not None and npc_position.x == new_x and npc_position.y == new_y:
             return False  # NPC стоит на клетке
 

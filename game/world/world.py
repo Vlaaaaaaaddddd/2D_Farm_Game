@@ -1,6 +1,6 @@
 """Игровой мир с генерацией и обновлением объектов."""
 import random
-from typing import Optional
+from typing import Optional, Tuple
 from game.core.enums import CellType
 from game.config.settings import (
     WIDTH_CELLS, HEIGHT_CELLS,
@@ -13,11 +13,15 @@ from game.config.settings import (
 class World:
     """Игровой мир с клетками и растениями."""
 
-    def __init__(self):
+    # Зарезервированная зона вокруг точки спавна торговца
+    MERCHANT_SPAWN_SAFE_RADIUS = 1
+
+    def __init__(self, merchant_spawn: Optional[Tuple[int, int]] = None):
         self._rows = HEIGHT_CELLS
         self._cols = WIDTH_CELLS
         self._grid: list[list[CellType]] = []
         self._plant_age: list[list[int]] = []
+        self._merchant_spawn = merchant_spawn or (8, 5)
         self.generate()
 
     @property
@@ -51,6 +55,29 @@ class World:
                 age_row.append(-1)
             self._grid.append(row)
             self._plant_age.append(age_row)
+
+        # Очистить безопасную зону вокруг точки спавна торговца
+        self._clear_merchant_spawn_zone()
+
+    def _clear_merchant_spawn_zone(self) -> None:
+        """
+        Гарантировать, что зона вокруг точки спавна торговца свободна
+        от камней и деревьев. Иначе торговец застрянет при старте.
+        """
+        sx, sy = self._merchant_spawn
+        radius = self.MERCHANT_SPAWN_SAFE_RADIUS
+        for dy in range(-radius, radius + 1):
+            for dx in range(-radius, radius + 1):
+                nx, ny = sx + dx, sy + dy
+                if self.is_valid_position(nx, ny):
+                    cell = self._grid[ny][nx]
+                    if cell in (CellType.STONE, CellType.TREE):
+                        self._grid[ny][nx] = CellType.EMPTY
+
+    @property
+    def merchant_spawn(self) -> Tuple[int, int]:
+        """Точка спавна торговца (для передачи в Merchant)."""
+        return self._merchant_spawn
 
     def is_valid_position(self, x: int, y: int) -> bool:
         """Проверка корректности позиции."""

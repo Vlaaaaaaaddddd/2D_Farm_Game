@@ -1,8 +1,8 @@
 """Настройки и баланс игры."""
 
 # === ВИДЕО ===
-WIDTH_CELLS = 32
-HEIGHT_CELLS = 18
+WIDTH_CELLS = 30
+HEIGHT_CELLS = 16
 FPS = 60
 
 # === БАЛАНС ИГРЫ ===

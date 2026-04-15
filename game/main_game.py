@@ -2,21 +2,17 @@
 import pygame
 
 from game.core import (
-    GameState, FPS,
+    GameState, FPS, CELL, WIDTH, HEIGHT,
     FOREST_SPREAD_INTERVAL, FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
     SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME,
 )
-from game.config.config import init_from_display
-from game.config import config as game_config
-from game.config.display import get_display_config
+from game.config.display import CELL, WIDTH, HEIGHT
 from game.world import World
 from game.entities import Player
 from game.ui import Renderer, CraftMenu, ShopMenu
 from game.core.input_handler import InputHandler
-from game.config.display import get_display_config
 from game.core import EventManager
 from game.entities.npc.merchant import Merchant
-
 
 
 class Game:
@@ -30,11 +26,7 @@ class Game:
         pygame.init()
         pygame.mixer.init()
 
-        # Рассчитать размеры экрана
-        display_config = get_display_config()
-        init_from_display(display_config)
-
-        self.screen = pygame.display.set_mode((game_config.WIDTH, game_config.HEIGHT))
+        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
         pygame.display.set_caption("Sberma Farm")
         self.clock = pygame.time.Clock()
 
@@ -48,7 +40,8 @@ class Game:
         self.shop_menu = ShopMenu(self.screen)
         self.event_manager = EventManager()
 
-        self.merchant = Merchant(8, 5, self.world)
+        spawn_x, spawn_y = self.world.merchant_spawn
+        self.merchant = Merchant(spawn_x, spawn_y, self.world)
 
         # Обработчик ввода (использует интерфейсы)
         self.input_handler = InputHandler(

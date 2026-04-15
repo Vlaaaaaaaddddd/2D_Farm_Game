@@ -7,7 +7,7 @@ from game.core.enums import CellType
 class IWorld(Protocol):
     """
     Интерфейс игрового мира.
-    
+
     Позволяет зависеть от абстракции мира, а не конкретной реализации.
     """
 
