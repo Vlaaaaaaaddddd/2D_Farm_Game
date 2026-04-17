@@ -17,8 +17,7 @@ class CellType(Enum):
 class GameState(Enum):
     """Состояния игры."""
     GAME = 0
-    CRAFT = 1
-    SHOP = 2
+    SHOP = 1
 
 
 class PlantStage(Enum):
@@ -32,9 +31,9 @@ class PlantStage(Enum):
 
 class ResourceType(str, Enum):
     """
-    Типы ресурсов.
+    Типы ресурсов
 
-    Использование::
+    Использование:
 
         if resource == ResourceType.WOOD:
             storage.add(ResourceType.SEEDS, 5)

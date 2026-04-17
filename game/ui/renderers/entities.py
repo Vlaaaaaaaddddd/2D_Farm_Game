@@ -41,9 +41,7 @@ class PlayerRenderer:
 
 class NPCRenderer:
     """
-    Отрисовка NPC.
-
-    Отвечает за отображение NPC на экране по их позициям.
+    Отрисовка NPS
     """
 
     def __init__(self, screen: pygame.Surface, texture_manager: TextureManager):
@@ -52,7 +50,7 @@ class NPCRenderer:
 
     def draw(self, npc) -> None:
         """
-        Отрисовать NPC.
+        Отрисовать NPC
 
         Args:
             npc: Объект NPC с атрибутами x, y и texture_name
@@ -64,7 +62,7 @@ class NPCRenderer:
 
 class HUDRenderer:
     """
-    Отрисовка HUD (интерфейса).
+    Отрисовка HUD 
     """
 
     def __init__(self, screen: pygame.Surface):
@@ -78,7 +76,7 @@ class HUDRenderer:
         Args:
             player: Объект игрока для отображения инвентаря
         """
-        text: str = f"{player.storage.get_inventory_str()} | TAB - меню"
+        text: str = f"{player.storage.get_inventory_str()}"
         text_surf: pygame.Surface = self.font.render(text, True, COLORS['TEXT'])
 
         # Фон
@@ -100,14 +98,13 @@ class HUDRenderer:
         events = event_manager.get_active()
         event_font = self.font
 
-        # Маппинг типов событий к цветам
         event_type_colors = {
             "success": COLORS['EVENT_SUCCESS'],
             "error": COLORS['EVENT_ERROR'],
             "info": COLORS['EVENT_INFO'],
         }
 
-        # Рисуем события снизу вверх
+        # события рисуются снизу вверх 
         for i, event in enumerate(reversed(events)):
             color: Tuple[int, int, int] = event_type_colors.get(
                 event.event_type, COLORS['TEXT']

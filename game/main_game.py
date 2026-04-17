@@ -4,12 +4,13 @@ import pygame
 from game.core import (
     GameState, FPS, CELL, WIDTH, HEIGHT,
     FOREST_SPREAD_INTERVAL, FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
-    SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME,
+    SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME 
 )
 from game.config.display import CELL, WIDTH, HEIGHT
+from game.config.settings import  PLAYER_SPAWN, MERCHANT_SPAWN
 from game.world import World
 from game.entities import Player
-from game.ui import Renderer, CraftMenu, ShopMenu
+from game.ui import Renderer, ShopMenu
 from game.core.input_handler import InputHandler
 from game.core import EventManager
 from game.entities.npc.merchant import Merchant
@@ -34,20 +35,17 @@ class Game:
 
         # Игровые объекты
         self.world = World()
-        self.player = Player(5, 5)
+        self.player = Player(*PLAYER_SPAWN)
         self.renderer = Renderer(self.screen)
-        self.craft_menu = CraftMenu(self.screen)
         self.shop_menu = ShopMenu(self.screen)
         self.event_manager = EventManager()
 
-        spawn_x, spawn_y = self.world.merchant_spawn
-        self.merchant = Merchant(spawn_x, spawn_y, self.world)
+        self.merchant = Merchant(*MERCHANT_SPAWN, self.world)
 
         # Обработчик ввода (использует интерфейсы)
         self.input_handler = InputHandler(
             player=self.player,
             world=self.world,
-            craft_menu=self.craft_menu,
             shop_menu=self.shop_menu,
             on_state_change=self._set_state,
             event_manager=self.event_manager,
@@ -60,7 +58,6 @@ class Game:
         self.tick = 0
 
     def _load_music(self) -> None:
-        """Загрузить фоновую музыку."""
         try:
             pygame.mixer.music.load(f"{SOUND_DIR}/{BGMUSIC_FILE}")
             pygame.mixer.music.play(-1)
@@ -69,11 +66,9 @@ class Game:
             print(f"Не удалось загрузить музыку: {e}")
 
     def _set_state(self, state: GameState) -> None:
-        """Установить состояние игры."""
         self.state = state
 
     def run(self) -> None:
-        """Запустить игровой цикл."""
         while self.running:
             self.clock.tick(FPS)
             self.tick += 1
@@ -87,7 +82,7 @@ class Game:
         pygame.quit()
 
     def _handle_events(self) -> None:
-        """Обработка событий."""
+        """Обработка событий"""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
@@ -96,7 +91,7 @@ class Game:
             self.input_handler.handle_event(event, self.state)
 
     def _update(self) -> None:
-        """Обновление игрового мира."""
+        """Обновление игрового мира"""
         self.world.update_plants()
 
         if self.tick % FOREST_SPREAD_INTERVAL == 0:
@@ -107,14 +102,12 @@ class Game:
         self.event_manager.clear_old()
 
     def _draw(self) -> None:
-        """Отрисовка."""
+        """Отрисовка"""
         self.renderer.draw_world(self.world)
         self.renderer.draw_player(self.player)
         self.renderer.draw_hud(self.player)
         self.renderer.draw_events(self.event_manager)
         self.renderer.draw_npc(self.merchant)
 
-        if self.state == GameState.CRAFT:
-            self.craft_menu.draw(self.player)
-        elif self.state == GameState.SHOP:
+        if self.state == GameState.SHOP:
             self.shop_menu.draw(self.player)

@@ -6,7 +6,7 @@ from game.core.enums import GameState
 from game.config.keybinds import GAME_KEYBINDS, TOGGLE_STATE_KEY
 from game.entities import Player
 from game.core.interfaces import IWorld, IEventManager, IStateHandler
-from game.ui import CraftMenu, ShopMenu
+from game.ui import ShopMenu
 from game.core.commands import (
     CommandRegistry,
     MoveCommand,
@@ -25,7 +25,6 @@ class InputHandler:
         self,
         player: Player,
         world: IWorld,
-        craft_menu: CraftMenu,
         shop_menu: ShopMenu,
         on_state_change: IStateHandler,
         event_manager: IEventManager,
@@ -33,11 +32,11 @@ class InputHandler:
     ):
         self.player = player
         self.world = world
-        self.craft_menu = craft_menu
         self.shop_menu = shop_menu
         self.on_state_change = on_state_change
         self.event_manager = event_manager
         self.npc = npc
+        self.merchant = npc  # для проверки расстояния до торговца
 
         # Реестр команд
         self.registry = CommandRegistry()
@@ -77,17 +76,14 @@ class InputHandler:
             self._handle_tab(state)
         elif state == GameState.GAME:
             self._handle_game_input(event)
-        elif state == GameState.CRAFT:
-            self._handle_craft_input(event)
         elif state == GameState.SHOP:
             self._handle_shop_input(event)
 
     def _handle_tab(self, state: GameState) -> None:
-        """Переключение между состояниями."""
+        """Открыть магазин, только если игрок рядом с торговцем"""
         if state == GameState.GAME:
-            self.on_state_change(GameState.CRAFT)
-        elif state == GameState.CRAFT:
-            self.on_state_change(GameState.SHOP)
+            if self.npc is not None and self.merchant.is_player_nearby(self.player):
+                self.on_state_change(GameState.SHOP)
         elif state == GameState.SHOP:
             self.on_state_change(GameState.GAME)
 
@@ -102,10 +98,6 @@ class InputHandler:
             result = self.registry.execute(command_key)
             self._add_event_from_result(result)
 
-    def _handle_craft_input(self, event: pygame.event.Event) -> None:
-        """Ввод в меню крафта."""
-        result = self.craft_menu.handle_input(event, self.player)
-        self._add_event_from_result(result)
 
     def _handle_shop_input(self, event: pygame.event.Event) -> None:
         """Ввод в меню магазина."""

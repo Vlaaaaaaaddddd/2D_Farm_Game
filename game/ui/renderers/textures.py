@@ -7,12 +7,6 @@ from game.core.constants import ASSETS_DIR, TEXTURE_FILES
 
 
 class TextureManager:
-    """
-    Менеджер текстур.
-    
-    Отвечает ТОЛЬКО за загрузку и предоставление текстур.
-    """
-
     def __init__(self):
         self.textures: dict[str, Optional[pygame.Surface]] = {}
         self._load()
@@ -29,9 +23,9 @@ class TextureManager:
                 self.textures[name] = None
 
     def get(self, name: str) -> Optional[pygame.Surface]:
-        """Получить текстуру по имени."""
+        """Получить текстуру по имени"""
         return self.textures.get(name)
 
     def has(self, name: str) -> bool:
-        """Проверить наличие текстуры."""
+        """Проверить наличие текстуры"""
         return name in self.textures and self.textures[name] is not None

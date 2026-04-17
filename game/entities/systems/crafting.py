@@ -27,7 +27,7 @@ class CraftingSystem:
         Returns:
             True если можно скрафтить
         """
-        # Проверка на уникальный предмет (мотыга)
+        # Проверка на мотыгу 
         if recipe.key == ResourceType.HOE and self.storage.has_hoe:
             return False
 

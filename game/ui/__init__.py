@@ -1,6 +1,6 @@
 """UI компоненты: рендереры и меню."""
 from game.ui.renderers import Renderer, TextureManager, WorldRenderer, PlayerRenderer, HUDRenderer
-from game.ui.menus import BaseMenu, CraftMenu, ShopMenu
+from game.ui.menus import BaseMenu, ShopMenu
 
 __all__ = [
     # Рендереры
@@ -11,6 +11,5 @@ __all__ = [
     "HUDRenderer",
     # Меню
     "BaseMenu",
-    "CraftMenu",
     "ShopMenu",
 ]

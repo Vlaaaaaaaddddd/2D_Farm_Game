@@ -6,14 +6,12 @@ from game.core.enums import CellType, ResourceType
 
 @dataclass
 class CraftRecipe:
-    """Рецепт крафта."""
     name: str
     cost_wood: int
     cost_seeds: int
-    key: ResourceType  # Используем ResourceType вместо str
+    key: ResourceType 
 
     def can_craft(self, wood: int, seeds: int, has_item: bool = False) -> bool:
-        """Проверка возможности крафта."""
         if has_item and self.key == ResourceType.HOE:
             return False
         return wood >= self.cost_wood and seeds >= self.cost_seeds
@@ -21,10 +19,9 @@ class CraftRecipe:
 
 @dataclass
 class ShopItem:
-    """Товар магазина."""
     name: str
     item_type: str  # "buy" или "sell"
-    resource: ResourceType  # Используем ResourceType вместо str
+    resource: ResourceType 
     amount: int
     cost: int = 0  # Для покупки
     price: int = 0  # Для продажи
@@ -37,7 +34,6 @@ class ShopItem:
 
 @dataclass
 class BuildRecipe:
-    """Рецепт строительства."""
     name: str
     cost_wood: int
     cost_seeds: int
@@ -45,7 +41,6 @@ class BuildRecipe:
 
 @dataclass
 class PlantRecipe:
-    """Рецепт посадки."""
     name: str
     cost_seeds: int
     cell_type: CellType
@@ -54,8 +49,6 @@ class PlantRecipe:
 # КРАФТЫ
 CRAFT_RECIPES = [
     CraftRecipe(name="Мотыга", cost_wood=3, cost_seeds=0, key=ResourceType.HOE),
-    CraftRecipe(name="Супер-семя", cost_wood=0, cost_seeds=5, key=ResourceType.SUPER_SEED),
-    CraftRecipe(name="Забор", cost_wood=2, cost_seeds=0, key=ResourceType.FENCE),
 ]
 
 # ТОВАРЫ В МАГАЗИНЕ

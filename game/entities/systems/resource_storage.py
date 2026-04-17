@@ -8,7 +8,7 @@ from game.core.errors import Errors
 
 @dataclass
 class ResourceStorage:
-    """Хранение ресурсов игрока."""
+    """Хранение ресурсов игрока"""
     wood: int = 5
     seeds: int = 0
     coins: int = 10
@@ -20,7 +20,7 @@ class ResourceStorage:
 
     @property
     def has_hoe(self) -> bool:
-        """Проверить наличие мотыги."""
+        """Проверить наличие мотыги"""
         return bool(self._tools.get("hoe"))
 
     def add_resource(self, resource: ResourceType, amount: int) -> bool:
@@ -75,7 +75,6 @@ class ResourceStorage:
         return True, ""
 
     def has_resource(self, resource: ResourceType, amount: int) -> bool:
-        """Проверить наличие ресурса в нужном количестве."""
         if resource == ResourceType.WOOD:
             return self.wood >= amount
         elif resource == ResourceType.SEEDS:
@@ -85,11 +84,9 @@ class ResourceStorage:
         return False
 
     def get_tool_count(self, tool: str) -> int | bool:
-        """Получить количество инструмента или False."""
         return self._tools.get(tool, False)
 
     def add_tool(self, tool: str, amount: int = 1) -> None:
-        """Добавить инструмент (увеличить счётчик)."""
         current = self._tools.get(tool, 0)
         if isinstance(current, int):
             self._tools[tool] = current + amount
@@ -97,11 +94,9 @@ class ResourceStorage:
             self._tools[tool] = amount
 
     def set_tool(self, tool: str, value: int | bool) -> None:
-        """Установить значение инструмента."""
         self._tools[tool] = value
 
     def get_inventory_str(self) -> str:
-        """Получить строку инвентаря для HUD."""
         hoe_status = "ЕСТЬ" if self.has_hoe else "НЕТ"
         return (f"Дерево: {self.wood} | Семена: {self.seeds} | "
                 f"Монеты: {self.coins} | Мотыга: {hoe_status}")

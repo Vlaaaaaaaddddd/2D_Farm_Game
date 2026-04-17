@@ -6,22 +6,22 @@ from game.config.settings import (
     WIDTH_CELLS, HEIGHT_CELLS,
     GROWTH_TIME, STAGE_2_AGE, STAGE_3_AGE,
     FOREST_SPREAD_CHANCE, FOREST_SPREAD_INTERVAL, RANDOM_TREE_CHANCE,
-    TREE_SPAWN_CHANCE, STONE_SPAWN_CHANCE, FOREST_SPREAD_RANGE,
+    TREE_SPAWN_CHANCE, STONE_SPAWN_CHANCE, FOREST_SPREAD_RANGE, SPAWN_SAFE_RADIUS,
+    MERCHANT_SPAWN, PLAYER_SPAWN
 )
 
 
 class World:
     """Игровой мир с клетками и растениями."""
+    
 
-    # Зарезервированная зона вокруг точки спавна торговца
-    MERCHANT_SPAWN_SAFE_RADIUS = 1
-
-    def __init__(self, merchant_spawn: Optional[Tuple[int, int]] = None):
+    def __init__(self):
         self._rows = HEIGHT_CELLS
         self._cols = WIDTH_CELLS
         self._grid: list[list[CellType]] = []
         self._plant_age: list[list[int]] = []
-        self._merchant_spawn = merchant_spawn or (8, 5)
+        self._merchant_spawn = MERCHANT_SPAWN
+        self._player_spawn = PLAYER_SPAWN
         self.generate()
 
     @property
@@ -56,63 +56,64 @@ class World:
             self._grid.append(row)
             self._plant_age.append(age_row)
 
-        # Очистить безопасную зону вокруг точки спавна торговца
-        self._clear_merchant_spawn_zone()
+        # Очистить зону вокруг точек спавна 
+        self._clear_all_spawn_zones()
 
-    def _clear_merchant_spawn_zone(self) -> None:
-        """
-        Гарантировать, что зона вокруг точки спавна торговца свободна
-        от камней и деревьев. Иначе торговец застрянет при старте.
-        """
-        sx, sy = self._merchant_spawn
-        radius = self.MERCHANT_SPAWN_SAFE_RADIUS
+    def _clear_area(self, center_x: int, center_y: int, radius: int) -> None:
+        """Очищает зону вокруг указанных координат, превращая препятствия в EMPTY."""
         for dy in range(-radius, radius + 1):
             for dx in range(-radius, radius + 1):
-                nx, ny = sx + dx, sy + dy
+                nx, ny = center_x + dx, center_y + dy
                 if self.is_valid_position(nx, ny):
-                    cell = self._grid[ny][nx]
-                    if cell in (CellType.STONE, CellType.TREE):
+                    if self._grid[ny][nx] == CellType.STONE:
                         self._grid[ny][nx] = CellType.EMPTY
 
-    @property
-    def merchant_spawn(self) -> Tuple[int, int]:
-        """Точка спавна торговца (для передачи в Merchant)."""
-        return self._merchant_spawn
+
+    def _clear_all_spawn_zones(self) -> None:
+        """Очищает зоны вокруг всех ключевых точек спавна."""
+        # Собираем все точки, которые нужно очистить
+        spawn_points = [
+            self._player_spawn,
+            self._merchant_spawn,
+            # Потом сюда добавятся другие 
+        ]
+
+        for point in spawn_points:
+            if point:  # Проверка на случай, если точка Optional
+                sx, sy = point
+                self._clear_area(sx, sy, SPAWN_SAFE_RADIUS)
 
     def is_valid_position(self, x: int, y: int) -> bool:
-        """Проверка корректности позиции."""
+        """Проверка корректности позиции"""
         return 0 <= x < self._cols and 0 <= y < self._rows
 
     def get_cell(self, x: int, y: int) -> Optional[CellType]:
-        """Получить тип клетки."""
+        """Получить тип клетки"""
         if self.is_valid_position(x, y):
             return self._grid[y][x]
         return None
 
     def set_cell(self, x: int, y: int, cell_type: CellType) -> bool:
-        """Установить тип клетки."""
+        """Установить тип клетки"""
         if self.is_valid_position(x, y):
             self._grid[y][x] = cell_type
             return True
         return False
 
     def get_plant_age(self, x: int, y: int) -> int:
-        """Получить возраст растения."""
         if self.is_valid_position(x, y):
             return self._plant_age[y][x]
         return -1
 
     def set_plant_age(self, x: int, y: int, age: int) -> None:
-        """Установить возраст растения."""
         if self.is_valid_position(x, y):
             self._plant_age[y][x] = age
 
     def reset_plant_age(self, x: int, y: int) -> None:
-        """Сбросить возраст растения."""
         self.set_plant_age(x, y, -1)
 
     def update_plants(self) -> None:
-        """Обновить растения: рост и стадии."""
+        """Обновить растения"""
         for y in range(self._rows):
             for x in range(self._cols):
                 cell = self._grid[y][x]
@@ -128,7 +129,7 @@ class World:
                         self._grid[y][x] = CellType.PLANTED
 
     def spread_forest(self, chance: float = FOREST_SPREAD_CHANCE) -> None:
-        """Распространение деревьев от существующих."""
+        """Распространение деревьев от существующих"""
         new_trees = []
         for y in range(self._rows):
             for x in range(self._cols):
@@ -150,7 +151,7 @@ class World:
             self._grid[y][x] = CellType.TREE
 
     def random_spawn(self, chance: float = RANDOM_TREE_CHANCE) -> None:
-        """Случайное появление нового дерева."""
+        """Случайное появление нового дерева"""
         if random.random() < chance:
             x = random.randint(0, self._cols - 1)
             y = random.randint(0, self._rows - 1)
@@ -158,7 +159,7 @@ class World:
                 self._grid[y][x] = CellType.TREE
 
     def iter_cells(self):
-        """Итератор по всем клеткам мира."""
+        """Итератор по всем клеткам мира"""
         for y in range(self._rows):
             for x in range(self._cols):
                 yield x, y, self._grid[y][x]
