@@ -6,7 +6,7 @@ from game.core.enums import GameState
 from game.config.keybinds import GAME_KEYBINDS, TOGGLE_STATE_KEY
 from game.entities import Player
 from game.core.interfaces import IWorld, IEventManager, IStateHandler
-from game.ui import ShopMenu
+from game.ui import MerchantMenu
 from game.core.commands import (
     CommandRegistry,
     MoveCommand,
@@ -25,14 +25,14 @@ class InputHandler:
         self,
         player: Player,
         world: IWorld,
-        shop_menu: ShopMenu,
+        merchant_menu: MerchantMenu,
         on_state_change: IStateHandler,
         event_manager: IEventManager,
         npc=None,
     ):
         self.player = player
         self.world = world
-        self.shop_menu = shop_menu
+        self.merchant_menu = merchant_menu
         self.on_state_change = on_state_change
         self.event_manager = event_manager
         self.npc = npc
@@ -100,6 +100,6 @@ class InputHandler:
 
 
     def _handle_shop_input(self, event: pygame.event.Event) -> None:
-        """Ввод в меню магазина."""
-        result = self.shop_menu.handle_input(event, self.player)
+        """Ввод в меню торговца"""
+        result = self.merchant_menu.handle_input(event, self.player)
         self._add_event_from_result(result)

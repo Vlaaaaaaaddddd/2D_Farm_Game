@@ -1,6 +1,22 @@
 """Интерфейсы (Protocol) для основных компонентов игры."""
-from typing import Optional, Tuple, Protocol, runtime_checkable
-from game.core.enums import CellType
+from typing import Iterator, Optional, Protocol, Tuple, runtime_checkable
+
+from game.core.enums import CellType, GameState
+
+
+@runtime_checkable
+class IGridOccupant(Protocol):
+    """Сущность, занимающая одну клетку сетки (например NPC для коллизии с игроком)."""
+
+    @property
+    def x(self) -> int:
+        """Клетка X."""
+        ...
+
+    @property
+    def y(self) -> int:
+        """Клетка Y."""
+        ...
 
 
 @runtime_checkable
@@ -35,28 +51,8 @@ class IWorld(Protocol):
         """Сбросить возраст растения."""
         ...
 
-
-@runtime_checkable
-class IPlayer(Protocol):
-    """
-    Интерфейс игрока.
-    
-    Определяет минимальный набор свойств и методов для взаимодействия с игроком.
-    """
-
-    @property
-    def x(self) -> int:
-        """Позиция X."""
-        ...
-
-    @property
-    def y(self) -> int:
-        """Позиция Y."""
-        ...
-
-    @property
-    def has_hoe(self) -> bool:
-        """Проверить наличие мотыги."""
+    def iter_cells(self) -> Iterator[Tuple[int, int, CellType]]:
+        """Итерация по клеткам (x, y, тип)."""
         ...
 
 
@@ -64,7 +60,7 @@ class IPlayer(Protocol):
 class IStorage(Protocol):
     """
     Интерфейс хранилища ресурсов.
-    
+
     Используется системами крафта и торговли.
     """
 
@@ -100,6 +96,39 @@ class IStorage(Protocol):
         """Проверить наличие мотыги."""
         ...
 
+    def get_inventory_str(self) -> str:
+        """Строка инвентаря для HUD."""
+        ...
+
+
+@runtime_checkable
+class IPlayer(Protocol):
+    """
+    Интерфейс игрока.
+
+    Минимальный набор для движения, отрисовки и HUD.
+    """
+
+    @property
+    def x(self) -> int:
+        """Позиция X."""
+        ...
+
+    @property
+    def y(self) -> int:
+        """Позиция Y."""
+        ...
+
+    @property
+    def has_hoe(self) -> bool:
+        """Проверить наличие мотыги."""
+        ...
+
+    @property
+    def storage(self) -> IStorage:
+        """Ресурсы и инструменты."""
+        ...
+
 
 @runtime_checkable
 class IEventManager(Protocol):
@@ -118,6 +147,6 @@ class IStateHandler(Protocol):
     Интерфейс обработчика состояний.
     """
 
-    def __call__(self, state) -> None:
+    def __call__(self, state: GameState) -> None:
         """Изменить состояние игры."""
         ...

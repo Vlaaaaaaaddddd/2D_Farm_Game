@@ -1,16 +1,18 @@
 """Экспорт всех интерфейсов."""
 from game.core.interfaces.protocols import (
+    IGridOccupant,
     IWorld,
-    IPlayer,
     IStorage,
+    IPlayer,
     IEventManager,
     IStateHandler,
 )
 
 __all__ = [
+    "IGridOccupant",
     "IWorld",
-    "IPlayer",
     "IStorage",
+    "IPlayer",
     "IEventManager",
     "IStateHandler",
 ]

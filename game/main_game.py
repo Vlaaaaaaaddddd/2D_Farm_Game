@@ -4,13 +4,12 @@ import pygame
 from game.core import (
     GameState, FPS, CELL, WIDTH, HEIGHT,
     FOREST_SPREAD_INTERVAL, FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
-    SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME 
+    SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME,
 )
-from game.config.display import CELL, WIDTH, HEIGHT
-from game.config.settings import  PLAYER_SPAWN, MERCHANT_SPAWN
+from game.config.settings import PLAYER_SPAWN, MERCHANT_SPAWN
 from game.world import World
 from game.entities import Player
-from game.ui import Renderer, ShopMenu
+from game.ui import Renderer, MerchantMenu
 from game.core.input_handler import InputHandler
 from game.core import EventManager
 from game.entities.npc.merchant import Merchant
@@ -37,7 +36,7 @@ class Game:
         self.world = World()
         self.player = Player(*PLAYER_SPAWN)
         self.renderer = Renderer(self.screen)
-        self.shop_menu = ShopMenu(self.screen)
+        self.merchant_menu = MerchantMenu(self.screen)
         self.event_manager = EventManager()
 
         self.merchant = Merchant(*MERCHANT_SPAWN, self.world)
@@ -46,7 +45,7 @@ class Game:
         self.input_handler = InputHandler(
             player=self.player,
             world=self.world,
-            shop_menu=self.shop_menu,
+            merchant_menu=self.merchant_menu,
             on_state_change=self._set_state,
             event_manager=self.event_manager,
             npc=self.merchant,
@@ -110,4 +109,4 @@ class Game:
         self.renderer.draw_npc(self.merchant)
 
         if self.state == GameState.SHOP:
-            self.shop_menu.draw(self.player)
+            self.merchant_menu.draw(self.player)

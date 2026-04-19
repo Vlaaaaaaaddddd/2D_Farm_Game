@@ -1,11 +1,10 @@
 # SberMA Farm
 
-Инди-игра "Ферма" для проекта по программированию.
+Инди-игра «Ферма» для проекта по программированию.
 
 ## Описание
 
-2D фермерская игра на Pygame, где вы управляете персонажа, рубите деревья,
-выращиваете урожай, крафтите предметы и торгуете с NPC-торговцем.
+2D-ферма на Pygame: перемещение по полю, рубка деревьев, грядки и урожай, торговля с NPC-торговцем. Крафт в коде есть (`CraftingSystem`), отдельного игрового меню крафта пока нет.
 
 ## Структура проекта
 
@@ -14,73 +13,81 @@ SberMA_game/
 ├── main.py                 # Точка входа
 ├── requirements.txt        # Зависимости
 ├── README.md
+├── Plans_Ideas.md          # Идеи (по желанию)
 │
-├── game/                   # Основной код игры
+├── game/
 │   ├── __init__.py
-│   ├── main_game.py        # Класс Game (игровой цикл)
+│   ├── main_game.py        # Класс Game: цикл, сборка зависимостей
 │   │
-│   ├── core/               # Базовые системы
-│   │   ├── __init__.py
-│   │   ├── enums.py        # Константы, перечисления
-│   │   ├── events.py       # Менеджер событий
-│   │   ├── errors.py       # Константы ошибок и сообщений
-│   │   ├── fsm/            # Конечный автомат (FSM)
+│   ├── core/
+│   │   ├── __init__.py     # Реэкспорт констант, событий, ошибок
+│   │   ├── enums.py
+│   │   ├── events.py
+│   │   ├── errors.py
+│   │   ├── constants.py    # UI, цвета, пути к ассетам
+│   │   ├── input_handler.py
+│   │   ├── fsm/
 │   │   │   ├── __init__.py
-│   │   │   ├── state.py    # Базовый класс State
-│   │   │   └── fsm.py      # FSM (переключение состояний)
-│   │   ├── pathfinding/    # Поиск пути
+│   │   │   ├── state.py
+│   │   │   └── fsm.py
+│   │   ├── pathfinding/
 │   │   │   ├── __init__.py
-│   │   │   └── astar.py    # Алгоритм A*
-│   │   ├── commands/       # Command Pattern
+│   │   │   └── astar.py
+│   │   ├── commands/
 │   │   │   ├── __init__.py
-│   │   │   ├── base.py     # Базовый класс Command
-│   │   │   ├── actions.py  # Команды действий
-│   │   │   └── registry.py # Реестр команд
-│   │   └── interfaces/     # Protocol-интерфейсы
+│   │   │   ├── base.py
+│   │   │   ├── actions.py
+│   │   │   └── registry.py
+│   │   └── interfaces/
 │   │       ├── __init__.py
 │   │       └── protocols.py
 │   │
-│   ├── entities/           # Сущности
+│   ├── entities/
 │   │   ├── __init__.py
-│   │   ├── player.py       # Игрок
-│   │   ├── resources.py    # Хранение ресурсов
-│   │   ├── crafting.py     # Система крафта
-│   │   ├── trading.py      # Система торговли
-│   │   └── npc/            # NPC система
+│   │   ├── player/
+│   │   │   ├── __init__.py
+│   │   │   └── player.py
+│   │   ├── systems/
+│   │   │   ├── __init__.py
+│   │   │   ├── resource_storage.py
+│   │   │   ├── crafting.py
+│   │   │   └── trading.py
+│   │   └── npc/
 │   │       ├── __init__.py
-│   │       ├── base.py     # Базовый класс NPC
-│   │       ├── merchant.py # NPC Торговец
-│   │       └── states/     # Состояния NPC
+│   │       ├── base.py
+│   │       ├── merchant.py
+│   │       └── states/
 │   │           ├── __init__.py
 │   │           ├── sleep.py
 │   │           └── walk.py
 │   │
-│   ├── world/              # Мир
+│   ├── world/
 │   │   ├── __init__.py
-│   │   └── world.py        # Карта, клетки, растения
+│   │   └── world.py
 │   │
-│   ├── ui/                 # Интерфейс
+│   ├── ui/
 │   │   ├── __init__.py
-│   │   ├── renderers/      # Рендереры
+│   │   ├── renderers/
 │   │   │   ├── __init__.py
-│   │   │   ├── renderer.py     # Фасад Renderer
-│   │   │   ├── textures.py     # TextureManager
-│   │   │   ├── world.py        # WorldRenderer
-│   │   │   └── entities.py     # PlayerRenderer, NPCRenderer, HUDRenderer
-│   │   └── menus/          # Меню
+│   │   │   ├── renderer.py
+│   │   │   ├── textures.py
+│   │   │   ├── world.py
+│   │   │   └── entities.py
+│   │   └── menus/
 │   │       ├── __init__.py
-│   │       ├── base.py     # BaseMenu
-│   │       ├── craft.py    # CraftMenu
-│   │       └── shop.py     # ShopMenu
+│   │       ├── base.py
+│   │       └── merchant_menu.py
 │   │
-│   ├── config/             # Конфигурация
+│   ├── config/
 │   │   ├── __init__.py
-│   │   ├── recipes.py      # Рецепты, магазин, строительство
-│   │   └── input_handler.py # Обработка ввода
+│   │   ├── settings.py     # Сетка, FPS, баланс, спавны
+│   │   ├── config.py       # CELL, WIDTH, HEIGHT (из сетки)
+│   │   ├── keybinds.py
+│   │   └── recipes.py
 │   │
-│   └── assets/             # Ресурсы
-│       ├── images/         # Текстуры
-│       └── sounds/         # Звуки
+│   └── assets/
+│       ├── images/
+│       └── sounds/
 ```
 
 ## Запуск
@@ -92,28 +99,32 @@ python main.py
 
 ## Управление
 
+Режим **игры** (`GameState.GAME`) — см. `game/config/keybinds.py`. Меню у торговца — см. `game/ui/menus/merchant_menu.py`.
+
 | Клавиша | Действие |
 |---------|----------|
 | ← → ↑ ↓ | Перемещение |
-| SPACE   | Рубить дерево / Собирать урожай |
+| SPACE   | Рубить дерево / собрать урожай (по типу клетки) |
 | B       | Вскопать грядку |
 | S       | Посадить семя |
-| TAB     | Переключение: игра → крафт → магазин |
+| TAB     | В игре: меню торговца (магазин + крафт), если рядом с NPC. В меню: выход в игру |
+
+В меню торговца: **↑ ↓** — список, **SPACE** — действие; **1** — вкладка магазина, **2** — крафт.
 
 ## Архитектура
 
 | Компонент | Описание |
 |-----------|----------|
-| **Game** | Управляет игровым циклом, состояниями и обработкой событий |
-| **World** | Хранит сетку мира, генерирует и обновляет объекты |
-| **Player** | Позиция и действия игрока (композиция: ресурсы, крафт, торговля) |
-| **Merchant (NPC)** | NPC-торговец с FSM (SLEEP/WALK), A* pathfinding |
-| **FSM** | Универсальный конечный автомат для управления состояниями |
-| **PathFinder (A\*)** | Поиск кратчайшего пути с обходом препятствий |
-| **Command Pattern** | Реестр команд для обработки ввода |
-| **Renderer** | Фасад для всех рендереров (мир, игрок, NPC, HUD, события) |
-| **CraftMenu/ShopMenu** | UI меню крафта и магазина |
-| **InputHandler** | Обработка ввода через Command Pattern |
+| **Game** | Игровой цикл, pygame, состояния GAME / SHOP |
+| **World** | Сетка клеток, рост растений, лес |
+| **Player** | Позиция, действия; композиция: `ResourceStorage`, `CraftingSystem`, `TradingSystem` |
+| **Merchant** | NPC, FSM (sleep / walk), поиск пути через `PathFinder` |
+| **FSM** | Переключение состояний NPC |
+| **PathFinder (A\*)** | Путь по сетке; в коде непроходимы камни и края карты |
+| **Command + Registry** | Ввод в режиме игры через команды |
+| **Renderer** | Фасад: мир, игрок, NPC, HUD, события |
+| **MerchantMenu** | Меню торговца: магазин и крафт (TAB рядом с NPC) |
+| **InputHandler** | События клавиатуры, TAB, делегирование в реестр / меню |
 
 ## Технологии
 
@@ -122,18 +133,16 @@ python main.py
 
 ## Паттерны и принципы
 
-- **SOLID** — SRP, Dependency Inversion через Protocol-интерфейсы
-- **Composition over Inheritance** — Player делегирует ResourceStorage, CraftingSystem, TradingSystem
-- **Command Pattern** — обработка ввода через реестр команд
-- **FSM (Finite State Machine)** — управление состояниями NPC
-- **A\* Pathfinding** — поиск пути с обходом препятствий
-- **Facade** — Renderer объединяет все рендереры
-- **Strategy** — разные состояния NPC (SleepState, WalkState)
+- **SRP / композиция** — системы у игрока вынесены в `entities/systems/`
+- **Command** — реестр команд для ввода в поле
+- **FSM** — состояния торговца
+- **Facade** — `Renderer`
+- **Protocol** — абстракции в `core/interfaces/` (частично используются типами и вводом)
 
 ## Планы
 
+- [ ] Меню или горячие клавиши для крафта в игре
 - [ ] NPC-вредитель (птица, портит урожай)
-- [ ] Процедурная генерация карты (Perlin Noise / клеточные автоматы)
-- [ ] Система строительства
-- [ ] Новые предметы и рецепты
-- [ ] Управление мышкой
+- [ ] Процедурная генерация карты
+- [ ] Расширенное строительство и предметы
+- [ ] Управление мышью

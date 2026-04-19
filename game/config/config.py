@@ -1,11 +1,6 @@
-'''Рантайм-конфигурация — обновляется при запуске'''
-CELL = 64
-WIDTH = 1024
-HEIGHT = 576
+"""Размеры окна и клетки в пикселях """
+from game.config.settings import HEIGHT_CELLS, WIDTH_CELLS
 
-def init_from_display(display_config: dict) -> None:
-    """Обновить конфиг из результатов display.py."""
-    global CELL, WIDTH, HEIGHT
-    CELL = display_config['CELL']
-    WIDTH = display_config['WIDTH']
-    HEIGHT = display_config['HEIGHT']
+CELL = 64
+WIDTH = CELL * WIDTH_CELLS
+HEIGHT = CELL * HEIGHT_CELLS

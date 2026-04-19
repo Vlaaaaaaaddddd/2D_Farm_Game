@@ -10,7 +10,7 @@ class PathFinder:
     Поиск пути алгоритмом A* (A-star).
 
     Находит кратчайший путь между двумя точками,
-    обходя препятствия (камни, деревья и т.д.).
+    обходя препятствия (камни)
 
     Как работает A*:
     1. Берёт начальную точку
@@ -63,7 +63,7 @@ class PathFinder:
             f, current_x, current_y = heapq.heappop(open_set)
             current = (current_x, current_y)
 
-            # Если дошёл до цели — восстанови путь
+            # Если дошёл до цели - восстанови путь
             if current == end:
                 return self._reconstruct_path(came_from, current)
             
@@ -91,10 +91,9 @@ class PathFinder:
 
     def _heuristic(self, a: Tuple[int, int], b: Tuple[int, int]) -> int:
         """
-        Эвристика A* — оценка расстояния между точками.
+        A* - оценка расстояния между точками
 
-        Используем Manhattan distance (для движения по сетке без диагоналей).
-
+        Используем Manhattan distance 
         Args:
             a: Точка A (x, y)
             b: Точка B (x, y)

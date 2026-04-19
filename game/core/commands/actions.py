@@ -1,16 +1,23 @@
 """Команды действий игрока."""
-from typing import Tuple, Optional
+from typing import Optional, Tuple
 
 from game.core.commands.base import Command
 from game.core.enums import CellType
-from game.core.interfaces import IWorld
+from game.core.interfaces import IGridOccupant, IWorld
 from game.entities import Player
 
 
 class MoveCommand(Command):
     """Команда перемещения игрока."""
 
-    def __init__(self, player: Player, world: IWorld, dx: int, dy: int, npc=None):
+    def __init__(
+        self,
+        player: Player,
+        world: IWorld,
+        dx: int,
+        dy: int,
+        npc: Optional[IGridOccupant] = None,
+    ):
         self.player = player
         self.world = world
         self.dx = dx

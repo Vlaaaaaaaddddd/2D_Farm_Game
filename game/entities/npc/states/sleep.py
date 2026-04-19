@@ -30,8 +30,8 @@ class SleepState(State):
 
     def enter(self) -> None:
         """Вызывается при входе в состояние."""
-        self.merchant._x = self.merchant.sleep_point[0]
-        self.merchant._y = self.merchant.sleep_point[1]
+        sx, sy = self.merchant.sleep_point
+        self.merchant.set_cell(sx, sy)
         self.merchant.texture_name = "merchant_sleep"
 
         self.sleep_timer = random.randint(MERCHANT_SLEEP_MIN, MERCHANT_SLEEP_MAX)

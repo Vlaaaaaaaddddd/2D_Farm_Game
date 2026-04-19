@@ -35,6 +35,11 @@ class NPC:
         """Позиция Y."""
         return self._y
 
+    def set_cell(self, x: int, y: int) -> None:
+        """Установить позицию NPC на сетке."""
+        self._x = x
+        self._y = y
+
     def update(self) -> None:
         """
         Обновить состояние NPC.

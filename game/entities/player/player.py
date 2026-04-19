@@ -1,12 +1,12 @@
 """Класс игрока."""
 import random
-from typing import Tuple, Optional
+from typing import Optional, Tuple
 
 from game.core.enums import CellType
-from game.config.settings import SEED_DROP_CHANCE
+from game.config.settings import GROWTH_TIME, SEED_DROP_CHANCE
 from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES, CraftRecipe, ShopItem
 from game.core.errors import Errors, Messages
-from game.core.interfaces import IWorld
+from game.core.interfaces import IGridOccupant, IWorld
 from game.entities.systems.resource_storage import ResourceStorage
 from game.entities.systems.crafting import CraftingSystem
 from game.entities.systems.trading import TradingSystem
@@ -82,7 +82,13 @@ class Player:
         """Проверить возможность продажи (фасад для TradingSystem)."""
         return self._trading.can_sell(item)
 
-    def move(self, dx: int, dy: int, world: IWorld, npc_position: Tuple[int, int] = None) -> bool:
+    def move(
+        self,
+        dx: int,
+        dy: int,
+        world: IWorld,
+        blocking_npc: Optional[IGridOccupant] = None,
+    ) -> bool:
         """Перемещение игрока. Возвращает True если успешно."""
         new_x = self._x + dx
         new_y = self._y + dy
@@ -90,8 +96,8 @@ class Player:
         if not world.is_valid_position(new_x, new_y):
             return False
 
-        if npc_position is not None and npc_position.x == new_x and npc_position.y == new_y:
-            return False  # NPC стоит на клетке
+        if blocking_npc is not None and blocking_npc.x == new_x and blocking_npc.y == new_y:
+            return False
 
         cell = world.get_cell(new_x, new_y)
         if cell == CellType.STONE:
@@ -122,7 +128,7 @@ class Player:
             return False, Errors.NOTHING_HERE
 
         age = world.get_plant_age(self._x, self._y)
-        if age < world.GROWTH_TIME:
+        if age < GROWTH_TIME:
             return False, Errors.NOT_MATURE
 
         world.set_cell(self._x, self._y, CellType.FARM_PLOT)

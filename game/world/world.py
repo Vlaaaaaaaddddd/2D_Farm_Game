@@ -1,13 +1,13 @@
 """Игровой мир с генерацией и обновлением объектов."""
 import random
-from typing import Optional, Tuple
+from typing import Optional
 from game.core.enums import CellType
 from game.config.settings import (
     WIDTH_CELLS, HEIGHT_CELLS,
     GROWTH_TIME, STAGE_2_AGE, STAGE_3_AGE,
-    FOREST_SPREAD_CHANCE, FOREST_SPREAD_INTERVAL, RANDOM_TREE_CHANCE,
+    FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
     TREE_SPAWN_CHANCE, STONE_SPAWN_CHANCE, FOREST_SPREAD_RANGE, SPAWN_SAFE_RADIUS,
-    MERCHANT_SPAWN, PLAYER_SPAWN
+    MERCHANT_SPAWN, PLAYER_SPAWN,
 )
 
 
@@ -31,10 +31,6 @@ class World:
     @property
     def cols(self) -> int:
         return self._cols
-
-    @property
-    def GROWTH_TIME(self) -> int:
-        return GROWTH_TIME
 
     def generate(self) -> None:
         """Генерация начального мира."""

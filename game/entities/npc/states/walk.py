@@ -11,14 +11,7 @@ if TYPE_CHECKING:
 
 class WalkState(State):
     """
-    Состояние: Торговец идёт по случайному маршруту.
-
-    Поведение:
-    - Генерирует случайный набор точек (3-5 точек)
-    - Для каждой точки строит путь через A* (обходит препятствия)
-    - Идёт по построенному пути
-    - Когда все точки пройдены — возвращается в точку спавна
-    - Когда вернулся — переключается на SLEEP
+    Состояние: Торговец идёт по случайному маршруту
     """
 
     def __init__(self, merchant: "Merchant"):
@@ -29,10 +22,10 @@ class WalkState(State):
             merchant: Ссылка на торговца
         """
         self.merchant = merchant
-        self.route: List[Tuple[int, int]] = []
-        self.path: List[Tuple[int, int]] = []
-        self.path_index: int = 0
-        self.waypoint_index: int = 0
+        self.route: List[Tuple[int, int]] = [] # Список точек маршрута
+        self.path: List[Tuple[int, int]] = [] # Список точек пути
+        self.path_index: int = 0 # Какой элемент path сейчас цель
+        self.waypoint_index: int = 0 # Какой элемент route сейчас цель
         self.move_timer: int = 0
 
     def enter(self) -> None:
@@ -60,29 +53,46 @@ class WalkState(State):
     def update(self) -> None:
         """Вызывается каждый кадр."""
         self.move_timer += 1
-        if self.move_timer >= MERCHANT_MOVE_INTERVAL:
-            self.move_timer = 0
+        if self.move_timer < MERCHANT_MOVE_INTERVAL:
+            return
+        self.move_timer = 0
 
-            if not self.route:
-                self.merchant.fsm.set_state("sleep")
-                return
+        if not self.route:
+            self.merchant.fsm.set_state("sleep")
+            return
 
-            if not self.path or self.path_index >= len(self.path):
-                self.waypoint_index += 1
-                if self.waypoint_index >= len(self.route):
-                    self.merchant.fsm.set_state("sleep")
-                    return
-                target = self.route[self.waypoint_index]
-                start = (self.merchant.x, self.merchant.y)
-                self.path = self.merchant.pathfinder.find_path(start, target)
-                self.path_index = 0
-                if not self.path:
-                    return
-
+        # Делаем шаг
+        if self.path and self.path_index < len(self.path):
             next_x, next_y = self.path[self.path_index]
-            self.merchant._x = next_x
-            self.merchant._y = next_y
+            self.merchant.set_cell(next_x, next_y)
             self.path_index += 1
+            return
+
+        # Путь закончили, переходим к следующей точке 
+        if self.path and self.path_index >= len(self.path):
+            self.waypoint_index += 1
+            self.path = []
+            self.path_index = 0
+
+        if self.waypoint_index >= len(self.route):
+            self.merchant.fsm.set_state("sleep")
+            return
+
+        # Поиск пути к следующей точке
+        while self.waypoint_index < len(self.route):
+            target = self.route[self.waypoint_index]
+            start = (self.merchant.x, self.merchant.y)
+            new_path = self.merchant.pathfinder.find_path(start, target)
+            if new_path:
+                self.path = new_path
+                self.path_index = 0
+                next_x, next_y = self.path[self.path_index]
+                self.merchant.set_cell(next_x, next_y)
+                self.path_index += 1
+                return
+            self.waypoint_index += 1
+
+        self.merchant.fsm.set_state("sleep")
 
     def exit(self) -> None:
         """Вызывается при выходе из состояния."""
