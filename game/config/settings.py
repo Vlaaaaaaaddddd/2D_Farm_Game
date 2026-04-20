@@ -33,5 +33,6 @@ FOREST_SPREAD_RANGE = 2
 # Шансы действий
 SEED_DROP_CHANCE = 0.5
 
-#Сейв Зона 
+#Расстояния 
 SPAWN_SAFE_RADIUS = 1
+PLAYER_NEARBY_DISTANCE = 1

@@ -4,7 +4,7 @@ import pygame
 
 from game.core import (
     COLORS,
-    MENU_ITEM_X_OFFSET, MENU_ITEM_Y_OFFSET,
+    MENU_ITEM_X_OFFSET, MENU_ITEM_Y_OFFSET, TAB_LINE_Y_OFFSET,
     SHOP_BALANCE_Y_OFFSET, SHOP_ITEM_Y_START,
 )
 from game.ui.menus.base import BaseMenu
@@ -20,8 +20,6 @@ class MerchantMenu(BaseMenu):
     Меню торговца
     """
 
-    TAB_LINE_Y_OFFSET = 72
-
     def __init__(self, screen: pygame.Surface):
         super().__init__(screen, width=480, height=400, title="ТОРГОВЕЦ")
         self.section: Section = "shop"
@@ -29,7 +27,7 @@ class MerchantMenu(BaseMenu):
         self.craft_recipes = CRAFT_RECIPES
 
     def prepare_open(self) -> None:
-        """Сброс при открытии у торговца (TAB из игры)."""
+        """Сброс при открытии у торговца"""
         self.section = "shop"
         self.selected_index = 0
 
@@ -42,6 +40,7 @@ class MerchantMenu(BaseMenu):
         event: pygame.event.Event,
         player: Player,
     ) -> Optional[Tuple[bool, str]]:
+    
         if event.key == pygame.K_1:
             self._set_section("shop")
             return None
@@ -78,7 +77,7 @@ class MerchantMenu(BaseMenu):
         tab = "МАГАЗИН" if self.section == "shop" else "КРАФТ"
         tab_surf = self.menu_font.render(tab, True, COLORS["SELECTION"])
         tab_x = self.x + (self.width - tab_surf.get_width()) // 2
-        self.screen.blit(tab_surf, (tab_x, self.y + self.TAB_LINE_Y_OFFSET))
+        self.screen.blit(tab_surf, (tab_x, self.y + TAB_LINE_Y_OFFSET)) 
 
         balance = self.menu_font.render(
             f"Монеты: {player.storage.coins}  |  Дерево: {player.storage.wood}  Семена: {player.storage.seeds}",

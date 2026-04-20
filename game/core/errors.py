@@ -33,6 +33,8 @@ class Errors:
     # Магазин
     CANT_BUY = "Этот товар нельзя купить"
     CANT_SELL = "Этот товар нельзя продать"
+    MERCHANT_SLEEPING = "Торговец спит. Дождитесь, когда он проснется"
+    MERCHANT_TOO_FAR = "Подойдите ближе к торговцу"
 
 
 class Messages:

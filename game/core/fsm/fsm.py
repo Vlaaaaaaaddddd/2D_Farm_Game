@@ -6,15 +6,6 @@ class FSM:
     Finite State Machine
 
     Управляет переключением между состояниями.
-
-    Как использовать:
-        fsm = FSM()
-        fsm.add_state("idle", idle_state)
-        fsm.add_state("walk", walk_state)
-        fsm.set_state("idle")
-
-        В игровом цикле:
-        fsm.update()
     """
 
     def __init__(self):

@@ -86,7 +86,6 @@ class Game:
             if event.type == pygame.QUIT:
                 self.running = False
                 return
-
             self.input_handler.handle_event(event, self.state)
 
     def _update(self) -> None:

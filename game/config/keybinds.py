@@ -1,7 +1,7 @@
 """Привязки клавиш."""
 import pygame
 
-# Карта привязки клавиш к действиям в режиме GAME
+# Действия в режиме GAME
 GAME_KEYBINDS = {
     pygame.K_LEFT: "move_left",
     pygame.K_RIGHT: "move_right",
@@ -12,5 +12,5 @@ GAME_KEYBINDS = {
     pygame.K_SPACE: "action_primary",
 }
 
-# Клавиша переключения состояний
+#Клавиша переключения режима
 TOGGLE_STATE_KEY = pygame.K_TAB

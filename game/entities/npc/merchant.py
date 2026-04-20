@@ -3,8 +3,10 @@ from typing import Tuple, TYPE_CHECKING
 
 from game.entities.npc.base import NPC
 from game.core.fsm.fsm import FSM
+from game.core.errors import Errors
 from game.entities.npc.states import SleepState, WalkState
 from game.core.pathfinding import PathFinder
+from game.config.settings import PLAYER_NEARBY_DISTANCE
 
 if TYPE_CHECKING:
     from game.core.interfaces import IWorld
@@ -52,7 +54,7 @@ class Merchant(NPC):
         """Точка спавна (откуда начинает и куда возвращается)."""
         return self._sleep_point
 
-    def is_player_nearby(self, player: "Player", distance: int = 2) -> bool:
+    def is_player_nearby(self, player: "Player", distance: int = 1) -> bool:
         """
         Проверить, что игрок рядом.
 
@@ -64,3 +66,17 @@ class Merchant(NPC):
             True если игрок рядом
         """
         return self.distance_to(player) <= distance
+    
+    def give_state(self) -> bool:
+        if self.fsm.current_state_name == "sleep": 
+            return False
+        return True
+
+    def try_open_shop(self, player) -> Tuple[bool, str]:
+        """Проверка условий для открытия магазина"""
+        if not self.is_player_nearby(player, PLAYER_NEARBY_DISTANCE):
+            return False, Errors.MERCHANT_TOO_FAR
+        if not self.give_state():
+            return False, Errors.MERCHANT_SLEEPING
+        return True , ""
+

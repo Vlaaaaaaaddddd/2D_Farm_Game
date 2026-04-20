@@ -4,6 +4,7 @@ import pygame
 
 from game.core.enums import GameState
 from game.config.keybinds import GAME_KEYBINDS, TOGGLE_STATE_KEY
+from game.config.settings import PLAYER_NEARBY_DISTANCE
 from game.entities import Player
 from game.core.interfaces import IWorld, IEventManager, IStateHandler
 from game.ui import MerchantMenu
@@ -82,8 +83,15 @@ class InputHandler:
     def _handle_tab(self, state: GameState) -> None:
         """Открыть магазин, только если игрок рядом с торговцем"""
         if state == GameState.GAME:
-            if self.npc is not None and self.merchant.is_player_nearby(self.player):
-                self.on_state_change(GameState.SHOP)
+            if not self.merchant: #просто для безопасности
+                return
+
+        success, message = self.merchant.try_open_shop(self.player)
+        self._add_event_from_result((success, message))
+        
+        if success:
+            self.on_state_change(GameState.SHOP)
+
         elif state == GameState.SHOP:
             self.on_state_change(GameState.GAME)
 
