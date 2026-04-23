@@ -28,7 +28,13 @@ class FSM:
 
         Args:
             name: Название нового состояния
+
+        Raises:
+            ValueError: если состояние с таким именем не зарегистрировано
         """
+        if name not in self.states:
+            raise ValueError(f"Состояние '{name}' не найдено в FSM. Доступные состояния: {list(self.states.keys())}")
+
         if self.current_state: 
             self.current_state.exit()
 

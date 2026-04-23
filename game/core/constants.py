@@ -45,6 +45,7 @@ BGMUSIC_VOLUME = 0.5
 
 # === ТЕКСТУРЫ ===
 TEXTURE_FILES = {
+    'character': 'character_front.png',
     'grass': 'grass.png',
     'farm_plot': 'farm_plot.png',
     'tree': 'tree.png',
@@ -55,4 +56,5 @@ TEXTURE_FILES = {
     'character': 'character_front.png',
     'merchant': 'merchant.png',
     'merchant_sleep': 'merchant_sleep.png',
+    'bird': 'bird.png',
 }

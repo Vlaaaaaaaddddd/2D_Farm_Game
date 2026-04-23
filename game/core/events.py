@@ -42,18 +42,14 @@ class EventManager:
         if len(self.events) > self.max_events:
             self.events.pop(0)
 
+    def _is_event_active(self, event: GameEvent) -> bool:
+        """Проверить, что событие не истекло"""
+        return time() - event.created_at < self.display_time
+
     def get_active(self) -> list[GameEvent]:
-        """Получить активные (не истёкшие) события."""
-        now = time()
-        return [
-            e for e in self.events
-            if now - e.created_at < self.display_time
-        ]
+        """Получить активные события"""
+        return [e for e in self.events if self._is_event_active(e)]
 
     def clear_old(self) -> None:
-        """Очистить старые события."""
-        now = time()
-        self.events = [
-            e for e in self.events
-            if now - e.created_at < self.display_time
-        ]
+        """Очистить старые события"""
+        self.events = [e for e in self.events if self._is_event_active(e)]

@@ -14,11 +14,16 @@ STAGE_3_AGE = 600
 #Player
 PLAYER_SPAWN = (10,10)
 
-# NPC
+# Торгаш
 MERCHANT_SPAWN = (8,10)
 MERCHANT_SLEEP_MIN = 300
 MERCHANT_SLEEP_MAX = 1000
 MERCHANT_MOVE_INTERVAL = 60
+
+# Птица 
+BIRD_SPAWN = (0, 0)
+BIRD_MOVE_INTERVAL = 30
+BIRD_PROTECTION_RADIUS = 5 #радиус от игрока, на котором птица не нападает на грядки 
 
 # Генерация мира
 TREE_SPAWN_CHANCE = 0.1

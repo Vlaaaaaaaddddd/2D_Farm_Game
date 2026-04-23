@@ -1,10 +1,9 @@
 """Интерфейсы (Protocol) для основных компонентов игры."""
-from typing import Iterator, Optional, Protocol, Tuple, runtime_checkable
+from typing import Iterator, Optional, Protocol, Tuple
 
 from game.core.enums import CellType, GameState
 
 
-@runtime_checkable
 class IGridOccupant(Protocol):
     """Сущность, занимающая одну клетку сетки (например NPC для коллизии с игроком)."""
 
@@ -19,7 +18,6 @@ class IGridOccupant(Protocol):
         ...
 
 
-@runtime_checkable
 class IWorld(Protocol):
     """
     Интерфейс игрового мира.
@@ -56,7 +54,6 @@ class IWorld(Protocol):
         ...
 
 
-@runtime_checkable
 class IStorage(Protocol):
     """
     Интерфейс хранилища ресурсов.
@@ -101,7 +98,6 @@ class IStorage(Protocol):
         ...
 
 
-@runtime_checkable
 class IPlayer(Protocol):
     """
     Интерфейс игрока.
@@ -130,7 +126,6 @@ class IPlayer(Protocol):
         ...
 
 
-@runtime_checkable
 class IEventManager(Protocol):
     """
     Интерфейс менеджера событий.
@@ -141,7 +136,6 @@ class IEventManager(Protocol):
         ...
 
 
-@runtime_checkable
 class IStateHandler(Protocol):
     """
     Интерфейс обработчика состояний.

@@ -61,7 +61,7 @@ class World:
             for dx in range(-radius, radius + 1):
                 nx, ny = center_x + dx, center_y + dy
                 if self.is_valid_position(nx, ny):
-                    if self._grid[ny][nx] == CellType.STONE:
+                    if self._grid[ny][nx] in (CellType.STONE, CellType.TREE):
                         self._grid[ny][nx] = CellType.EMPTY
 
 
@@ -71,11 +71,11 @@ class World:
         spawn_points = [
             self._player_spawn,
             self._merchant_spawn,
-            # Потом сюда добавятся другие 
+            # потом сюда добавятся другие 
         ]
 
         for point in spawn_points:
-            if point:  # Проверка на случай, если точка Optional
+            if point:  
                 sx, sy = point
                 self._clear_area(sx, sy, SPAWN_SAFE_RADIUS)
 

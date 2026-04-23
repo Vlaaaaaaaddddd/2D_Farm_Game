@@ -5,14 +5,15 @@ from game.core import (
     GameState, FPS, CELL, WIDTH, HEIGHT,
     FOREST_SPREAD_INTERVAL, FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
     SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME,
+    EventManager
 )
 from game.config.settings import PLAYER_SPAWN, MERCHANT_SPAWN
 from game.world import World
 from game.entities import Player
 from game.ui import Renderer, MerchantMenu
 from game.core.input_handler import InputHandler
-from game.core import EventManager
 from game.entities.npc.merchant import Merchant
+from game.entities.npc.pest_bird import PestBird
 
 
 class Game:
@@ -40,6 +41,7 @@ class Game:
         self.event_manager = EventManager()
 
         self.merchant = Merchant(*MERCHANT_SPAWN, self.world)
+        self.pest_bird = PestBird(0, 0, self.world, self.player)
 
         # Обработчик ввода (использует интерфейсы)
         self.input_handler = InputHandler(
@@ -97,15 +99,21 @@ class Game:
 
         self.world.random_spawn(RANDOM_TREE_CHANCE)
         self.merchant.update()
+        self.pest_bird.update()
         self.event_manager.clear_old()
 
     def _draw(self) -> None:
         """Отрисовка"""
+        #Сначала рендерим мир
         self.renderer.draw_world(self.world)
+        # Затем всех сущностейе
         self.renderer.draw_player(self.player)
+        self.renderer.draw_npc(self.merchant)
+        self.renderer.draw_npc(self.pest_bird)
+
+        # Затем интерфейс
         self.renderer.draw_hud(self.player)
         self.renderer.draw_events(self.event_manager)
-        self.renderer.draw_npc(self.merchant)
 
         if self.state == GameState.SHOP:
             self.merchant_menu.draw(self.player)

@@ -51,7 +51,7 @@ class Merchant(NPC):
 
     @property
     def sleep_point(self) -> Tuple[int, int]:
-        """Точка спавна (откуда начинает и куда возвращается)."""
+        """Точка спавна (откуда начинает и куда возвращается)"""
         return self._sleep_point
 
     def is_player_nearby(self, player: "Player", distance: int = 1) -> bool:
