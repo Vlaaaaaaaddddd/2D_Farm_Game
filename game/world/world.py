@@ -7,7 +7,7 @@ from game.config.settings import (
     GROWTH_TIME, STAGE_2_AGE, STAGE_3_AGE,
     FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
     TREE_SPAWN_CHANCE, STONE_SPAWN_CHANCE, FOREST_SPREAD_RANGE, SPAWN_SAFE_RADIUS,
-    MERCHANT_SPAWN, PLAYER_SPAWN,
+    MERCHANT_SPAWN, PLAYER_SPAWN, BIRD_SPAWN,
 )
 
 
@@ -22,6 +22,7 @@ class World:
         self._plant_age: list[list[int]] = []
         self._merchant_spawn = MERCHANT_SPAWN
         self._player_spawn = PLAYER_SPAWN
+        self._bird_spawn = BIRD_SPAWN
         self.generate()
 
     @property
@@ -71,7 +72,7 @@ class World:
         spawn_points = [
             self._player_spawn,
             self._merchant_spawn,
-            # потом сюда добавятся другие 
+            self._bird_spawn,
         ]
 
         for point in spawn_points:
@@ -107,6 +108,11 @@ class World:
 
     def reset_plant_age(self, x: int, y: int) -> None:
         self.set_plant_age(x, y, -1)
+    
+    def destroy_crop(self, x: int, y: int) -> None:
+        """Уничтожить урожай"""
+        self.set_cell(x, y, CellType.FARM_PLOT)
+        self.reset_plant_age(x, y)
 
     def update_plants(self) -> None:
         """Обновить растения"""

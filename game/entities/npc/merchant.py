@@ -44,10 +44,12 @@ class Merchant(NPC):
         self._sleep_point: Tuple[int, int] = (x, y)
         self.world = world
         self.pathfinder = PathFinder(world)
-        self.fsm = FSM()
-        self.fsm.add_state("sleep", SleepState(self))
-        self.fsm.add_state("walk", WalkState(self))
+        self.add_states({
+            "sleep": SleepState(self),
+            "walk": WalkState(self)
+        })
         self.fsm.set_state("sleep")
+
 
     @property
     def sleep_point(self) -> Tuple[int, int]:

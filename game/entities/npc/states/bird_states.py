@@ -1,70 +1,77 @@
 """Состояния цыпочки"""
 import random
-from game.core.fsm.state import State
+import math
+from game.entities.npc.states.base_move_state import BaseMoveState
 from game.core.enums import CellType
-from game.config.settings import WIDTH_CELLS, HEIGHT_CELLS, BIRD_MOVE_INTERVAL
+from game.config.settings import WIDTH_CELLS, HEIGHT_CELLS, BIRD_MOVE_INTERVAL, BIRD_PROTECTION_RADIUS
 from typing import TYPE_CHECKING, List, Tuple, Optional
 
 if TYPE_CHECKING:
     from game.entities.npc.pest_bird import PestBird
 
-class WalkState(State):
+class WalkState(BaseMoveState):
     """
-    Состояние: Торговец идёт по случайному маршруту
+    Состояние: птица ищет случайную точку и параллельно высматривает грядки
     """
 
     def __init__(self, bird: "PestBird"):
-        """
-        Инициализация.
+        super().__init__(bird, BIRD_MOVE_INTERVAL)
 
-        Args:
-            bird: Ссылка на птицу
-        """
-        self.bird = bird
-        self.path: List[Tuple[int, int]] = [] # Список точек пути
-        self.path_index: int = 0 # Какой элемент path сейчас цель
-        self.move_timer: int = 0
     
     def enter(self) -> None:
         """Выбор случайной точки"""
-        self.path = []
-        self.path_index = 0
-
-        attempts = 0
-        while attempts < 20:
-            tx = random.randint(0, WIDTH_CELLS - 1)
-            ty = random.randint(0, HEIGHT_CELLS - 1)
-            if self.bird.world.get_cell(tx, ty) == CellType.EMPTY:
-                start = (self.bird.x, self.bird.y)
-                new_path = self.bird.pathfinder.find_path(start, (tx, ty))
-                if new_path:
-                    self.path = new_path
-                    break
-            attempts += 1
+        self._generate_random_path()
 
     def update(self) -> None:
-        self.move_timer += 1
-        if self.move_timer >= BIRD_MOVE_INTERVAL:
-            self.move_timer = 0
-            if self.path and self.path_index < len(self.path):
-                next_x, next_y = self.path[self.path_index]
-                self.bird.set_cell(next_x, next_y)
-                self.path_index += 1
-            else:
-                self.enter()
+        target_plot = self._find_target_plot()
+        if target_plot:
+            self.npc.fsm.states["attack"].set_target(*target_plot)
+            self.npc.fsm.set_state("attack")
+            return
+        if not self.update_movement():
+            self._generate_random_path()
             
     def exit(self) -> None:
         self.path = []
         self.path_index = 0
 
-class AttackState(State):
+    def _generate_random_path(self) -> None:
+        """Генерация нового пути"""
+        self.path = []
+        self.path_index = 0
+        for _ in range(20):
+            tx = random.randint(0, WIDTH_CELLS - 1)
+            ty = random.randint(0, HEIGHT_CELLS - 1)
+            if self.npc.world.get_cell(tx, ty) == CellType.EMPTY:
+                new_path = self.npc.pathfinder.find_path((self.npc.x, self.npc.y), (tx, ty))
+                if new_path:
+                    self.path = new_path
+                    break
+
+    def _find_target_plot(self) -> Optional[Tuple[int, int]]:
+        """Ищет ближайшую незащищенную грядку."""
+        vulnerable = []
+        px, py = self.npc.player.x, self.npc.player.y 
+        for y in range(self.npc.world.rows):
+            for x in range(self.npc.world.cols):
+                cell = self.npc.world.get_cell(x, y)
+                if cell not in (CellType.EMPTY, CellType.FARM_PLOT, CellType.TREE, CellType.STONE):
+                    # Дистанция от грядки до игрока
+                    dist_to_player = math.hypot(x - px, y - py)
+                    if dist_to_player > BIRD_PROTECTION_RADIUS:
+                        vulnerable.append((x, y))
+        if not vulnerable:
+            return None
+
+        # Находим ближайшую к птице грядку
+        bx, by = self.npc.x, self.npc.y
+        return min(vulnerable, key=lambda c: math.hypot(c[0] - bx, c[1] - by))
+
+class AttackState(BaseMoveState):
     """Птица атакует грядку, когда игрок отошел"""
-    def __init__(self, bird: "PestBird") -> None:
-        self.bird = bird
-        self.target_pos: Optional[Tuple[int, int]] = None
-        self.path: List[Tuple[int, int]] = []
-        self.path_index: int = 0
-        self.move_timer: int = 0
+    def __init__(self, bird: "PestBird"):
+        super().__init__(bird, BIRD_MOVE_INTERVAL)
+        self.target_pos = None
 
     def set_target(self, x: int, y: int):
         """Установить грядку, в кторую целимся"""
@@ -73,28 +80,15 @@ class AttackState(State):
     def enter(self) -> None:
         """строим путь к цели"""
         if self.target_pos:
-            start = (self.bird.x, self.bird.y)
-            self.path = self.bird.pathfinder.find_path(start, self.target_pos)
+            start = (self.npc.x, self.npc.y)
+            self.path = self.npc.pathfinder.find_path(start, self.target_pos)
             self.path_index = 0
 
     def update(self) -> None:
-        if  not self.path:
-            return
-            
-        self.move_timer += 1
-        if self.move_timer >= BIRD_MOVE_INTERVAL:
-            self.move_timer = 0
-            if self.path and self.path_index < len(self.path):
-                #Идем к грядке
-                next_x, next_y = self.path[self.path_index]
-                self.bird.set_cell(next_x, next_y)
-                self.path_index += 1
-            else:
-                #Дошли, уничтожаем
-                tx, ty = self.target_pos
-                self.bird.world.set_cell(tx, ty, CellType.FARM_PLOT)
-                self.bird.world.reset_plant_age(tx, ty)
-                self.bird.fsm.set_state("walk")
+        if not self.update_movement():
+            if self.target_pos:
+                self.npc.world.destroy_crop(*self.target_pos)
+            self.npc.fsm.set_state("walk")
 
     def exit(self) -> None:
         """Очистка целей при выходе из атаки"""

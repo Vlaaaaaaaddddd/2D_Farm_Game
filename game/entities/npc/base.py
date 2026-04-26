@@ -1,5 +1,6 @@
 """Базовый класс NPC."""
 import math
+from game.core.fsm.fsm import FSM
 
 
 class NPC:
@@ -24,31 +25,26 @@ class NPC:
         self._x = x
         self._y = y
         self.texture_name = texture_name
+        self.fsm = FSM()
 
     @property
     def x(self) -> int:
-        """Позиция X."""
         return self._x
 
     @property
     def y(self) -> int:
-        """Позиция Y."""
         return self._y
+    
+    def add_states(self, states_dict: dict):
+        for name, state in states_dict.items():
+            self.fsm.add_state(name, state)
 
     def set_cell(self, x: int, y: int) -> None:
-        """Установить позицию NPC на сетке."""
         self._x = x
         self._y = y
 
     def update(self) -> None:
-        """
-        Обновить состояние NPC.
-
-        Вызывается каждый кадр в игровом цикле.
-        """
-        fsm = getattr(self, 'fsm', None)
-        if fsm is not None:
-            fsm.update()
+        self.fsm.update()
 
     def distance_to(self, other) -> float:
         """
