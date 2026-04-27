@@ -11,6 +11,7 @@ class FSM:
     def __init__(self):
         self.states = {}
         self.current_state = None
+        self._current_state_name = None
 
     def add_state(self, name: str, state) -> None:
         """
@@ -22,7 +23,7 @@ class FSM:
         """
         self.states[name] = state
 
-    def set_state(self, name: str) -> None:
+    def set_state(self, name: str, **kwargs) -> None:
         """
         Переключиться на другое состояние.
 
@@ -33,14 +34,14 @@ class FSM:
             ValueError: если состояние с таким именем не зарегистрировано
         """
         if name not in self.states:
-            raise ValueError(f"Состояние '{name}' не найдено в FSM. Доступные состояния: {list(self.states.keys())}")
+            raise ValueError(f"Состояние '{name}' не найдено")
 
         if self.current_state: 
             self.current_state.exit()
 
-        new_state = self.states[name]
-        self.current_state = new_state
-        self.current_state.enter()
+        self.current_state = self.states[name]
+        self._current_state_name = name
+        self.current_state.enter(**kwargs)
 
     def update(self) -> None:
         """

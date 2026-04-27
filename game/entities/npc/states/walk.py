@@ -25,8 +25,8 @@ class WalkState(BaseMoveState):
         self.route: List[Tuple[int, int]] = [] # Список точек маршрута
         self.waypoint_index: int = 0 # Какой элемент route сейчас цель
 
-    def enter(self) -> None:
-        self.reset_movement() # Очищаем путь при входе
+    def enter(self, **kwargs) -> None:
+        super().reset_movement() # Очищаем путь при входе
         self.waypoint_index = 0
         self.route = []
         self.npc.texture_name = "merchant"
@@ -35,29 +35,26 @@ class WalkState(BaseMoveState):
         while len(self.route) < num_points:
             x = random.randint(0, WIDTH_CELLS - 1)
             y = random.randint(0, HEIGHT_CELLS - 1)
-            cell = self.npc.world.get_cell(x, y)
-            if cell != CellType.STONE:
+            if self.npc.world.get_cell(x, y) != CellType.STONE:
                 self.route.append((x, y))
 
         self.route.append(self.npc.sleep_point)
         self._find_path_to_next_waypoint()
 
-    def update(self) -> None:
-        if not self.update_movement():
-            self.waypoint_index += 1
-            if self.waypoint_index >= len(self.route):
-                self.npc.fsm.set_state("sleep")
-            else:
-                self._find_path_to_next_waypoint()
-    
+    def on_path_end(self) -> None:
+        """Логика перехода к следующей точке или ко сну."""
+        self.waypoint_index += 1
+        if self.waypoint_index >= len(self.route):
+            self.npc.fsm.set_state("sleep")
+        else:
+            self._find_path_to_next_waypoint()
+            
     def _find_path_to_next_waypoint(self):
         target = self.route[self.waypoint_index]
-        self.path = self.npc.pathfinder.find_path((self.npc.x, self.npc.y), target)
-        self.path_index = 0
+        self.move_to(target)
 
     def exit(self) -> None:
         """Вызывается при выходе из состояния."""
-        self.route = []
-        self.path = []
-        self.path_index = 0
+        self.route.clear()
         self.waypoint_index = 0
+        super().reset_movement()

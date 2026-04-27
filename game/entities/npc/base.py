@@ -56,6 +56,5 @@ class NPC:
         Returns:
             Расстояние
         """
-        dx = self._x - other.x
-        dy = self._y - other.y
-        return math.sqrt(dx**2 + dy**2)
+        ox, oy = other.x, other.y
+        return math.hypot(self._x - ox, self._y - oy)

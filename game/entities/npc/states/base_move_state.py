@@ -13,17 +13,20 @@ class BaseMoveState(State):
         self.move_timer: int = 0
 
     def reset_movement(self):
-        self.path = []
+        self.path.clear()
         self.path_index = 0
         self.move_timer = 0
+        
+    def move_to(self, target_pos: Tuple[int, int]):
+        """Строит путь к цели и сбрасывает индексы."""
+        self.path = self.npc.pathfinder.find_path((self.npc.x, self.npc.y), target_pos)
+        self.path_index = 0
+        return bool(self.path)
 
-    def update_movement(self) -> bool:
-        """
-        Метод для продвижения нпс по пути
-        Возвращает тру, если движение продолжается, и фолс, если путь закончен
-        """
+    def update(self) -> None:
         if not self.path or self.path_index >= len(self.path):
-            return False
+            self.on_path_end()
+            return
 
         self.move_timer += 1
         if self.move_timer >= self.move_interval:
@@ -32,13 +35,16 @@ class BaseMoveState(State):
             self.npc.set_cell(next_x, next_y)
             self.path_index += 1
             
-            # Проверяем, не закончился ли путь после шага
+            # Срабатывает ровно один раз за шаг
+            self.on_step()
+
             if self.path_index >= len(self.path):
-                return False
+                self.on_path_end()
+                
+    def on_step(self) -> None:
+        """Вызывается каждый раз, когда NPC перемещается на новую клетку."""
+        pass
         
-        return True
-        
-    def move_to(self, target_pos: Tuple[int, int]):
-        """Строит путь к цели и сбрасывает индексы."""
-        self.path = self.npc.pathfinder.find_path((self.npc.x, self.npc.y), target_pos)
-        self.path_index = 0
+    def on_path_end(self) -> None:
+        """Вызывается, когда путь полностью пройден или отсутствует."""
+        pass

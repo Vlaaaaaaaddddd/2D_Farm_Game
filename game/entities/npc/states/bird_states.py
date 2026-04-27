@@ -16,36 +16,32 @@ class WalkState(BaseMoveState):
 
     def __init__(self, bird: "PestBird"):
         super().__init__(bird, BIRD_MOVE_INTERVAL)
-
     
-    def enter(self) -> None:
+    def enter(self, **kwargs) -> None:
         """Выбор случайной точки"""
         self._generate_random_path()
-
-    def update(self) -> None:
+    
+    def on_step(self) -> None:
+        """Сканим грядки только в момент шага"""
         target_plot = self._find_target_plot()
         if target_plot:
-            self.npc.fsm.states["attack"].set_target(*target_plot)
-            self.npc.fsm.set_state("attack")
-            return
-        if not self.update_movement():
-            self._generate_random_path()
+            self.npc.fsm.set_state("attack", target_pos=target_plot)
+    
+    def on_path_end(self) -> None:
+        """Если дошли до конца случайного пути, строим новый"""
+        self._generate_random_path()
             
     def exit(self) -> None:
-        self.path = []
-        self.path_index = 0
+        self.reset_movement()
 
     def _generate_random_path(self) -> None:
         """Генерация нового пути"""
         self.path = []
         self.path_index = 0
-        for _ in range(20):
-            tx = random.randint(0, WIDTH_CELLS - 1)
-            ty = random.randint(0, HEIGHT_CELLS - 1)
+        for _ in range(20): #Ограничиваем попытки, если игрок зачадил всю карту 
+            tx, ty = random.randint(0, WIDTH_CELLS - 1), random.randint(0, HEIGHT_CELLS - 1)
             if self.npc.world.get_cell(tx, ty) == CellType.EMPTY:
-                new_path = self.npc.pathfinder.find_path((self.npc.x, self.npc.y), (tx, ty))
-                if new_path:
-                    self.path = new_path
+                if self.move_to((tx, ty)):
                     break
 
     def _find_target_plot(self) -> Optional[Tuple[int, int]]:
@@ -77,21 +73,23 @@ class AttackState(BaseMoveState):
         """Установить грядку, в кторую целимся"""
         self.target_pos = (x, y)
     
-    def enter(self) -> None:
+    def enter(self, target_pos=None, **kwargs) -> None:
         """строим путь к цели"""
+        if target_pos is not None:
+            self.target_pos = target_pos
         if self.target_pos:
-            start = (self.npc.x, self.npc.y)
-            self.path = self.npc.pathfinder.find_path(start, self.target_pos)
-            self.path_index = 0
-
-    def update(self) -> None:
-        if not self.update_movement():
-            if self.target_pos:
-                self.npc.world.destroy_crop(*self.target_pos)
+            self.move_to(self.target_pos)
+        else:
             self.npc.fsm.set_state("walk")
+
+    def on_path_end(self) -> None:
+        """Как только дошли до цели, атакуем и уходим"""
+        if self.target_pos:
+            self.npc.world.destroy_crop(*self.target_pos)
+        self.npc.fsm.set_state("walk")
 
     def exit(self) -> None:
         """Очистка целей при выходе из атаки"""
         self.target_pos = None
-        self.path = []
+        self.reset_movement()
         

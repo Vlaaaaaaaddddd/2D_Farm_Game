@@ -17,7 +17,7 @@ class State(ABC):
     """
 
     @abstractmethod
-    def enter(self) -> None:
+    def enter(self, **kwargs) -> None:
         """Вызывается при входе в состояние."""
         ...
 
