@@ -2,6 +2,7 @@
 import random
 import math
 from game.entities.npc.states.base_move_state import BaseMoveState
+from game.entities.npc.states.idle import IdleState
 from game.core.enums import CellType
 from game.config.settings import WIDTH_CELLS, HEIGHT_CELLS, BIRD_MOVE_INTERVAL, BIRD_PROTECTION_RADIUS
 from typing import TYPE_CHECKING, List, Tuple, Optional
@@ -21,29 +22,17 @@ class WalkState(BaseMoveState):
         """Выбор случайной точки"""
         self._generate_random_path()
     
-    def on_step(self) -> None:
-        """Сканим грядки только в момент шага"""
-        target_plot = self._find_target_plot()
-        if target_plot:
-            self.npc.fsm.set_state("attack", target_pos=target_plot)
-    
-    def on_path_end(self) -> None:
-        """Если дошли до конца случайного пути, строим новый"""
-        self._generate_random_path()
-            
-    def exit(self) -> None:
-        self.reset_movement()
-
     def _generate_random_path(self) -> None:
         """Генерация нового пути"""
-        self.path = []
-        self.path_index = 0
-        for _ in range(20): #Ограничиваем попытки, если игрок зачадил всю карту 
-            tx, ty = random.randint(0, WIDTH_CELLS - 1), random.randint(0, HEIGHT_CELLS - 1)
-            if self.npc.world.get_cell(tx, ty) == CellType.EMPTY:
-                if self.move_to((tx, ty)):
-                    break
+        tx = random.randint(0, WIDTH_CELLS - 1)
+        ty = random.randint(0, HEIGHT_CELLS - 1)
 
+        if self.npc.world.get_cell(tx, ty) == CellType.EMPTY:
+            if not self.move_to((tx, ty)):
+                self.npc.fsm.set_state("idle", duration=20)
+        else:
+            self.npc.fsm.set_state("idle", duration=5)
+    
     def _find_target_plot(self) -> Optional[Tuple[int, int]]:
         """Ищет ближайшую незащищенную грядку"""
         if not self.npc.world.active_crops:
@@ -64,6 +53,20 @@ class WalkState(BaseMoveState):
                     best_dist = dist_to_bird
                     best_crop = (cx, cy)
         return best_crop
+    
+    def on_step(self) -> None:
+        """Сканим грядки только в момент шага"""
+        target_plot = self._find_target_plot()
+        if target_plot:
+            self.npc.fsm.set_state("attack", target_pos=target_plot)
+    
+    def on_path_end(self) -> None:
+        """Если дошли до конца случайного пути, строим новый"""
+        self.npc.fsm.set_state("idle")
+            
+    def exit(self) -> None:
+        self.reset_movement()
+
 
 class AttackState(BaseMoveState):
     """Птица атакует грядку, когда игрок отошел"""

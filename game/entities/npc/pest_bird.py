@@ -3,6 +3,7 @@ from game.entities.npc.base import NPC
 from game.core.fsm.fsm import FSM
 from game.core.pathfinding.astar import PathFinder
 from game.entities.npc.states.bird_states import WalkState, AttackState
+from game.entities.npc.states.idle import IdleState
 
 if TYPE_CHECKING:
     from game.world.world import World
@@ -17,6 +18,8 @@ class PestBird(NPC):
         
         self.add_states({
             "walk": WalkState(self),
-            "attack": AttackState(self)
+            "attack": AttackState(self),
+            "idle": IdleState(self)
+
         })
         self.fsm.set_state("walk")
