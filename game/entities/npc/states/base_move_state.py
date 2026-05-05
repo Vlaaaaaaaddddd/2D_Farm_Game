@@ -33,18 +33,17 @@ class BaseMoveState(State):
             self.move_timer = 0
             next_x, next_y = self.path[self.path_index]
             self.npc.set_cell(next_x, next_y)
-            self.path_index += 1
             
-            # Срабатывает ровно один раз за шаг
             self.on_step()
+            self.path_index += 1
 
             if self.path_index >= len(self.path):
                 self.on_path_end()
                 
     def on_step(self) -> None:
-        """Вызывается каждый раз, когда NPC перемещается на новую клетку."""
+        """Вызывается каждый раз, когда NPC перемещается на новую клетку"""
         pass
         
     def on_path_end(self) -> None:
-        """Вызывается, когда путь полностью пройден или отсутствует."""
+        """Вызывается, когда путь полностью пройден или отсутствует"""
         pass

@@ -45,23 +45,25 @@ class WalkState(BaseMoveState):
                     break
 
     def _find_target_plot(self) -> Optional[Tuple[int, int]]:
-        """Ищет ближайшую незащищенную грядку."""
-        vulnerable = []
-        px, py = self.npc.player.x, self.npc.player.y 
-        for y in range(self.npc.world.rows):
-            for x in range(self.npc.world.cols):
-                cell = self.npc.world.get_cell(x, y)
-                if cell not in (CellType.EMPTY, CellType.FARM_PLOT, CellType.TREE, CellType.STONE):
-                    # Дистанция от грядки до игрока
-                    dist_to_player = math.hypot(x - px, y - py)
-                    if dist_to_player > BIRD_PROTECTION_RADIUS:
-                        vulnerable.append((x, y))
-        if not vulnerable:
+        """Ищет ближайшую незащищенную грядку"""
+        if not self.npc.world.active_crops:
             return None
-
-        # Находим ближайшую к птице грядку
+        px, py = self.npc.player.x, self.npc.player.y
         bx, by = self.npc.x, self.npc.y
-        return min(vulnerable, key=lambda c: math.hypot(c[0] - bx, c[1] - by))
+        rad_sq = BIRD_PROTECTION_RADIUS ** 2
+
+        best_dist = float('inf')
+        best_crop = None
+
+        for (cx, cy) in self.npc.world.active_crops:
+            # Проверка на игрока рядом
+            if (cx - px)**2 + (cy - py)**2 > rad_sq:
+                # Считаем расстояние до птицы
+                dist_to_bird = (cx - bx)**2 + (cy - by)**2
+                if dist_to_bird < best_dist:
+                    best_dist = dist_to_bird
+                    best_crop = (cx, cy)
+        return best_crop
 
 class AttackState(BaseMoveState):
     """Птица атакует грядку, когда игрок отошел"""

@@ -20,6 +20,7 @@ class World:
         self._cols = WIDTH_CELLS
         self._grid: list[list[CellType]] = []
         self._plant_age: list[list[int]] = []
+        self.active_crops: set[Tuple[int, int]] = set()
         self._merchant_spawn = MERCHANT_SPAWN
         self._player_spawn = PLAYER_SPAWN
         self._bird_spawn = BIRD_SPAWN
@@ -92,10 +93,23 @@ class World:
 
     def set_cell(self, x: int, y: int, cell_type: CellType) -> bool:
         """Установить тип клетки"""
-        if self.is_valid_position(x, y):
-            self._grid[y][x] = cell_type
-            return True
-        return False
+        if not self.is_valid_position(x, y):
+            return False
+
+        # Этоо реестр грядок. Реализован для оптимизации птицы
+        # чтобы не проверять каждый раз, является ли клетка засаженной грядкой
+        crop_types = (CellType.STAGE_1, CellType.STAGE_2, CellType.STAGE_3, CellType.PLANTED)
+        
+        is_old_crop = self._grid[y][x] in crop_types
+        is_new_crop = cell_type in crop_types
+
+        if is_new_crop:
+            self.active_crops.add((x, y))
+        elif is_old_crop:
+            self.active_crops.discard((x, y))
+
+        self._grid[y][x] = cell_type
+        return True
 
     def get_plant_age(self, x: int, y: int) -> int:
         if self.is_valid_position(x, y):

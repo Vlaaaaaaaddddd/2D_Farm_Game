@@ -54,10 +54,4 @@ class FSM:
 
     @property
     def current_state_name(self) -> str | None:
-        """Получить название текущего состояния."""
-        if self.current_state is None:
-            return None
-        for name, state in self.states.items():
-            if state == self.current_state:
-                return name
-        return None
+        return self._current_state_name
