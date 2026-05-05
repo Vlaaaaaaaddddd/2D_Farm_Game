@@ -34,32 +34,28 @@ class WalkState(BaseMoveState):
             self.npc.fsm.set_state("idle", duration=5)
     
     def _find_target_plot(self) -> Optional[Tuple[int, int]]:
-        """Ищет ближайшую незащищенную грядку"""
-        if not self.npc.world.active_crops:
+        """Ищет ближайшую незащищенную грядку, используя абстрактную проверку мира."""
+        active_crops = self.npc.world.active_crops
+        if not active_crops:
             return None
-        px, py = self.npc.player.x, self.npc.player.y
+
+        vulnerable = []
+        for (x, y) in active_crops:
+            if not self.npc.world.is_area_protected(x, y, BIRD_PROTECTION_RADIUS):
+                vulnerable.append((x, y))
+
+        if not vulnerable:
+            return None
+
         bx, by = self.npc.x, self.npc.y
-        rad_sq = BIRD_PROTECTION_RADIUS ** 2
-
-        best_dist = float('inf')
-        best_crop = None
-
-        for (cx, cy) in self.npc.world.active_crops:
-            # Проверка на игрока рядом
-            if (cx - px)**2 + (cy - py)**2 > rad_sq:
-                # Считаем расстояние до птицы
-                dist_to_bird = (cx - bx)**2 + (cy - by)**2
-                if dist_to_bird < best_dist:
-                    best_dist = dist_to_bird
-                    best_crop = (cx, cy)
-        return best_crop
-    
+        return min(vulnerable, key=lambda c: math.hypot(c[0] - bx, c[1] - by))
+        
     def on_step(self) -> None:
         """Сканим грядки только в момент шага"""
         target_plot = self._find_target_plot()
         if target_plot:
             self.npc.fsm.set_state("attack", target_pos=target_plot)
-    
+
     def on_path_end(self) -> None:
         """Если дошли до конца случайного пути, строим новый"""
         self.npc.fsm.set_state("idle")

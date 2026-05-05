@@ -20,7 +20,8 @@ class World:
         self._cols = WIDTH_CELLS
         self._grid: list[list[CellType]] = []
         self._plant_age: list[list[int]] = []
-        self.active_crops: set[Tuple[int, int]] = set()
+        self.active_crops: set[Tuple[int, int]] = set() #Активные грядки
+        self.threats: list[IGridOccupant] = [] #Защитники грядок
         self._merchant_spawn = MERCHANT_SPAWN
         self._player_spawn = PLAYER_SPAWN
         self._bird_spawn = BIRD_SPAWN
@@ -38,6 +39,7 @@ class World:
         """Генерация начального мира."""
         self._grid = []
         self._plant_age = []
+        self.active_crops.clear()
 
         for y in range(self._rows):
             row = []
@@ -84,6 +86,14 @@ class World:
     def is_valid_position(self, x: int, y: int) -> bool:
         """Проверка корректности позиции"""
         return 0 <= x < self._cols and 0 <= y < self._rows
+    
+    def is_area_protected(self, x: int, y: int, radius: int) -> bool:
+        """Проверяет, находится ли точка под защитой"""
+        rad_sq = radius ** 2
+        for threat in self.threats:
+            if (x - threat.x)**2 + (y - threat.y)**2 <= rad_sq:
+                return True
+        return False
 
     def get_cell(self, x: int, y: int) -> Optional[CellType]:
         """Получить тип клетки"""

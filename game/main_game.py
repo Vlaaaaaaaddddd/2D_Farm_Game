@@ -35,13 +35,16 @@ class Game:
 
         # Игровые объекты
         self.world = World()
+        
         self.player = Player(*PLAYER_SPAWN)
+        self.world.threats.append(self.player)
+
         self.renderer = Renderer(self.screen)
         self.merchant_menu = MerchantMenu(self.screen)
         self.event_manager = EventManager()
 
         self.merchant = Merchant(*MERCHANT_SPAWN, self.world)
-        self.pest_bird = PestBird(0, 0, self.world, self.player)
+        self.pest_bird = PestBird(0, 0, self.world)
 
         # Обработчик ввода (использует интерфейсы)
         self.input_handler = InputHandler(

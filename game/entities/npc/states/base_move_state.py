@@ -33,9 +33,13 @@ class BaseMoveState(State):
             self.move_timer = 0
             next_x, next_y = self.path[self.path_index]
             self.npc.set_cell(next_x, next_y)
-            
-            self.on_step()
             self.path_index += 1
+
+            self.on_step()
+
+            #Защита от зависания при быстрой смене состояний
+            if self.npc.fsm.current_state is not self:
+                return
 
             if self.path_index >= len(self.path):
                 self.on_path_end()
