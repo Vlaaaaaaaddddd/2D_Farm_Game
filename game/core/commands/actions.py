@@ -30,7 +30,7 @@ class MoveCommand(Command):
 
 
 class ChopTreeCommand(Command):
-    """Команда рубки дерева."""
+    """Рубка дерева"""
 
     def __init__(self, player: Player, world: IWorld):
         self.player = player
@@ -41,7 +41,7 @@ class ChopTreeCommand(Command):
 
 
 class HarvestCropCommand(Command):
-    """Команда сбора урожая."""
+    """Сбор урожая"""
 
     def __init__(self, player: Player, world: IWorld):
         self.player = player
@@ -51,15 +51,15 @@ class HarvestCropCommand(Command):
         return self.player.harvest_crop(self.world)
 
 
-class DigPlotCommand(Command):
-    """Команда копки грядки."""
+class PlaceBuildingCommand(Command):
+    """Строительство"""
 
     def __init__(self, player: Player, world: IWorld):
         self.player = player
         self.world = world
 
     def execute(self) -> Optional[Tuple[bool, str]]:
-        return self.player.dig_plot(self.world)
+        return self.player.place_building(self.world)
 
 
 class PlantSeedCommand(Command):

@@ -20,7 +20,9 @@ class Errors:
     
     # Инструменты
     NO_HOE = "Нужна мотыга. Обартись к торговцу"
+    NO_HUMMER = "Для этой постройки нужен молоток!"
     ALREADY_HAS_HOE = "У вас уже есть мотыга"
+
     
     # Действия
     WRONG_CELL = "Место не подходит"
@@ -28,13 +30,15 @@ class Errors:
     NOT_MATURE = "Растение ещё не созрело"
     NO_TREES = "Здесь нет дерева"
     CANT_PLANT_HERE = "Сажать можно только в грядку"
-    CANT_DIG_HERE = "Место не подходит для грядки"
+    CANT_BUILD_HERE = "Место не подходит для строительства"
+    NOT_ENOUGH_RESOURCES = "Не хватает ресурсов"
     
     # Магазин
     CANT_BUY = "Этот товар нельзя купить"
     CANT_SELL = "Этот товар нельзя продать"
     MERCHANT_SLEEPING = "Торговец спит. Дождитесь, когда он проснется"
     MERCHANT_TOO_FAR = "Подойдите ближе к торговцу"
+    
 
 
 class Messages:
@@ -45,7 +49,7 @@ class Messages:
         return True, Messages.ITEM_CRAFTED.format(item.name)
     """
     
-    # Крафт
+    # Постройка
     ITEM_CRAFTED = "Скрафчено: {}"
     
     # Магазин
@@ -56,6 +60,6 @@ class Messages:
     TREE_CHOPPED = "Срублено дерево"
     TREE_CHOPPED_WITH_SEEDS = "Срублено дерево + найдены семена!"
     SEED_PLANTED = "Семя посажено"
-    PLOT_BUILT = "{} построена!"
+    PLOT_BUILT = "Построил {}!"
     CROP_HARVESTED = "Собрано {} семян и 1 дерево"
     CROP_HARVESTED_SINGULAR = "Собрано {} семя и 1 дерево"

@@ -12,12 +12,15 @@ class CellType(Enum):
     STAGE_1 = 5
     STAGE_2 = 6
     STAGE_3 = 7
+    SCARECROW = 8
+    FENCE = 9
 
 
 class GameState(Enum):
     """Состояния игры."""
     GAME = 0
     SHOP = 1
+    BUILD_MENU = 2
 
 
 class PlantStage(Enum):
@@ -42,5 +45,7 @@ class ResourceType(str, Enum):
     SEEDS = "seeds"
     COINS = "coins"
     HOE = "hoe"
+    HUMMER = "hummer"
     FENCE = "fence"
-    SUPER_SEED = "super_seed"
+    SCARECROW = "scarecrow"
+

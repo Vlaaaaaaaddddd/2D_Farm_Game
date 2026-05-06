@@ -10,7 +10,7 @@ from game.core import (
 from game.config.settings import PLAYER_SPAWN, MERCHANT_SPAWN
 from game.world import World
 from game.entities import Player
-from game.ui import Renderer, MerchantMenu
+from game.ui import Renderer, MerchantMenu, BuildMenu
 from game.core.input_handler import InputHandler
 from game.entities.npc.merchant import Merchant
 from game.entities.npc.pest_bird import PestBird
@@ -41,6 +41,7 @@ class Game:
 
         self.renderer = Renderer(self.screen)
         self.merchant_menu = MerchantMenu(self.screen)
+        self.build_menu = BuildMenu(self.screen)
         self.event_manager = EventManager()
 
         self.merchant = Merchant(*MERCHANT_SPAWN, self.world)
@@ -51,6 +52,7 @@ class Game:
             player=self.player,
             world=self.world,
             merchant_menu=self.merchant_menu,
+            build_menu=self.build_menu,
             on_state_change=self._set_state,
             event_manager=self.event_manager,
             npc=self.merchant,
@@ -120,3 +122,5 @@ class Game:
 
         if self.state == GameState.SHOP:
             self.merchant_menu.draw(self.player)
+        if self.state == GameState.BUILD_MENU:
+            self.build_menu.draw(self.player)

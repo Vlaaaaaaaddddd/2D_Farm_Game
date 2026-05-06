@@ -45,12 +45,6 @@ class PlantRecipe:
     cost_seeds: int
     cell_type: CellType
 
-
-# КРАФТЫ
-CRAFT_RECIPES = [
-    CraftRecipe(name="Мотыга", cost_wood=3, cost_seeds=0, key=ResourceType.HOE),
-]
-
 # ТОВАРЫ В МАГАЗИНЕ
 SHOP_ITEMS = [
     ShopItem(name="Семена (3 шт)", item_type="buy", resource=ResourceType.SEEDS, amount=3, cost=5),
@@ -62,7 +56,10 @@ SHOP_ITEMS = [
 
 # СТРОИТЕЛЬСТВА
 BUILD_RECIPES = {
-    CellType.FARM_PLOT: BuildRecipe(name="Грядка", cost_wood=2, cost_seeds=0, cell_type=CellType.FARM_PLOT),
+    CellType.FARM_PLOT: BuildRecipe(name="Грядка", cost_wood=3, cost_seeds=0, cell_type=CellType.FARM_PLOT),
+    CellType.SCARECROW: BuildRecipe(name="Пугало", cost_wood=5, cost_seeds=3, cell_type=CellType.SCARECROW),
+    CellType.FENCE: BuildRecipe(name="Забор", cost_wood=4, cost_seeds=0, cell_type=CellType.FENCE),
+
 }
 
 # ПОСАДКИ

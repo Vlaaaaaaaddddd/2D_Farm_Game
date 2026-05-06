@@ -14,14 +14,16 @@ class ResourceStorage:
     coins: int = 10
     _tools: dict[str, int | bool] = field(default_factory=lambda: {
         "hoe": False,
-        "fence": 0,
-        "super_seed": 0
+        "hummer": False
     })
 
     @property
     def has_hoe(self) -> bool:
-        """Проверить наличие мотыги"""
         return bool(self._tools.get("hoe"))
+    
+    @property
+    def has_hummer(self) -> bool:
+        return bool(self._tools.get("hummer"))
 
     def add_resource(self, resource: ResourceType, amount: int) -> bool:
         """
@@ -98,5 +100,7 @@ class ResourceStorage:
 
     def get_inventory_str(self) -> str:
         hoe_status = "ЕСТЬ" if self.has_hoe else "НЕТ"
+        hummer_status = "ЕСТЬ" if self.has_hummer else "НЕТ"
         return (f"Дерево: {self.wood} | Семена: {self.seeds} | "
-                f"Монеты: {self.coins} | Мотыга: {hoe_status}")
+                f"Монеты: {self.coins} | Мотыга: {hoe_status} | "
+                f"Молоток: {hummer_status}")

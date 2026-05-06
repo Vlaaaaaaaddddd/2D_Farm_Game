@@ -24,7 +24,7 @@ class Player:
         self._y = y
 
         self._storage = ResourceStorage()
-        self._crafting = CraftingSystem(self._storage)
+        self.selected_building: Optional[CellType] = None
         self._trading = TradingSystem(self._storage)
 
     @property
@@ -44,18 +44,20 @@ class Player:
 
     @property
     def crafting(self) -> CraftingSystem:
-        """Система крафта"""
         return self._crafting
 
     @property
     def trading(self) -> TradingSystem:
-        """Система торговли"""
         return self._trading
 
     @property
     def has_hoe(self) -> bool:
-        """Проверить наличие мотыги."""
         return self._storage.has_hoe
+
+    @property
+    def has_hummer(self) -> bool:
+        return self._storage.has_hummer
+
 
 
     def craft(self, recipe: CraftRecipe) -> Tuple[bool, str]:
@@ -108,7 +110,7 @@ class Player:
         return True
 
     def chop_tree(self, world: IWorld) -> Tuple[bool, str]:
-        """Срубить дерево. Возвращает (успех, сообщение)."""
+        """Срубить дерево. Возвращает (успех, сообщение)"""
         cell = world.get_cell(self._x, self._y)
         if cell != CellType.TREE:
             return False, Errors.NO_TREES
@@ -142,21 +144,31 @@ class Player:
             return True, Messages.CROP_HARVESTED.format(harvested)
         return True, Messages.CROP_HARVESTED_SINGULAR.format(harvested)
 
-    def dig_plot(self, world: IWorld) -> Tuple[bool, str]:
-        """Вскопать грядку. Возвращает (успех, сообщение)."""
-        cell = world.get_cell(self._x, self._y)
-        recipe = BUILD_RECIPES[CellType.FARM_PLOT]
-        if cell != CellType.EMPTY:
-            return False, Errors.CANT_DIG_HERE
+    def place_building(self, world: IWorld) -> Tuple[bool, str]:
+        """Установить выбранную постройку"""
+        if not self.selected_building:
+            return False, Messages.NO_BUILDING_SELECTED
 
-        if not self.has_hoe:
+        cell = world.get_cell(self._x, self._y)
+        if cell != CellType.EMPTY:
+            return False, Errors.CANT_BUILD_HERE
+
+        recipe = BUILD_RECIPES[self.selected_building]
+
+        if self.selected_building != CellType.FARM_PLOT and not self.has_hammer:
+            return False, Errors.NO_HAMMER
+
+        if self.selected_building == CellType.FARM_PLOT and not self.has_hoe:
             return False, Errors.NO_HOE
 
         if self._storage.wood < recipe.cost_wood:
             return False, f"{Errors.NOT_ENOUGH_WOOD} (нужно {recipe.cost_wood})"
+        if self._storage.seeds < recipe.cost_seeds:
+            return False, f"{Errors.NOT_ENOUGH_SEEDS} (нужно {recipe.cost_seeds})"
 
-        world.set_cell(self._x, self._y, CellType.FARM_PLOT)
+        world.set_cell(self._x, self._y, self.selected_building)
         self._storage.wood -= recipe.cost_wood
+        self._storage.seeds -= recipe.cost_seeds
         return True, Messages.PLOT_BUILT.format(recipe.name)
 
     def plant_seed(self, world: IWorld) -> Tuple[bool, str]:

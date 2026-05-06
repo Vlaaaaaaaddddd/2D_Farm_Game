@@ -7,12 +7,12 @@ from game.config.keybinds import GAME_KEYBINDS, TOGGLE_STATE_KEY
 from game.config.settings import PLAYER_NEARBY_DISTANCE
 from game.entities import Player
 from game.core.interfaces import IWorld, IEventManager, IStateHandler
-from game.ui import MerchantMenu
+from game.ui import MerchantMenu, BuildMenu
 from game.core.commands import (
     CommandRegistry,
     MoveCommand,
     ActionPrimaryCommand,
-    DigPlotCommand,
+    PlaceBuildingCommand,
     PlantSeedCommand,
 )
 
@@ -27,6 +27,7 @@ class InputHandler:
         player: Player,
         world: IWorld,
         merchant_menu: MerchantMenu,
+        build_menu: BuildMenu,
         on_state_change: IStateHandler,
         event_manager: IEventManager,
         npc=None,
@@ -34,6 +35,7 @@ class InputHandler:
         self.player = player
         self.world = world
         self.merchant_menu = merchant_menu
+        self.build_menu = build_menu
         self.on_state_change = on_state_change
         self.event_manager = event_manager
         self.npc = npc
@@ -52,7 +54,7 @@ class InputHandler:
         self.registry.register("move_down", lambda: MoveCommand(self.player, self.world, 0, 1, self.npc))
 
         # Действия
-        self.registry.register("dig_plot", lambda: DigPlotCommand(self.player, self.world))
+        self.registry.register("place_building", lambda: PlaceBuildingCommand(self.player, self.world))
         self.registry.register("plant_seed", lambda: PlantSeedCommand(self.player, self.world))
         self.registry.register("action_primary", lambda: ActionPrimaryCommand(self.player, self.world))
 
@@ -75,10 +77,20 @@ class InputHandler:
 
         if event.key == TOGGLE_STATE_KEY:
             self._handle_tab(state)
+        elif event.key == pygame.K_b:  # Или импортированный BUILD_MENU_KEY
+            if state == GameState.GAME:
+                self.on_state_change(GameState.BUILD_MENU)
+            elif state == GameState.BUILD_MENU:
+                self.on_state_change(GameState.GAME)
         elif state == GameState.GAME:
             self._handle_game_input(event)
         elif state == GameState.SHOP:
             self._handle_shop_input(event)
+        elif state == GameState.BUILD_MENU:
+            result = self.build_menu.handle_input(event, self.player)
+            self._add_event_from_result(result)
+            if result and result[0]: 
+                self.on_state_change(GameState.GAME)
 
     def _handle_tab(self, state: GameState) -> None:
         """Открыть магазин, только если игрок рядом с торговцем"""

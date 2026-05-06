@@ -8,11 +8,9 @@ from game.core import (
     SHOP_BALANCE_Y_OFFSET, SHOP_ITEM_Y_START,
 )
 from game.ui.menus.base import BaseMenu
-from game.config.recipes import CraftRecipe, ShopItem, SHOP_ITEMS, CRAFT_RECIPES
+from game.config.recipes import CraftRecipe, ShopItem, SHOP_ITEMS
 from game.entities import Player
 
-
-Section = Literal["shop", "craft"]
 
 
 class MerchantMenu(BaseMenu):
@@ -22,17 +20,10 @@ class MerchantMenu(BaseMenu):
 
     def __init__(self, screen: pygame.Surface):
         super().__init__(screen, width=480, height=400, title="ТОРГОВЕЦ")
-        self.section: Section = "shop"
         self.shop_items = SHOP_ITEMS
-        self.craft_recipes = CRAFT_RECIPES
 
     def prepare_open(self) -> None:
         """Сброс при открытии у торговца"""
-        self.section = "shop"
-        self.selected_index = 0
-
-    def _set_section(self, section: Section) -> None:
-        self.section = section
         self.selected_index = 0
 
     def handle_input(
@@ -41,32 +32,24 @@ class MerchantMenu(BaseMenu):
         player: Player,
     ) -> Optional[Tuple[bool, str]]:
     
-        if event.key == pygame.K_1:
-            self._set_section("shop")
-            return None
-        if event.key == pygame.K_2:
-            self._set_section("craft")
-            return None
 
         if event.key == pygame.K_DOWN:
-            n = len(self.shop_items) if self.section == "shop" else len(self.craft_recipes)
+            n = len(self.shop_items)
             if n:
                 self.move_selection(1, n)
             return None
         if event.key == pygame.K_UP:
-            n = len(self.shop_items) if self.section == "shop" else len(self.craft_recipes)
+            n = len(self.shop_items)
             if n:
                 self.move_selection(-1, n)
             return None
 
         if event.key == pygame.K_SPACE:
-            if self.section == "shop":
-                item: ShopItem = self.shop_items[self.selected_index]
-                if item.is_buyable():
-                    return player.buy_item(item)
-                return player.sell_resource(item)
-            recipe = self.craft_recipes[self.selected_index]
-            return player.craft(recipe)
+            item: ShopItem = self.shop_items[self.selected_index]
+            if item.is_buyable():
+                return player.buy_item(item)
+            return player.sell_resource(item)
+
 
         return None
 
@@ -74,7 +57,7 @@ class MerchantMenu(BaseMenu):
         self._draw_overlay()
         self._draw_window()
 
-        tab = "МАГАЗИН" if self.section == "shop" else "КРАФТ"
+        tab = "МАГАЗИН"
         tab_surf = self.menu_font.render(tab, True, COLORS["SELECTION"])
         tab_x = self.x + (self.width - tab_surf.get_width()) // 2
         self.screen.blit(tab_surf, (tab_x, self.y + TAB_LINE_Y_OFFSET)) 
@@ -86,14 +69,10 @@ class MerchantMenu(BaseMenu):
         )
         self.screen.blit(balance, (self.x + MENU_ITEM_X_OFFSET, self.y + SHOP_BALANCE_Y_OFFSET))
 
-        if self.section == "shop":
-            for i, item in enumerate(self.shop_items):
-                self._draw_shop_item(item, i, player)
-        else:
-            for i, recipe in enumerate(self.craft_recipes):
-                self._draw_craft_recipe(recipe, i, player)
+        for i, item in enumerate(self.shop_items):
+            self._draw_shop_item(item, i, player)
 
-        self._draw_hint("1 - магазин  2 - крафт  |  SPACE - действие  |  TAB - выход")
+        self._draw_hint("SPACE - действие  |  TAB - выход")
 
     def _draw_shop_item(
         self,

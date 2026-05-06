@@ -34,11 +34,6 @@ class PlayerRenderer:
         if character:
             self.screen.blit(character, rect)
 
-        # Индикатор мотыги
-        if player.has_hoe:
-            center: Tuple[int, int] = (player.x * CELL + CELL // 2, player.y * CELL + CELL // 2)
-            pygame.draw.circle(self.screen, (0, 0, 0), center, 5)
-
 class NPCRenderer:
     """
     Отрисовка NPS
