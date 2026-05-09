@@ -47,9 +47,10 @@ class PlantRecipe:
 
 # ТОВАРЫ В МАГАЗИНЕ
 SHOP_ITEMS = [
-    ShopItem(name="Семена (3 шт)", item_type="buy", resource=ResourceType.SEEDS, amount=3, cost=5),
-    ShopItem(name="Дерево (2 шт)", item_type="buy", resource=ResourceType.WOOD, amount=2, cost=8),
-    ShopItem(name="Мотыга", item_type="buy", resource=ResourceType.HOE, amount=1, cost=15),
+    ShopItem(name="Семена (3 шт)", item_type="buy", resource=ResourceType.SEEDS, amount=1000, cost=0),
+    ShopItem(name="Дерево (2 шт)", item_type="buy", resource=ResourceType.WOOD, amount=1000, cost=0),
+    ShopItem(name="Мотыга", item_type="buy", resource=ResourceType.HOE, amount=1, cost=0),
+    ShopItem(name="Молоток", item_type="buy", resource=ResourceType.HUMMER, amount=1, cost=0),
     ShopItem(name="Продать дерево (1 шт)", item_type="sell", resource=ResourceType.WOOD, amount=1, price=3),
     ShopItem(name="Продать семена (1 шт)", item_type="sell", resource=ResourceType.SEEDS, amount=1, price=2),
 ]

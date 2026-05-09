@@ -24,7 +24,7 @@ class BuildMenu(BaseMenu):
             cell_type, recipe = self.recipes[self.selected_index]
             
             # Проверка молотка
-            if cell_type != CellType.FARM_PLOT and not player.has_hammer:
+            if cell_type != CellType.FARM_PLOT and not player.has_hummer:
                 return False, "Нужен молоток!"
                 
             player.selected_building = cell_type

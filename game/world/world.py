@@ -2,6 +2,7 @@
 import random
 from typing import Optional
 from game.core.enums import CellType
+from game.entities.buildings.scarecrow import Scarecrow
 from game.config.settings import (
     WIDTH_CELLS, HEIGHT_CELLS,
     GROWTH_TIME, STAGE_2_AGE, STAGE_3_AGE,
@@ -87,11 +88,11 @@ class World:
         """Проверка корректности позиции"""
         return 0 <= x < self._cols and 0 <= y < self._rows
     
-    def is_area_protected(self, x: int, y: int, radius: int) -> bool:
+    def is_area_protected(self, x: int, y: int, default_radius: int) -> bool:
         """Проверяет, находится ли точка под защитой"""
-        rad_sq = radius ** 2
         for threat in self.threats:
-            if (x - threat.x)**2 + (y - threat.y)**2 <= rad_sq:
+            r = getattr(threat, 'radius', default_radius) # Получаем радиус пугала или используем default
+            if (x - threat.x)**2 + (y - threat.y)**2 <= r**2:
                 return True
         return False
 
@@ -105,18 +106,24 @@ class World:
         """Установить тип клетки"""
         if not self.is_valid_position(x, y):
             return False
+        
+        old_cell = self._grid[y][x]
 
-        # Этоо реестр грядок. Реализован для оптимизации птицы
+        # Это реестр грядок. Реализован для оптимизации птицы
         # чтобы не проверять каждый раз, является ли клетка засаженной грядкой
         crop_types = (CellType.STAGE_1, CellType.STAGE_2, CellType.STAGE_3, CellType.PLANTED)
         
-        is_old_crop = self._grid[y][x] in crop_types
+        is_old_crop = old_cell in crop_types
         is_new_crop = cell_type in crop_types
 
         if is_new_crop:
             self.active_crops.add((x, y))
         elif is_old_crop:
             self.active_crops.discard((x, y))
+
+        # Пугало 
+        if cell_type == CellType.SCARECROW and old_cell != CellType.SCARECROW:
+            self.threats.append(Scarecrow(x, y))
 
         self._grid[y][x] = cell_type
         return True

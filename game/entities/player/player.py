@@ -155,7 +155,7 @@ class Player:
 
         recipe = BUILD_RECIPES[self.selected_building]
 
-        if self.selected_building != CellType.FARM_PLOT and not self.has_hammer:
+        if self.selected_building != CellType.FARM_PLOT and not self.has_hummer:
             return False, Errors.NO_HAMMER
 
         if self.selected_building == CellType.FARM_PLOT and not self.has_hoe:

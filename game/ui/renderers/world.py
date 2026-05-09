@@ -23,6 +23,7 @@ class WorldRenderer:
         CellType.STAGE_2: 'stage2',
         CellType.STAGE_3: 'stage3',
         CellType.PLANTED: 'tree',
+        CellType.SCARECROW: 'scarecrow',
     }
 
     # Типы клеток, которые используют текстуру грядки

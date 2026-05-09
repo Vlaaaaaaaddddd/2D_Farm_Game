@@ -57,4 +57,6 @@ TEXTURE_FILES = {
     'merchant': 'merchant.png',
     'merchant_sleep': 'merchant_sleep.png',
     'bird': 'bird.png',
+    'scarecrow': 'scarecrow.png',
+    
 }

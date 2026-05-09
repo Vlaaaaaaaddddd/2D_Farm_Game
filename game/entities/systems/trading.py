@@ -38,6 +38,9 @@ class TradingSystem:
         if item.resource == ResourceType.HOE and self.storage.has_hoe:
             return False
 
+        if item.resource == ResourceType.HUMMER and self.storage.has_hummer:
+            return False
+
         return True
 
     def can_sell(self, item: ShopItem) -> bool:
@@ -79,6 +82,9 @@ class TradingSystem:
 
         if item.resource == ResourceType.HOE and self.storage.has_hoe:
             return False, Errors.ALREADY_HAS_HOE
+        
+        if item.resource == ResourceType.HUMMER and self.storage.has_hummer:
+            return False, Errors.ALREADY_HAS_HUMMER
 
         # Списываем монеты
         self.storage.coins -= item.cost
@@ -87,6 +93,8 @@ class TradingSystem:
         if item.resource in (ResourceType.WOOD, ResourceType.SEEDS):
             self.storage.add_resource(item.resource, item.amount)
         elif item.resource == ResourceType.HOE:
+            self.storage.set_tool(item.resource.value, True)
+        elif item.resource == ResourceType.HUMMER:
             self.storage.set_tool(item.resource.value, True)
 
         return True, Messages.ITEM_BOUGHT.format(item.name)

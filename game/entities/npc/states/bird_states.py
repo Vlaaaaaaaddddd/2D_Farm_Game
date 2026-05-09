@@ -34,7 +34,7 @@ class WalkState(BaseMoveState):
             self.npc.fsm.set_state("idle", duration=5)
     
     def _find_target_plot(self) -> Optional[Tuple[int, int]]:
-        """Ищет ближайшую незащищенную грядку, используя абстрактную проверку мира."""
+        """Ищет ближайшую незащищенную грядку"""
         active_crops = self.npc.world.active_crops
         if not active_crops:
             return None
