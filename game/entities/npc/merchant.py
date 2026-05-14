@@ -4,7 +4,7 @@ from typing import Tuple, TYPE_CHECKING
 from game.entities.npc.base import NPC
 from game.core.fsm.fsm import FSM
 from game.core.errors import Errors
-from game.entities.npc.states import SleepState, WalkState
+from game.entities.npc.states import SleepState, WalkState, IdleState
 from game.core.pathfinding import PathFinder
 from game.config.settings import PLAYER_NEARBY_DISTANCE
 
@@ -15,29 +15,12 @@ if TYPE_CHECKING:
 
 class Merchant(NPC):
     """
-    NPC Торговец.
-
-    Логика поведения:
-    1. Стартует из точки спавна (sleep_point)
-    2. Генерирует случайный круг по карте (3-5 точек)
-    3. Идёт по каждой точке маршрута
-    4. Возвращается в точку спавна
-    5. Спит случайное время
-    6. Повторяет цикл
-
-    Состояния FSM:
-    - SLEEP: Стоит в точке спавна, ждёт
-    - WALK: Идёт по случайному маршруту
+    NPC Торговец
     """
 
     def __init__(self, x: int, y: int, world: "IWorld"):
         """
-        Инициализация торговца.
-
-        Args:
-            x: Начальная позиция X (точка спавна)
-            y: Начальная позиция Y (точка спавна)
-            world: Объект мира для проверки клеток
+        Инициализация торговца
         """
         super().__init__(x, y, "merchant")
 
@@ -46,7 +29,8 @@ class Merchant(NPC):
         self.pathfinder = PathFinder(world)
         self.add_states({
             "sleep": SleepState(self),
-            "walk": WalkState(self)
+            "walk": WalkState(self), 
+            "idle": IdleState(self)
         })
         self.fsm.set_state("sleep")
 
@@ -59,13 +43,6 @@ class Merchant(NPC):
     def is_player_nearby(self, player: "Player", distance: int = 1) -> bool:
         """
         Проверить, что игрок рядом.
-
-        Args:
-            player: Объект игрока
-            distance: Максимальное расстояние (в клетках)
-
-        Returns:
-            True если игрок рядом
         """
         return self.distance_to(player) <= distance
     

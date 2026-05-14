@@ -4,8 +4,7 @@ from typing import Optional
 
 class IdleState(State):
     """
-    Состояние ожидания. 
-    Используется для пауз между действиями или при ошибках поиска пути.
+    Состояние ожидания
     """
     def __init__(self, npc, duration_range: tuple[int, int] = (30, 90), next_state: str = "walk"):
         self.npc = npc
@@ -14,7 +13,7 @@ class IdleState(State):
         self.timer = 0
     
     def enter(self, **kwargs) -> None:
-        # Если в kwargs передано конкретное время, используем его, иначе — рандом
+        # Если в kwargs передано конкретное время, используем его, иначе рандом
         duration = kwargs.get("duration")
         if duration is not None:
             self.timer = duration

@@ -6,7 +6,7 @@ from game.core.enums import GameState
 from game.config.keybinds import GAME_KEYBINDS, TOGGLE_STATE_KEY
 from game.config.settings import PLAYER_NEARBY_DISTANCE
 from game.entities import Player
-from game.core.interfaces import IWorld, IEventManager, IStateHandler
+from game.core.interfaces import IWorld, IEventManager, IStateHandler, IGridOccupant
 from game.ui import MerchantMenu, BuildMenu
 from game.core.commands import (
     CommandRegistry,
@@ -30,7 +30,7 @@ class InputHandler:
         build_menu: BuildMenu,
         on_state_change: IStateHandler,
         event_manager: IEventManager,
-        npc=None,
+        npcs: list = None,
     ):
         self.player = player
         self.world = world
@@ -38,8 +38,8 @@ class InputHandler:
         self.build_menu = build_menu
         self.on_state_change = on_state_change
         self.event_manager = event_manager
-        self.npc = npc
-        self.merchant = npc  # для проверки расстояния до торговца
+        self.npcs = npcs or []
+        self.merchant = next((n for n in self.npcs if hasattr(n, 'try_open_shop')), None)
 
         # Реестр команд
         self.registry = CommandRegistry()
@@ -48,10 +48,10 @@ class InputHandler:
     def _register_commands(self) -> None:
         """Зарегистрировать все команды."""
         # Движение
-        self.registry.register("move_left", lambda: MoveCommand(self.player, self.world, -1, 0, self.npc))
-        self.registry.register("move_right", lambda: MoveCommand(self.player, self.world, 1, 0, self.npc))
-        self.registry.register("move_up", lambda: MoveCommand(self.player, self.world, 0, -1, self.npc))
-        self.registry.register("move_down", lambda: MoveCommand(self.player, self.world, 0, 1, self.npc))
+        self.registry.register("move_left", lambda: MoveCommand(self.player, self.world, -1, 0, self.npcs))
+        self.registry.register("move_right", lambda: MoveCommand(self.player, self.world, 1, 0, self.npcs))
+        self.registry.register("move_up", lambda: MoveCommand(self.player, self.world, 0, -1, self.npcs))
+        self.registry.register("move_down", lambda: MoveCommand(self.player, self.world, 0, 1, self.npcs))
 
         # Действия
         self.registry.register("place_building", lambda: PlaceBuildingCommand(self.player, self.world))
@@ -60,9 +60,10 @@ class InputHandler:
 
     def _add_event_from_result(self, result: Optional[Tuple[bool, str]]) -> None:
         """Добавить событие по результату действия."""
-        if result:
-            event_type = "success" if result[0] else "error"
-            self.event_manager.add(result[1], event_type)
+        if not isinstance(result, tuple) or len(result) < 2:
+            return
+        event_type = "success" if result[0] else "error"
+        self.event_manager.add(result[1], event_type)
 
     def handle_event(self, event: pygame.event.Event, state: GameState) -> None:
         """

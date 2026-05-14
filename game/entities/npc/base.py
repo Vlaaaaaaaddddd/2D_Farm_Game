@@ -1,7 +1,7 @@
 """Базовый класс NPC."""
 import math
 from game.core.fsm.fsm import FSM
-
+from game.core.enums import CellType
 
 class NPC:
     """
@@ -45,6 +45,26 @@ class NPC:
 
     def update(self) -> None:
         self.fsm.update()
+
+    def push(self, dx: int, dy: int, world) -> bool:
+        new_x = self._x + dx
+        new_y = self._y + dy
+
+        if not world.is_valid_position(new_x, new_y):
+            return False
+
+        if world.get_cell(new_x, new_y) == CellType.STONE:
+            return False
+
+        self.set_cell(new_x, new_y)
+
+        if self.fsm.has_state("sleep") and self.fsm.current_state_name == "sleep":
+            return True
+
+        if self.fsm.has_state("idle"): 
+            self.fsm.set_state("idle", duration=10)
+        
+        return True
 
     def distance_to(self, other) -> float:
         """

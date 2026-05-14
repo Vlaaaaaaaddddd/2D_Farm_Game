@@ -3,7 +3,7 @@ from typing import Optional, Tuple
 
 from game.core.commands.base import Command
 from game.core.enums import CellType
-from game.core.interfaces import IGridOccupant, IWorld
+from game.core.interfaces import IPushable, IWorld
 from game.entities import Player
 
 
@@ -16,18 +16,23 @@ class MoveCommand(Command):
         world: IWorld,
         dx: int,
         dy: int,
-        npc: Optional[IGridOccupant] = None,
+        npcs: Optional[IPushable] = None,
     ):
         self.player = player
         self.world = world
         self.dx = dx
         self.dy = dy
-        self.npc = npc
+        self.npcs = npcs
 
     def execute(self) -> Optional[Tuple[bool, str]]:
-        self.player.move(self.dx, self.dy, self.world, self.npc)
-        return None
-
+        target_x = self.player.x + self.dx
+        target_y = self.player.y + self.dy
+        blocking_npc = None
+        for npc in self.npcs:
+            if npc.x == target_x and npc.y == target_y:
+                blocking_npc = npc
+                break
+        return self.player.move(self.dx, self.dy, self.world, blocking_npc)
 
 class ChopTreeCommand(Command):
     """Рубка дерева"""

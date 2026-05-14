@@ -6,7 +6,7 @@ from game.core.enums import CellType
 from game.config.settings import GROWTH_TIME, SEED_DROP_CHANCE
 from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES, CraftRecipe, ShopItem
 from game.core.errors import Errors, Messages
-from game.core.interfaces import IGridOccupant, IWorld
+from game.core.interfaces import IPushable, IWorld
 from game.entities.systems.resource_storage import ResourceStorage
 from game.entities.systems.crafting import CraftingSystem
 from game.entities.systems.trading import TradingSystem
@@ -89,7 +89,7 @@ class Player:
         dx: int,
         dy: int,
         world: IWorld,
-        blocking_npc: Optional[IGridOccupant] = None,
+        blocking_npc: Optional[IPushable] = None,
     ) -> bool:
         """Перемещение игрока. Возвращает True если успешно."""
         new_x = self._x + dx
@@ -98,12 +98,13 @@ class Player:
         if not world.is_valid_position(new_x, new_y):
             return False
 
-        if blocking_npc is not None and blocking_npc.x == new_x and blocking_npc.y == new_y:
-            return False
-
         cell = world.get_cell(new_x, new_y)
         if cell == CellType.STONE:
             return False
+
+        if blocking_npc and blocking_npc.x == new_x and blocking_npc.y == new_y:
+            if not blocking_npc.push(dx, dy, world):
+                    return False
 
         self._x = new_x
         self._y = new_y
@@ -147,7 +148,7 @@ class Player:
     def place_building(self, world: IWorld) -> Tuple[bool, str]:
         """Установить выбранную постройку"""
         if not self.selected_building:
-            return False, Messages.NO_BUILDING_SELECTED
+            return False, Errors.NO_BUILDING_SELECTED
 
         cell = world.get_cell(self._x, self._y)
         if cell != CellType.EMPTY:

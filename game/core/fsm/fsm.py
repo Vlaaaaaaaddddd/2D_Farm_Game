@@ -23,6 +23,9 @@ class FSM:
         """
         self.states[name] = state
 
+    def has_state(self, name: str) -> bool:
+        return name in self.states
+
     def set_state(self, name: str, **kwargs) -> None:
         """
         Переключиться на другое состояние.

@@ -2,7 +2,7 @@
 import random
 import math
 from game.entities.npc.states.base_move_state import BaseMoveState
-from game.entities.npc.states.idle import IdleState
+from game.entities.npc.states import IdleState
 from game.core.enums import CellType
 from game.config.settings import WIDTH_CELLS, HEIGHT_CELLS, BIRD_MOVE_INTERVAL, BIRD_PROTECTION_RADIUS
 from typing import TYPE_CHECKING, List, Tuple, Optional

@@ -22,7 +22,7 @@ class World:
         self._grid: list[list[CellType]] = []
         self._plant_age: list[list[int]] = []
         self.active_crops: set[Tuple[int, int]] = set() #Активные грядки
-        self.threats: list[IGridOccupant] = [] #Защитники грядок
+        self.threats: list[IProtector] = [] #Защитники грядок
         self._merchant_spawn = MERCHANT_SPAWN
         self._player_spawn = PLAYER_SPAWN
         self._bird_spawn = BIRD_SPAWN

@@ -7,7 +7,7 @@ from game.core import (
     SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME,
     EventManager
 )
-from game.config.settings import PLAYER_SPAWN, MERCHANT_SPAWN
+from game.config.settings import PLAYER_SPAWN, MERCHANT_SPAWN, BIRD_SPAWN
 from game.world import World
 from game.entities import Player
 from game.ui import Renderer, MerchantMenu, BuildMenu
@@ -45,7 +45,8 @@ class Game:
         self.event_manager = EventManager()
 
         self.merchant = Merchant(*MERCHANT_SPAWN, self.world)
-        self.pest_bird = PestBird(0, 0, self.world)
+        self.pest_bird = PestBird(*BIRD_SPAWN, self.world)
+        self.npcs = [self.merchant, self.pest_bird]
 
         # Обработчик ввода (использует интерфейсы)
         self.input_handler = InputHandler(
@@ -55,7 +56,7 @@ class Game:
             build_menu=self.build_menu,
             on_state_change=self._set_state,
             event_manager=self.event_manager,
-            npc=self.merchant,
+            npcs=self.npcs,
         )
 
         # Состояние
@@ -113,8 +114,8 @@ class Game:
         self.renderer.draw_world(self.world)
         # Затем всех сущностейе
         self.renderer.draw_player(self.player)
-        self.renderer.draw_npc(self.merchant)
-        self.renderer.draw_npc(self.pest_bird)
+        for npc in self.npcs:
+            self.renderer.draw_npc(npc)
 
         # Затем интерфейс
         self.renderer.draw_hud(self.player)

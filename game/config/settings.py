@@ -1,8 +1,8 @@
 """Настройки и баланс игры."""
 
 # === ВИДЕО ===
-WIDTH_CELLS = 30
-HEIGHT_CELLS = 16
+WIDTH_CELLS = 15
+HEIGHT_CELLS = 8
 FPS = 60
 
 # === БАЛАНС ИГРЫ ===
@@ -12,12 +12,12 @@ STAGE_2_AGE = 300
 STAGE_3_AGE = 600
 
 #Player
-PLAYER_SPAWN = (10,10)
+PLAYER_SPAWN = (5,5)
 
 # Торгаш
-MERCHANT_SPAWN = (8,10)
-MERCHANT_SLEEP_MIN = 0
-MERCHANT_SLEEP_MAX = 1
+MERCHANT_SPAWN = (8,5)
+MERCHANT_SLEEP_MIN = 100
+MERCHANT_SLEEP_MAX = 1000
 MERCHANT_MOVE_INTERVAL = 60
 
 # Птица 

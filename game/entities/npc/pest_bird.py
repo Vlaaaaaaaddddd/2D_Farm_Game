@@ -2,8 +2,7 @@ from typing import TYPE_CHECKING
 from game.entities.npc.base import NPC
 from game.core.fsm.fsm import FSM
 from game.core.pathfinding.astar import PathFinder
-from game.entities.npc.states.bird_states import WalkState, AttackState
-from game.entities.npc.states.idle import IdleState
+from game.entities.npc.states.bird_states import WalkState, AttackState, IdleState
 
 if TYPE_CHECKING:
     from game.world.world import World
@@ -22,3 +21,4 @@ class PestBird(NPC):
 
         })
         self.fsm.set_state("walk")
+

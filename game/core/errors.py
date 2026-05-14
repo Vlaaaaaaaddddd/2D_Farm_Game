@@ -33,6 +33,7 @@ class Errors:
     CANT_PLANT_HERE = "Сажать можно только в грядку"
     CANT_BUILD_HERE = "Место не подходит для строительства"
     NOT_ENOUGH_RESOURCES = "Не хватает ресурсов"
+    NO_BUILDING_SELECTED = "Не выбрана постройка"
     
     # Магазин
     CANT_BUY = "Этот товар нельзя купить"
