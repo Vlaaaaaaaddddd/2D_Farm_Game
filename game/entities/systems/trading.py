@@ -1,4 +1,4 @@
-"""Система торговли (магазин)."""
+"""Система торговли (магазин)"""
 from typing import Tuple, TYPE_CHECKING
 
 from game.core.enums import ResourceType
@@ -9,24 +9,13 @@ from game.config.recipes import ShopItem
 
 class TradingSystem:
     """
-    Система торговли (покупка/продажа).
-    
-    Отвечает за операции купли-продажи товаров.
+    Система торговли (покупка/продажа)
     """
 
     def __init__(self, storage: ResourceStorage):
         self.storage = storage
 
     def can_buy(self, item: ShopItem) -> bool:
-        """
-        Проверить возможность покупки товара.
-        
-        Args:
-            item: Товар для проверки
-            
-        Returns:
-            True если можно купить
-        """
         if not item.is_buyable():
             return False
             
@@ -44,15 +33,6 @@ class TradingSystem:
         return True
 
     def can_sell(self, item: ShopItem) -> bool:
-        """
-        Проверить возможность продажи товара.
-
-        Args:
-            item: Товар для проверки
-
-        Returns:
-            True если можно продать
-        """
         if not item.is_sellable():
             return False
 
@@ -65,15 +45,7 @@ class TradingSystem:
         return False
 
     def buy_item(self, item: ShopItem) -> Tuple[bool, str]:
-        """
-        Купить товар.
 
-        Args:
-            item: Товар для покупки
-
-        Returns:
-            (успех, сообщение)
-        """
         if not item.is_buyable():
             return False, Errors.CANT_BUY
 
@@ -100,15 +72,7 @@ class TradingSystem:
         return True, Messages.ITEM_BOUGHT.format(item.name)
 
     def sell_resource(self, item: ShopItem) -> Tuple[bool, str]:
-        """
-        Продать ресурс.
 
-        Args:
-            item: Товар для продажи
-
-        Returns:
-            (успех, сообщение)
-        """
         if not item.is_sellable():
             return False, Errors.CANT_SELL
 

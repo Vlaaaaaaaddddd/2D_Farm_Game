@@ -1,6 +1,6 @@
 class Scarecrow:
     """Пугало. Защищает грядки"""
-    def __init__(self, x: int, y: int, radius: int = 4):
+    def __init__(self, x: int, y: int, radius: int = 3):
         self._x = x
         self._y = y
         self.radius = radius 

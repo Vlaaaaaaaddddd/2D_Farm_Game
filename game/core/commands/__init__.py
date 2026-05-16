@@ -6,6 +6,7 @@ from game.core.commands.actions import (
     ChopTreeCommand,
     HarvestCropCommand,
     PlaceBuildingCommand,
+    DestroyBuildingCommand,
     PlantSeedCommand,
     ActionPrimaryCommand,
 )
@@ -17,6 +18,7 @@ __all__ = [
     "ChopTreeCommand",
     "HarvestCropCommand",
     "PlaceBuildingCommand",
+    "DestroyBuildingCommand",
     "PlantSeedCommand",
     "ActionPrimaryCommand",
 ]

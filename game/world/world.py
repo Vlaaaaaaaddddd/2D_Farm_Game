@@ -144,6 +144,11 @@ class World:
         """Уничтожить урожай"""
         self.set_cell(x, y, CellType.FARM_PLOT)
         self.reset_plant_age(x, y)
+    
+    def clear_cell(self, x: int, y: int) -> None:
+        self.set_cell(x, y, CellType.EMPTY)
+        self.reset_plant_age(x, y)
+            
 
     def update_plants(self) -> None:
         """Обновить растения"""

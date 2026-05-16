@@ -13,13 +13,14 @@ from game.core.commands import (
     MoveCommand,
     ActionPrimaryCommand,
     PlaceBuildingCommand,
+    DestroyBuildingCommand,
     PlantSeedCommand,
 )
 
 
 class InputHandler:
     """
-    Обрабатывает все события ввода через Command Pattern
+    Обрабатывает все события ввода
     """
 
     def __init__(
@@ -46,7 +47,7 @@ class InputHandler:
         self._register_commands()
         
     def _register_commands(self) -> None:
-        """Зарегистрировать все команды."""
+        """Зарегистрировать все команды"""
         # Движение
         self.registry.register("move_left", lambda: MoveCommand(self.player, self.world, -1, 0, self.npcs))
         self.registry.register("move_right", lambda: MoveCommand(self.player, self.world, 1, 0, self.npcs))
@@ -55,11 +56,12 @@ class InputHandler:
 
         # Действия
         self.registry.register("place_building", lambda: PlaceBuildingCommand(self.player, self.world))
+        self.registry.register("destroy_building", lambda: DestroyBuildingCommand(self.player, self.world))
         self.registry.register("plant_seed", lambda: PlantSeedCommand(self.player, self.world))
         self.registry.register("action_primary", lambda: ActionPrimaryCommand(self.player, self.world))
 
     def _add_event_from_result(self, result: Optional[Tuple[bool, str]]) -> None:
-        """Добавить событие по результату действия."""
+        """Добавить событие по результату действия"""
         if not isinstance(result, tuple) or len(result) < 2:
             return
         event_type = "success" if result[0] else "error"
@@ -67,11 +69,7 @@ class InputHandler:
 
     def handle_event(self, event: pygame.event.Event, state: GameState) -> None:
         """
-        Обработать событие.
-
-        Args:
-            event: Событие pygame
-            state: Текущее состояние игры
+        Обработать событие
         """
         if event.type != pygame.KEYDOWN:
             return
@@ -110,9 +108,8 @@ class InputHandler:
 
     def _handle_game_input(self, event: pygame.event.Event) -> None:
         """
-        Ввод в режиме игры.
-
-        Использует реестр команд вместо прямых вызовов.
+        Ввод в режиме игры
+        Использует реестр команд вместо прямых вызовов
         """
         command_key = GAME_KEYBINDS.get(event.key)
         if command_key:

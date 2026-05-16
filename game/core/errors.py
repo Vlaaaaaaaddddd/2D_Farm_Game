@@ -34,6 +34,7 @@ class Errors:
     CANT_BUILD_HERE = "Место не подходит для строительства"
     NOT_ENOUGH_RESOURCES = "Не хватает ресурсов"
     NO_BUILDING_SELECTED = "Не выбрана постройка"
+    CANT_DESTROY = "Нельзя разрушить это"
     
     # Магазин
     CANT_BUY = "Этот товар нельзя купить"
@@ -65,3 +66,4 @@ class Messages:
     PLOT_BUILT = "Построил {}!"
     CROP_HARVESTED = "Собрано {} семян и 1 дерево"
     CROP_HARVESTED_SINGULAR = "Собрано {} семя и 1 дерево"
+    DESTROYED = "Разрушено"

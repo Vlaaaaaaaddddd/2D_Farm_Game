@@ -82,6 +82,14 @@ class AttackState(BaseMoveState):
             self.move_to(self.target_pos)
         else:
             self.npc.fsm.set_state("walk")
+        
+    def on_step(self) -> None:
+        if not self.target_pos:
+            self.npc.fsm.set_state("walk")
+            return
+        tx, ty = self.target_pos
+        if self.npc.world.is_area_protected(tx, ty, BIRD_PROTECTION_RADIUS) or (tx, ty) not in self.npc.world.active_crops:
+            self.npc.fsm.set_state("walk")
 
     def on_path_end(self) -> None:
         """Как только дошли до цели, атакуем и уходим"""

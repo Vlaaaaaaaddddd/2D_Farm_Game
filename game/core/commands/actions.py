@@ -66,9 +66,18 @@ class PlaceBuildingCommand(Command):
     def execute(self) -> Optional[Tuple[bool, str]]:
         return self.player.place_building(self.world)
 
+class DestroyBuildingCommand(Command):
+    """Убрать постройку"""
+    def __init__(self, player: Player, world: IWorld):
+        self.player = player
+        self.world = world
+    
+    def execute(self) -> Optional[Tuple[bool, str]]:
+        return self.player.destroy_building(self.world)
+
 
 class PlantSeedCommand(Command):
-    """Команда посадки семян."""
+    """Команда посадки семян"""
 
     def __init__(self, player: Player, world: IWorld):
         self.player = player
@@ -80,8 +89,8 @@ class PlantSeedCommand(Command):
 
 class ActionPrimaryCommand(Command):
     """
-    Команда основного действия (SPACE).
-    Автоматически определяет действие на основе клетки под игроком.
+    Команда основного действия (SPACE)
+    Автоматически определяет действие на основе клетки под игроком
     """
 
     def __init__(self, player: Player, world: IWorld):

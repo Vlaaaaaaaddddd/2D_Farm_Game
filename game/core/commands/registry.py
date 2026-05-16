@@ -17,23 +17,13 @@ class CommandRegistry:
         command_factory: Callable[[], Optional[Command]]
     ) -> None:
         """
-        Зарегистрировать команду.
-        
-        Args:
-            key: Ключ команды (например, "move_left", "action_primary")
-            command_factory: Фабрика команд (возвращает команду или None)
+        Зарегистрировать команду
         """
         self._commands[key] = command_factory
 
     def execute(self, key: str) -> Optional[Tuple[bool, str]]:
         """
-        Выполнить команду по ключу.
-        
-        Args:
-            key: Ключ зарегистрированной команды
-            
-        Returns:
-            Результат выполнения или None если команда не найдена
+        Выполнить команду по ключу
         """
         factory = self._commands.get(key)
         if factory is None:
@@ -46,9 +36,9 @@ class CommandRegistry:
         return command.execute()
 
     def has_command(self, key: str) -> bool:
-        """Проверить наличие команды по ключу."""
+        """Проверить наличие команды по ключу"""
         return key in self._commands
 
     def clear(self) -> None:
-        """Очистить все команды."""
+        """Очистить все команды"""
         self._commands.clear()

@@ -8,7 +8,6 @@ from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES, CraftRecipe, ShopI
 from game.core.errors import Errors, Messages
 from game.core.interfaces import IPushable, IWorld
 from game.entities.systems.resource_storage import ResourceStorage
-from game.entities.systems.crafting import CraftingSystem
 from game.entities.systems.trading import TradingSystem
 
 
@@ -43,10 +42,6 @@ class Player:
         return self._storage
 
     @property
-    def crafting(self) -> CraftingSystem:
-        return self._crafting
-
-    @property
     def trading(self) -> TradingSystem:
         return self._trading
 
@@ -58,12 +53,6 @@ class Player:
     def has_hummer(self) -> bool:
         return self._storage.has_hummer
 
-
-
-    def craft(self, recipe: CraftRecipe) -> Tuple[bool, str]:
-        """Скрафтить предмет (фасад для CraftingSystem)."""
-        return self._crafting.craft(recipe)
-
     def buy_item(self, item: ShopItem) -> Tuple[bool, str]:
         """Купить товар (фасад для TradingSystem)."""
         return self._trading.buy_item(item)
@@ -71,10 +60,6 @@ class Player:
     def sell_resource(self, item: ShopItem) -> Tuple[bool, str]:
         """Продать ресурс (фасад для TradingSystem)."""
         return self._trading.sell_resource(item)
-
-    def can_craft(self, recipe: CraftRecipe) -> bool:
-        """Проверить возможность крафта (фасад для CraftingSystem)."""
-        return self._crafting.can_craft(recipe)
 
     def can_buy(self, item: ShopItem) -> bool:
         """Проверить возможность покупки (фасад для TradingSystem)."""
@@ -171,6 +156,15 @@ class Player:
         self._storage.wood -= recipe.cost_wood
         self._storage.seeds -= recipe.cost_seeds
         return True, Messages.PLOT_BUILT.format(recipe.name)
+    
+    def destroy_building(self, world: IWorld) -> Tuple[bool, str]:
+        """Уничтожить постройку"""
+        cell = world.get_cell(self._x, self._y)
+        if cell == CellType.EMPTY:
+            return False, Errors.CANT_DESTROY
+        world.clear_cell(self._x, self._y)
+        return True, Messages.DESTROYED
+
 
     def plant_seed(self, world: IWorld) -> Tuple[bool, str]:
         """Посадить семя. Возвращает (успех, сообщение)."""
