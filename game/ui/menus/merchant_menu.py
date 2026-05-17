@@ -72,7 +72,7 @@ class MerchantMenu(BaseMenu):
         for i, item in enumerate(self.shop_items):
             self._draw_shop_item(item, i, player)
 
-        self._draw_hint("SPACE - действие  |  TAB - выход")
+        self._draw_hint("SPACE - действие | ESC - выход")
 
     def _draw_shop_item(
         self,

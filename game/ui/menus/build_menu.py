@@ -13,7 +13,7 @@ from game.core.enums import CellType
 class BuildMenu(BaseMenu):
     def __init__(self, screen: pygame.Surface):
         super().__init__(screen, width=400, height=350, title="СТРОИТЕЛЬСТВО")
-        self.recipes = list(BUILD_RECIPES.items()) # Список (CellType, CraftRecipe)
+        self.recipes = list(BUILD_RECIPES.items()) 
 
     def handle_input(self, event: pygame.event.Event, player: Player) -> Optional[Tuple[bool, str]]:
         if event.key == pygame.K_DOWN:
@@ -38,7 +38,7 @@ class BuildMenu(BaseMenu):
         for i, (cell_type, recipe) in enumerate(self.recipes):
             self._draw_recipe_item(recipe, cell_type, i, player)
         
-        self._draw_hint("SPACE - выбрать чертеж | B - закрыть")
+        self._draw_hint("SPACE - выбрать чертеж | ESC - закрыть")
         
     def _draw_recipe_item(
         self,

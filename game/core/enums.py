@@ -12,6 +12,7 @@ class CellType(Enum):
     STAGE_1 = 5
     STAGE_2 = 6
     STAGE_3 = 7
+    MATURE = 10
     SCARECROW = 8
     FENCE = 9
 

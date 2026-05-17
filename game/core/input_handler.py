@@ -74,13 +74,16 @@ class InputHandler:
         if event.type != pygame.KEYDOWN:
             return
 
+        if event.key == pygame.K_ESCAPE:
+            if state == GameState.SHOP or state == GameState.BUILD_MENU:
+                self.on_state_change(GameState.GAME)
+            return
+
         if event.key == TOGGLE_STATE_KEY:
             self._handle_tab(state)
         elif event.key == pygame.K_b:  # Или импортированный BUILD_MENU_KEY
             if state == GameState.GAME:
                 self.on_state_change(GameState.BUILD_MENU)
-            elif state == GameState.BUILD_MENU:
-                self.on_state_change(GameState.GAME)
         elif state == GameState.GAME:
             self._handle_game_input(event)
         elif state == GameState.SHOP:
@@ -102,9 +105,6 @@ class InputHandler:
         
         if success:
             self.on_state_change(GameState.SHOP)
-
-        elif state == GameState.SHOP:
-            self.on_state_change(GameState.GAME)
 
     def _handle_game_input(self, event: pygame.event.Event) -> None:
         """

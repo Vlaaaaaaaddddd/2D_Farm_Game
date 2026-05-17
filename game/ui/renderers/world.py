@@ -22,7 +22,7 @@ class WorldRenderer:
         CellType.STAGE_1: 'stage1',
         CellType.STAGE_2: 'stage2',
         CellType.STAGE_3: 'stage3',
-        CellType.PLANTED: 'tree',
+        CellType.PLANTED: 'mature',
         CellType.SCARECROW: 'scarecrow',
     }
 

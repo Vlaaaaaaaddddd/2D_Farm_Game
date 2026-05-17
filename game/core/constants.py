@@ -53,6 +53,7 @@ TEXTURE_FILES = {
     'stage1': 'stage1.png',
     'stage2': 'stage2.png',
     'stage3': 'stage3.png',
+    'mature': 'mature.png',
     'character': 'character_front.png',
     'merchant': 'merchant.png',
     'merchant_sleep': 'merchant_sleep.png',
