@@ -150,21 +150,20 @@ class World:
         self.reset_plant_age(x, y)
             
 
-    def update_plants(self) -> None:
+    def update_plants(self, growth_modifier: float = 1.0) -> None:
         """Обновить растения"""
-        for y in range(self._rows):
-            for x in range(self._cols):
-                cell = self._grid[y][x]
-                if cell in (CellType.STAGE_1, CellType.STAGE_2, CellType.STAGE_3, CellType.PLANTED):
-                    self._plant_age[y][x] += 1
-                    age = self._plant_age[y][x]
-
-                    if age >= STAGE_2_AGE and cell == CellType.STAGE_1:
-                        self._grid[y][x] = CellType.STAGE_2
-                    elif age >= STAGE_3_AGE and cell == CellType.STAGE_2:
-                        self._grid[y][x] = CellType.STAGE_3
-                    elif age >= GROWTH_TIME and cell in (CellType.STAGE_3, CellType.PLANTED):
-                        self._grid[y][x] = CellType.PLANTED
+        for x, y in list(self.active_crops):
+            self._plant_age[y][x] += 1 * growth_modifier
+            current_age = self._plant_age[y][x]
+            if current_age >= GROWTH_TIME:
+                if self._grid[y][x] == CellType.PLANTED:
+                    self._grid[y][x] = CellType.PLANTED
+            if current_age >= STAGE_3_AGE:
+                if self._grid[y][x] != CellType.STAGE_3:
+                    self._grid[y][x] = CellType.STAGE_3
+            elif current_age >= STAGE_2_AGE:
+                if self._grid[y][x] != CellType.STAGE_2:
+                    self._grid[y][x] = CellType.STAGE_2
 
     def spread_forest(self, chance: float = FOREST_SPREAD_CHANCE) -> None:
         """Распространение деревьев от существующих"""

@@ -59,8 +59,8 @@ class BuildMenu(BaseMenu):
         prefix = "> " if is_selected else "  "
         
         # Добавляем пометку о молотке если нужно
-        hammer_required = " (молоток)" if cell_type != CellType.FARM_PLOT else ""
-        line = f"{prefix}{recipe.name}  (дерево {recipe.cost_wood}, семена {recipe.cost_seeds}){hammer_required}"
+        hammer_required = ", молоток" if cell_type != CellType.FARM_PLOT else ""
+        line = f"{prefix}{recipe.name}  (дер. {recipe.cost_wood}, сем. {recipe.cost_seeds}{hammer_required})"
         surf = self.menu_font.render(line, True, color)
         y_pos = self.y + SHOP_ITEM_Y_START + index * MENU_ITEM_Y_OFFSET
         self.screen.blit(surf, (self.x + MENU_ITEM_X_OFFSET, y_pos))

@@ -4,7 +4,7 @@ from typing import Optional, Tuple
 
 from game.core.enums import CellType
 from game.config.settings import GROWTH_TIME, SEED_DROP_CHANCE
-from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES, CraftRecipe, ShopItem
+from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES, ShopItem
 from game.core.errors import Errors, Messages
 from game.core.interfaces import IPushable, IWorld
 from game.entities.systems.resource_storage import ResourceStorage

@@ -3,20 +3,6 @@ from dataclasses import dataclass
 from typing import Optional
 from game.core.enums import CellType, ResourceType
 
-
-@dataclass
-class CraftRecipe:
-    name: str
-    cost_wood: int
-    cost_seeds: int
-    key: ResourceType 
-
-    def can_craft(self, wood: int, seeds: int, has_item: bool = False) -> bool:
-        if has_item and self.key == ResourceType.HOE:
-            return False
-        return wood >= self.cost_wood and seeds >= self.cost_seeds
-
-
 @dataclass
 class ShopItem:
     name: str

@@ -3,10 +3,7 @@
 
 class Errors:
     """
-    Константы сообщений об ошибках.
-    
-    Использование:
-        return False, Errors.NOT_ENOUGH_WOOD
+    ошибки
     """
     
     # Ресурсы
@@ -46,10 +43,7 @@ class Errors:
 
 class Messages:
     """
-    Константы успешных сообщений.
-    
-    Использование:
-        return True, Messages.ITEM_CRAFTED.format(item.name)
+    Сообщения о происходящем
     """
     
     # Постройка
@@ -67,3 +61,8 @@ class Messages:
     CROP_HARVESTED = "Собрано {} семян и 1 дерево"
     CROP_HARVESTED_SINGULAR = "Собрано {} семя и 1 дерево"
     DESTROYED = "Разрушено"
+
+    # Погода 
+    WEATHER_STANDARD = "Погода нормализовалась."
+    WEATHER_RAIN = "Начался проливной дождь. Урожай растет быстрее!"
+    WEATHER_DROUGHT = "Наступила засуха. Растениям не хватает воды..."

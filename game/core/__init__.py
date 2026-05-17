@@ -44,6 +44,7 @@ from game.config.settings import (
 from game.config.config import CELL, WIDTH, HEIGHT
 from game.core.events import GameEvent, EventManager
 from game.core.errors import Errors, Messages
+from game.core.weather.weather import WeatherSystem
 
 __all__ = [
     # Enums
@@ -100,4 +101,6 @@ __all__ = [
     # Ошибки / сообщения
     "Errors",
     "Messages",
+    # Погода
+    "WeatherSystem",
 ]

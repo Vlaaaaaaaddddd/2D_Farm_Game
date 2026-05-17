@@ -8,7 +8,7 @@ from game.core import (
     SHOP_BALANCE_Y_OFFSET, SHOP_ITEM_Y_START,
 )
 from game.ui.menus.base import BaseMenu
-from game.config.recipes import CraftRecipe, ShopItem, SHOP_ITEMS
+from game.config.recipes import ShopItem, SHOP_ITEMS
 from game.entities import Player
 
 
@@ -89,25 +89,6 @@ class MerchantMenu(BaseMenu):
         cost_str = f"{item.cost} мон." if item.is_buyable() else f"+{item.price} мон."
         text = f"{prefix}{item.name} ({cost_str})"
         surf = self.menu_font.render(text, True, color)
-        y_pos = self.y + SHOP_ITEM_Y_START + index * MENU_ITEM_Y_OFFSET
-        self.screen.blit(surf, (self.x + MENU_ITEM_X_OFFSET, y_pos))
-
-    def _draw_craft_recipe(
-        self,
-        recipe: CraftRecipe,
-        index: int,
-        player: Player,
-    ) -> None:
-        is_selected = index == self.selected_index
-        can_do = player.can_craft(recipe)
-        color = COLORS["SELECTION"] if is_selected and can_do else (
-            COLORS["ERROR"] if is_selected else COLORS["INACTIVE"]
-        )
-        prefix = "> " if is_selected else "  "
-        line = (
-            f"{prefix}{recipe.name}  (дерево {recipe.cost_wood}, семена {recipe.cost_seeds})"
-        )
-        surf = self.menu_font.render(line, True, color)
         y_pos = self.y + SHOP_ITEM_Y_START + index * MENU_ITEM_Y_OFFSET
         self.screen.blit(surf, (self.x + MENU_ITEM_X_OFFSET, y_pos))
 

@@ -5,9 +5,9 @@ from game.core import (
     GameState, FPS, CELL, WIDTH, HEIGHT,
     FOREST_SPREAD_INTERVAL, FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
     SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME,
-    EventManager
+    EventManager, WeatherSystem
 )
-from game.config.settings import PLAYER_SPAWN, MERCHANT_SPAWN, BIRD_SPAWN
+from game.config import PLAYER_SPAWN, MERCHANT_SPAWN, BIRD_SPAWN, WEATHER_CHANGE_INTERVAL
 from game.world import World
 from game.entities import Player
 from game.ui import Renderer, MerchantMenu, BuildMenu
@@ -47,6 +47,8 @@ class Game:
         self.merchant = Merchant(*MERCHANT_SPAWN, self.world)
         self.pest_bird = PestBird(*BIRD_SPAWN, self.world)
         self.npcs = [self.merchant, self.pest_bird]
+
+        self.weather = WeatherSystem(self.event_manager)
 
         # Обработчик ввода (использует интерфейсы)
         self.input_handler = InputHandler(
@@ -98,7 +100,10 @@ class Game:
 
     def _update(self) -> None:
         """Обновление игрового мира"""
-        self.world.update_plants()
+        if self.tick % WEATHER_CHANGE_INTERVAL == 0:
+            self.weather.update()
+
+        self.world.update_plants(self.weather.growth_modifier)
 
         if self.tick % FOREST_SPREAD_INTERVAL == 0:
             self.world.spread_forest(FOREST_SPREAD_CHANCE)

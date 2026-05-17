@@ -41,3 +41,27 @@ SEED_DROP_CHANCE = 0.5
 #Расстояния 
 SPAWN_SAFE_RADIUS = 1
 PLAYER_NEARBY_DISTANCE = 1
+
+# Погода 
+from game.core.enums import WeatherType
+WEATHER_CHANGE_INTERVAL = 100 #Как часто меняется 
+WEATHER_MODIFIERS = { # Какой модификатор применяется к каждому типу погоды
+    WeatherType.STANDARD: 1.0,
+    WeatherType.RAIN: 2.0,
+    WeatherType.DROUGHT: 0.5,
+}
+
+WEATHER_TRANSITIONS = { #Матрица переходоов Маркова
+    WeatherType.STANDARD: (
+        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT], 
+        [0.70, 0.20, 0.10]
+    ),
+    WeatherType.RAIN: (
+        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT], 
+        [0.40, 0.50, 0.10]
+    ),
+    WeatherType.DROUGHT: (
+        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT], 
+        [0.30, 0.10, 0.60]
+    ),
+}

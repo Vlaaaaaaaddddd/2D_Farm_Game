@@ -1,9 +1,9 @@
-"""Перечисления игры."""
+"""Перечисления игры"""
 from enum import Enum
 
 
 class CellType(Enum):
-    """Типы клеток игрового мира."""
+    """Типы клеток игрового мира"""
     EMPTY = 0
     TREE = 1
     FARM_PLOT = 2
@@ -18,19 +18,25 @@ class CellType(Enum):
 
 
 class GameState(Enum):
-    """Состояния игры."""
+    """Состояния игры"""
     GAME = 0
     SHOP = 1
     BUILD_MENU = 2
 
 
 class PlantStage(Enum):
-    """Стадии роста растения."""
+    """Стадии роста растения"""
     NONE = -1
     STAGE_1 = 0
     STAGE_2 = 300
     STAGE_3 = 600
     MATURE = 1200
+
+class WeatherType(Enum):
+    """Типы погоды"""
+    STANDARD = "standard"
+    RAIN = "rain"
+    DROUGHT = "drought"
 
 
 class ResourceType(str, Enum):
