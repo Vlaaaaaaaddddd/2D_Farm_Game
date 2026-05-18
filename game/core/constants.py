@@ -1,6 +1,5 @@
 """Визуальные константы, цвета и пути к ассетам."""
 
-# === UI КОНСТАНТЫ ===
 # Меню
 MENU_BORDER_WIDTH = 3
 MENU_TITLE_Y_OFFSET = 40
@@ -22,7 +21,7 @@ EVENT_PADDING = 5
 EVENT_LINE_HEIGHT = 25
 EVENT_MARGIN = 10
 
-# === ЦВЕТА ===
+# Цвета
 COLORS = {
     'BG': (21, 120, 0),
     'TEXT': (255, 255, 255),
@@ -35,7 +34,15 @@ COLORS = {
     'EVENT_SUCCESS': (100, 255, 100),
     'EVENT_ERROR': (255, 100, 100),
     'EVENT_INFO': (255, 255, 100),
+    'WEATHER_RAIN_OVERLAY': (43, 0, 255, 50),
+    'WEATHER_RAIN_DROP': (48, 79, 255),
+    'WEATHER_DROUGHT_OVERLAY': (255, 179, 0, 50), 
+    'WEATHER_DROUGHT_CRACK': (60, 40, 20),
 }
+
+# Константы 
+MAX_PREGEN_DEPTH = 12
+MAX_PREGEN_ROOTS = 25
 
 # === АССЕТЫ ===
 ASSETS_DIR = "game/assets/images"

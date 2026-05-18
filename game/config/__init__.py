@@ -2,6 +2,7 @@
 from game.config.settings import *
 from game.config.recipes import *
 from game.config.keybinds import *
+from game.config.config import *
 
 __all__ = [
     # Settings
@@ -36,4 +37,7 @@ __all__ = [
     # Keybinds
     "GAME_KEYBINDS",
     "TOGGLE_STATE_KEY",
+    # Config
+    "WIDTH", 
+    "HEIGHT",
 ]

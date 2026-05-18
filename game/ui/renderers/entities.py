@@ -66,10 +66,7 @@ class HUDRenderer:
 
     def draw_hud(self, player: IPlayer) -> None:
         """
-        Отрисовать HUD.
-
-        Args:
-            player: Объект игрока для отображения инвентаря
+        Отрисовать HUD
         """
         text: str = f"{player.storage.get_inventory_str()}"
         text_surf: pygame.Surface = self.font.render(text, True, COLORS['TEXT'])

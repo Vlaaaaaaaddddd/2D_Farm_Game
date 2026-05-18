@@ -22,14 +22,14 @@ class WorldRenderer:
         CellType.STAGE_1: 'stage1',
         CellType.STAGE_2: 'stage2',
         CellType.STAGE_3: 'stage3',
-        CellType.PLANTED: 'mature',
+        CellType.MATURE: 'mature',
         CellType.SCARECROW: 'scarecrow',
     }
 
     # Типы клеток, которые используют текстуру грядки
     FARM_CELLS = frozenset({
         CellType.FARM_PLOT, CellType.STAGE_1, CellType.STAGE_2,
-        CellType.STAGE_3, CellType.PLANTED
+        CellType.STAGE_3, CellType.MATURE
     })
 
     def __init__(self, screen: pygame.Surface, texture_manager: TextureManager):

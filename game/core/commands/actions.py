@@ -102,7 +102,7 @@ class ActionPrimaryCommand(Command):
 
         if cell == CellType.TREE:
             return ChopTreeCommand(self.player, self.world).execute()
-        elif cell in (CellType.PLANTED, CellType.STAGE_3):
+        elif cell in (CellType.MATURE, CellType.STAGE_3):
             return HarvestCropCommand(self.player, self.world).execute()
 
         return None

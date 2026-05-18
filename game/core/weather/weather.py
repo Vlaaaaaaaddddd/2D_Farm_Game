@@ -13,6 +13,7 @@ class WeatherSystem:
         self.event_manager = event_manager
         self._modifiers = WEATHER_MODIFIERS
         self._transitions = WEATHER_TRANSITIONS
+        self._current_duration = 1
 
     @property
     def growth_modifier(self) -> float:
@@ -25,8 +26,11 @@ class WeatherSystem:
         
         new_state = random.choices(population, weights=weights, k=1)[0]
         
-        if new_state != self.current_state:
+        if new_state == self.current_state:
+            self._current_duration += 1
+        else:
             self.current_state = new_state
+            self._current_duration = 1
             self._notify_change()
 
     def _notify_change(self) -> None:

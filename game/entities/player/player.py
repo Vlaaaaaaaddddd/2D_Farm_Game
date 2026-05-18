@@ -112,7 +112,7 @@ class Player:
     def harvest_crop(self, world: IWorld) -> Tuple[bool, str]:
         """Собрать урожай. Возвращает (успех, сообщение)."""
         cell = world.get_cell(self._x, self._y)
-        if cell not in (CellType.PLANTED, CellType.STAGE_3):
+        if cell != CellType.MATURE:
             return False, Errors.NOTHING_HERE
 
         age = world.get_plant_age(self._x, self._y)

@@ -122,6 +122,9 @@ class Game:
         for npc in self.npcs:
             self.renderer.draw_npc(npc)
 
+        # Потом погоду
+        self.renderer.draw_weather(self.weather)
+
         # Затем интерфейс
         self.renderer.draw_hud(self.player)
         self.renderer.draw_events(self.event_manager)

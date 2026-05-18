@@ -44,7 +44,7 @@ PLAYER_NEARBY_DISTANCE = 1
 
 # Погода 
 from game.core.enums import WeatherType
-WEATHER_CHANGE_INTERVAL = 100 #Как часто меняется 
+WEATHER_CHANGE_INTERVAL = 1200 #Как часто меняется 
 WEATHER_MODIFIERS = { # Какой модификатор применяется к каждому типу погоды
     WeatherType.STANDARD: 1.0,
     WeatherType.RAIN: 2.0,
@@ -54,7 +54,7 @@ WEATHER_MODIFIERS = { # Какой модификатор применяется
 WEATHER_TRANSITIONS = { #Матрица переходоов Маркова
     WeatherType.STANDARD: (
         [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT], 
-        [0.70, 0.20, 0.10]
+        [0.70, 0.80, 0.15]
     ),
     WeatherType.RAIN: (
         [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT], 
@@ -62,6 +62,6 @@ WEATHER_TRANSITIONS = { #Матрица переходоов Маркова
     ),
     WeatherType.DROUGHT: (
         [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT], 
-        [0.30, 0.10, 0.60]
+        [0.20, 0.10, 0.70]
     ),
 }

@@ -7,12 +7,11 @@ class CellType(Enum):
     EMPTY = 0
     TREE = 1
     FARM_PLOT = 2
-    PLANTED = 3
     STONE = 4
+    MATURE = 3
     STAGE_1 = 5
     STAGE_2 = 6
     STAGE_3 = 7
-    MATURE = 10
     SCARECROW = 8
     FENCE = 9
 

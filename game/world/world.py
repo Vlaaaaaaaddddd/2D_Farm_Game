@@ -111,7 +111,7 @@ class World:
 
         # Это реестр грядок. Реализован для оптимизации птицы
         # чтобы не проверять каждый раз, является ли клетка засаженной грядкой
-        crop_types = (CellType.STAGE_1, CellType.STAGE_2, CellType.STAGE_3, CellType.PLANTED)
+        crop_types = (CellType.STAGE_1, CellType.STAGE_2, CellType.STAGE_3, CellType.MATURE)
         
         is_old_crop = old_cell in crop_types
         is_new_crop = cell_type in crop_types
@@ -156,9 +156,9 @@ class World:
             self._plant_age[y][x] += 1 * growth_modifier
             current_age = self._plant_age[y][x]
             if current_age >= GROWTH_TIME:
-                if self._grid[y][x] == CellType.PLANTED:
-                    self._grid[y][x] = CellType.PLANTED
-            if current_age >= STAGE_3_AGE:
+                if self._grid[y][x] != CellType.MATURE:
+                    self._grid[y][x] = CellType.MATURE
+            elif current_age >= STAGE_3_AGE:
                 if self._grid[y][x] != CellType.STAGE_3:
                     self._grid[y][x] = CellType.STAGE_3
             elif current_age >= STAGE_2_AGE:
