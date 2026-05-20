@@ -45,7 +45,7 @@ SHOP_ITEMS = [
 BUILD_RECIPES = {
     CellType.FARM_PLOT: BuildRecipe(name="Грядка", cost_wood=3, cost_seeds=0, cell_type=CellType.FARM_PLOT),
     CellType.SCARECROW: BuildRecipe(name="Пугало", cost_wood=5, cost_seeds=3, cell_type=CellType.SCARECROW),
-    CellType.FENCE: BuildRecipe(name="Забор", cost_wood=4, cost_seeds=0, cell_type=CellType.FENCE),
+    # CellType.FENCE: BuildRecipe(name="Забор", cost_wood=4, cost_seeds=0, cell_type=CellType.FENCE),
 
 }
 

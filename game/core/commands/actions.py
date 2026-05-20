@@ -16,7 +16,7 @@ class MoveCommand(Command):
         world: IWorld,
         dx: int,
         dy: int,
-        npcs: Optional[IPushable] = None,
+        npcs: list = None,
     ):
         self.player = player
         self.world = world
@@ -24,15 +24,9 @@ class MoveCommand(Command):
         self.dy = dy
         self.npcs = npcs
 
-    def execute(self) -> Optional[Tuple[bool, str]]:
-        target_x = self.player.x + self.dx
-        target_y = self.player.y + self.dy
-        blocking_npc = None
-        for npc in self.npcs:
-            if npc.x == target_x and npc.y == target_y:
-                blocking_npc = npc
-                break
-        return self.player.move(self.dx, self.dy, self.world, blocking_npc)
+    def execute(self) -> bool:
+        npcs_map = {(npc.x, npc.y): npc for npc in self.npcs}
+        return self.player.move(self.dx, self.dy, self.world, npcs_map)
 
 class ChopTreeCommand(Command):
     """Рубка дерева"""
@@ -89,7 +83,7 @@ class PlantSeedCommand(Command):
 
 class ActionPrimaryCommand(Command):
     """
-    Команда основного действия (SPACE)
+    Команда основного действия (пробел)
     Автоматически определяет действие на основе клетки под игроком
     """
 
@@ -102,7 +96,8 @@ class ActionPrimaryCommand(Command):
 
         if cell == CellType.TREE:
             return ChopTreeCommand(self.player, self.world).execute()
-        elif cell in (CellType.MATURE, CellType.STAGE_3):
+        crop_cells = (CellType.FARM_PLOT, CellType.STAGE_1, CellType.STAGE_2, CellType.STAGE_3, CellType.MATURE)
+        if cell in crop_cells:
             return HarvestCropCommand(self.player, self.world).execute()
 
         return None

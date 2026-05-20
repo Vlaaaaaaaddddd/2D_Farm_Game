@@ -81,7 +81,7 @@ class InputHandler:
 
         if event.key == TOGGLE_STATE_KEY:
             self._handle_tab(state)
-        elif event.key == pygame.K_b:  # Или импортированный BUILD_MENU_KEY
+        elif event.key == pygame.K_b:  
             if state == GameState.GAME:
                 self.on_state_change(GameState.BUILD_MENU)
         elif state == GameState.GAME:

@@ -23,8 +23,16 @@ class WeatherSystem:
     def update(self) -> None:
         """Обновляет погоду по вероятности"""
         population, weights = self._transitions[self.current_state]
+        modified_weights = list(weights) # Копия, чтобы при изменениях не запороть конфиг
+
+        # Усталость погоды. С каждым днем уменьшаем вероятность на 15%
+        fatigue_penalty = max(0.0, 1.0 - (self._current_duration - 1) * 0.15)
+
+        if self.current_state in population:
+            current_idx = population.index(self.current_state)
+            modified_weights[current_idx] = weights[current_idx] * fatigue_penalty
         
-        new_state = random.choices(population, weights=weights, k=1)[0]
+        new_state = random.choices(population, modified_weights, k=1)[0]
         
         if new_state == self.current_state:
             self._current_duration += 1

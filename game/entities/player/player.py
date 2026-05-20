@@ -74,7 +74,7 @@ class Player:
         dx: int,
         dy: int,
         world: IWorld,
-        blocking_npc: Optional[IPushable] = None,
+        npcs_map: dict,
     ) -> bool:
         """Перемещение игрока. Возвращает True если успешно."""
         new_x = self._x + dx
@@ -87,9 +87,10 @@ class Player:
         if cell == CellType.STONE:
             return False
 
-        if blocking_npc and blocking_npc.x == new_x and blocking_npc.y == new_y:
+        blocking_npc = npcs_map.get((new_x, new_y))
+        if blocking_npc:
             if not blocking_npc.push(dx, dy, world):
-                    return False
+                return False
 
         self._x = new_x
         self._y = new_y
@@ -112,12 +113,10 @@ class Player:
     def harvest_crop(self, world: IWorld) -> Tuple[bool, str]:
         """Собрать урожай. Возвращает (успех, сообщение)."""
         cell = world.get_cell(self._x, self._y)
-        if cell != CellType.MATURE:
-            return False, Errors.NOTHING_HERE
-
-        age = world.get_plant_age(self._x, self._y)
-        if age < GROWTH_TIME:
+        if cell in (CellType.STAGE_1, CellType.STAGE_2, CellType.STAGE_3):
             return False, Errors.NOT_MATURE
+        elif cell != CellType.MATURE:
+            return False, Errors.NOTHING_HERE
 
         world.set_cell(self._x, self._y, CellType.FARM_PLOT)
         world.reset_plant_age(self._x, self._y)
@@ -142,7 +141,7 @@ class Player:
         recipe = BUILD_RECIPES[self.selected_building]
 
         if self.selected_building != CellType.FARM_PLOT and not self.has_hummer:
-            return False, Errors.NO_HAMMER
+            return False, Errors.NO_HUMMER
 
         if self.selected_building == CellType.FARM_PLOT and not self.has_hoe:
             return False, Errors.NO_HOE
