@@ -44,11 +44,13 @@ class Game:
         self.build_menu = BuildMenu(self.screen)
         self.event_manager = EventManager()
 
-        self.merchant = Merchant(*MERCHANT_SPAWN, self.world)
-        self.pest_bird = PestBird(*BIRD_SPAWN, self.world)
+        self.weather = WeatherSystem(self.event_manager)
+
+        self.merchant = Merchant(*MERCHANT_SPAWN, self.world, self.weather)
+        self.pest_bird = PestBird(*BIRD_SPAWN, self.world, self.weather)
         self.npcs = [self.merchant, self.pest_bird]
 
-        self.weather = WeatherSystem(self.event_manager)
+        
 
         # Обработчик ввода (использует интерфейсы)
         self.input_handler = InputHandler(

@@ -1,7 +1,7 @@
 """Состояние WALK — торговец гуляет."""
 import random
 from game.entities.npc.states.base_move_state import BaseMoveState
-from game.core.enums import CellType
+from game.core.enums import CellType, WeatherType
 from game.config.settings import MERCHANT_MOVE_INTERVAL, WIDTH_CELLS, HEIGHT_CELLS
 from typing import TYPE_CHECKING, List, Tuple
 
@@ -40,6 +40,12 @@ class WalkState(BaseMoveState):
 
         self.route.append(self.npc.sleep_point)
         self._find_path_to_next_waypoint()
+    
+    def on_step(self) -> None:
+        weather = self.npc.weather_system.current_weather
+        if weather in (WeatherType.RAIN, WeatherType.DROUGHT):
+            self.npc.fsm.set_state("sleep")
+
 
     def on_path_end(self) -> None:
         """Логика перехода к следующей точке или ко сну."""

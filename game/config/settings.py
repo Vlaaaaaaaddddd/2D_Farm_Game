@@ -50,11 +50,17 @@ WEATHER_MODIFIERS = { # Какой модификатор применяется
     WeatherType.RAIN: 2.0,
     WeatherType.DROUGHT: 0.5,
 }
+WEATHER_SPEED_MODIFIERS = {
+    WeatherType.STANDARD: 1.0,
+    WeatherType.RAIN: 0.5, 
+    WeatherType.DROUGHT: 2.0, 
+}
 
 WEATHER_TRANSITIONS = { #Матрица переходоов Маркова
     WeatherType.STANDARD: (
         [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT], 
         [0.50, 0.35, 0.15]
+        # [0.01, 0.01, 0.98]
     ),
     WeatherType.RAIN: (
         [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT], 

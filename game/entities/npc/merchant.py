@@ -18,14 +18,12 @@ class Merchant(NPC):
     NPC Торговец
     """
 
-    def __init__(self, x: int, y: int, world: "IWorld"):
-        """
-        Инициализация торговца
-        """
+    def __init__(self, x: int, y: int, world: "IWorld", weather_system: "WeatherSystem"):
         super().__init__(x, y, "merchant")
 
         self._sleep_point: Tuple[int, int] = (x, y)
         self.world = world
+        self.weather_system = weather_system
         self.pathfinder = PathFinder(world)
         self.add_states({
             "sleep": SleepState(self),
@@ -51,6 +49,7 @@ class Merchant(NPC):
             return False
         return True
 
+
     def try_open_shop(self, player) -> Tuple[bool, str]:
         """Проверка условий для открытия магазина"""
         if not self.is_player_nearby(player, PLAYER_NEARBY_DISTANCE):
@@ -58,4 +57,5 @@ class Merchant(NPC):
         if not self.give_state():
             return False, Errors.MERCHANT_SLEEPING
         return True , ""
+
 

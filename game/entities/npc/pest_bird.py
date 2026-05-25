@@ -9,9 +9,10 @@ if TYPE_CHECKING:
     from game.entities.player import Player
 
 class PestBird(NPC):
-    def __init__(self, x: int, y: int, world: "World"):
+    def __init__(self, x: int, y: int, world: "World", weather_system: "WeatherSystem"):
         super().__init__(x, y, "bird")
         self.world = world
+        self.weather_system = weather_system
         self.pathfinder = PathFinder(world)
         
         self.add_states({

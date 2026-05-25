@@ -28,7 +28,7 @@ class BaseMoveState(State):
             self.on_path_end()
             return
 
-        self.move_timer += 1
+        self.move_timer += 1 * self.npc.weather_system.speed_modifier
         if self.move_timer >= self.move_interval:
             self.move_timer = 0
             next_x, next_y = self.path[self.path_index]
