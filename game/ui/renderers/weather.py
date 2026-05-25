@@ -1,5 +1,6 @@
 import random
 import pygame
+import math
 
 from game.core.enums import WeatherType
 from game.core.constants import COLORS, MAX_PREGEN_DEPTH, MAX_PREGEN_ROOTS
@@ -72,18 +73,18 @@ class WeatherRenderer:
     def _generate_full_crack_graph(self, width: int, height: int) -> None:
         self._crack_segments.clear()
         rng = random.Random()
-        center_x, center_y = width // 2, height // 2
 
-        def build_branch(sx: int, sy: int, depth: int, root_id: int)-> None:
+        def build_branch(sx: float, sy: float, angle: float, length: float, depth: int, root_id: int) -> None:
             if depth > MAX_PREGEN_DEPTH:
                 return
-            to_center_x = center_x - sx
-            to_center_y = center_y - sy
-            step_factor = 0.20
-            noise_range = max(10, 50 - depth * 8)
-            nx = int(sx + to_center_x * step_factor + rng.randint(-noise_range, noise_range))
-            ny = int(sy + to_center_y * step_factor + rng.randint(-noise_range, noise_range))
 
+            # Для естественности небольшие отклонения
+            jitter = math.radians(rng.uniform(-15, 15))
+            current_angle = angle + jitter
+
+            # Новые координаты конца ветки
+            nx = sx + math.cos(current_angle) * length
+            ny = sy + math.sin(current_angle) * length
             # Кэшируем трещину
             self._crack_segments.append({
                 'start': (sx, sy),
@@ -93,19 +94,32 @@ class WeatherRenderer:
             })
 
             if depth < MAX_PREGEN_DEPTH:
-                build_branch(nx, ny, depth + 1, root_id)
+                # С каждым шагом ветка становится короче
+                next_length = length * rng.uniform(0.7, 0.9)
+
+                build_branch(nx, ny, current_angle, next_length, depth + 1, root_id)
+                # Разделение ветки
                 if rng.random() < 0.65:
-                    build_branch(nx, ny, depth + 1, root_id)
+                    # Ветка отклоняется от 25 до 45 градусов
+                    split_angle = math.radians(rng.uniform(25, 45))
+                    # Направление отклонения
+                    direction = 1 if rng.random() > 0.5 else -1
+                    build_branch(nx, ny, current_angle + (split_angle * direction), next_length * 0.8, depth + 1, root_id)
 
         for root_id in range(MAX_PREGEN_ROOTS):
             side = rng.choice(['top', 'bottom', 'left', 'right'])
             if side == 'top':
                 start_x, start_y = rng.randint(0, width), 0
+                base_angle = math.pi / 2  
             elif side == 'bottom':
                 start_x, start_y = rng.randint(0, width), height
+                base_angle = -math.pi / 2
             elif side == 'left':
                 start_x, start_y = 0, rng.randint(0, height)
+                base_angle = 0
             else:
                 start_x, start_y = width, rng.randint(0, height)
-
-            build_branch(start_x, start_y, depth=1, root_id=root_id)
+                base_angle = math.pi
+            
+            start_length = rng.uniform(100, 200)
+            build_branch(start_x, start_y, base_angle, start_length, depth=1, root_id=root_id)

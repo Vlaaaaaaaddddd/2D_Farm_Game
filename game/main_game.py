@@ -135,3 +135,4 @@ class Game:
             self.merchant_menu.draw(self.player)
         if self.state == GameState.BUILD_MENU:
             self.build_menu.draw(self.player)
+
