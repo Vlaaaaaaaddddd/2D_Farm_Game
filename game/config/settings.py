@@ -57,17 +57,47 @@ WEATHER_SPEED_MODIFIERS = {
 }
 
 WEATHER_TRANSITIONS = { #Матрица переходоов Маркова
-    WeatherType.STANDARD: (
-        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT], 
-        [0.50, 0.35, 0.15]
-        # [0.01, 0.01, 0.98]
+
+# (Вчера, сегодня) -> Вероятность погоды завтра 
+
+    (WeatherType.STANDARD, WeatherType.STANDARD): (
+        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT],
+        [0.40, 0.35, 0.20]
     ),
-    WeatherType.RAIN: (
-        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT], 
-        [0.40, 0.50, 0.10]
+    (WeatherType.RAIN, WeatherType.STANDARD): (  
+        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT],
+        [0.65, 0.15, 0.20] 
     ),
-    WeatherType.DROUGHT: (
-        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT], 
+    (WeatherType.DROUGHT, WeatherType.STANDARD): (
+        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT],
+        [0.20, 0.40, 0.40]
+    ),
+
+
+    (WeatherType.STANDARD, WeatherType.RAIN): (
+        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT],
+        [0.35, 0.55, 0.10]
+    ),
+    (WeatherType.RAIN, WeatherType.RAIN): ( 
+        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT],
+        [0.65, 0.25, 0.10] 
+    ),
+    (WeatherType.DROUGHT, WeatherType.RAIN): ( 
+        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT],
+        [0.50, 0.40, 0.10]
+    ),
+
+
+    (WeatherType.STANDARD, WeatherType.DROUGHT): ( 
+        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT],
         [0.20, 0.10, 0.70]
+    ),
+    (WeatherType.DROUGHT, WeatherType.DROUGHT): ( 
+        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT],
+        [0.45, 0.10, 0.45] 
+    ),
+    (WeatherType.RAIN, WeatherType.DROUGHT): ( 
+        [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT],
+        [0.50, 0.10, 0.40]
     ),
 }

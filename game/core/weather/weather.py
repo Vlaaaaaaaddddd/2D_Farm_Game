@@ -3,15 +3,21 @@ from typing import TYPE_CHECKING
 from game.core.enums import WeatherType
 from game.config.settings import WEATHER_MODIFIERS, WEATHER_SPEED_MODIFIERS, WEATHER_TRANSITIONS
 from game.core.errors import Messages
+from game.core.weather.markov_engine import MarkovEngine
+
 if TYPE_CHECKING:
     from game.core.interfaces import IEventManager
+
 class WeatherSystem:
     """Менеджер погоды
     Использует цепи Маркова"""
     def __init__(self, event_manager: 'IEventManager'):
-        self.current_state = WeatherType.STANDARD
         self.event_manager = event_manager
-        self._transitions = WEATHER_TRANSITIONS
+        self.engine = MarkovEngine(WEATHER_TRANSITIONS, order=2)
+
+        self.current_state = WeatherType.STANDARD
+        self._history: tuple[WeatherType, WeatherType] = (WeatherType.STANDARD, WeatherType.STANDARD)
+
         self._current_duration = 1
 
     @property
@@ -27,25 +33,18 @@ class WeatherSystem:
         return self.current_state
 
     def update(self) -> None:
-        """Обновляет погоду по вероятности"""
-        population, weights = self._transitions[self.current_state]
-        modified_weights = list(weights) # Копия, чтобы при изменениях не запороть конфиг
+        new_state = self.engine.get_next_state(self._history)
 
-        # Усталость погоды. С каждым днем уменьшаем вероятность на 15%
-        fatigue_penalty = max(0.0, 1.0 - (self._current_duration - 1) * 0.15)
-
-        if self.current_state in population:
-            current_idx = population.index(self.current_state)
-            modified_weights[current_idx] = weights[current_idx] * fatigue_penalty
-        
-        new_state = random.choices(population, modified_weights, k=1)[0]
-        
         if new_state == self.current_state:
             self._current_duration += 1
         else:
-            self.current_state = new_state
             self._current_duration = 1
+        
+        if new_state != self.current_state:
+            self.current_state = new_state
             self._notify_change()
+            
+        self._history = (self._history[1], new_state)
 
     def _notify_change(self) -> None:
         messages = {

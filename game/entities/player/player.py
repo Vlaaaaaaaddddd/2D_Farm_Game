@@ -28,17 +28,14 @@ class Player:
 
     @property
     def x(self) -> int:
-        """Позиция X"""
         return self._x
 
     @property
     def y(self) -> int:
-        """Позиция Y"""
         return self._y
 
     @property
     def storage(self) -> ResourceStorage:
-        """Хранилище ресурсов"""
         return self._storage
 
     @property
@@ -54,19 +51,15 @@ class Player:
         return self._storage.has_hummer
 
     def buy_item(self, item: ShopItem) -> Tuple[bool, str]:
-        """Купить товар (фасад для TradingSystem)."""
         return self._trading.buy_item(item)
 
     def sell_resource(self, item: ShopItem) -> Tuple[bool, str]:
-        """Продать ресурс (фасад для TradingSystem)."""
         return self._trading.sell_resource(item)
 
     def can_buy(self, item: ShopItem) -> bool:
-        """Проверить возможность покупки (фасад для TradingSystem)."""
         return self._trading.can_buy(item)
 
     def can_sell(self, item: ShopItem) -> bool:
-        """Проверить возможность продажи (фасад для TradingSystem)."""
         return self._trading.can_sell(item)
 
     def move(
@@ -76,7 +69,7 @@ class Player:
         world: IWorld,
         npcs_map: dict,
     ) -> bool:
-        """Перемещение игрока. Возвращает True если успешно."""
+        """Перемещение игрока. Возвращает True если успешно"""
         new_x = self._x + dx
         new_y = self._y + dy
 
