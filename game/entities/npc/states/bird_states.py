@@ -1,10 +1,9 @@
-"""Состояния цыпочки"""
 import random
 import math
 from game.entities.npc.states.base_move_state import BaseMoveState
 from game.entities.npc.states import IdleState
 from game.core.enums import CellType
-from game.config.settings import WIDTH_CELLS, HEIGHT_CELLS, BIRD_MOVE_INTERVAL, BIRD_PROTECTION_RADIUS
+from game.config.settings import WORLD_WIDTH_CELLS, WORLD_HEIGHT_CELLS, BIRD_MOVE_INTERVAL, BIRD_PROTECTION_RADIUS
 from typing import TYPE_CHECKING, List, Tuple, Optional
 
 if TYPE_CHECKING:
@@ -24,8 +23,8 @@ class WalkState(BaseMoveState):
     
     def _generate_random_path(self) -> None:
         """Генерация нового пути"""
-        tx = random.randint(0, WIDTH_CELLS - 1)
-        ty = random.randint(0, HEIGHT_CELLS - 1)
+        tx = random.randint(0, WORLD_WIDTH_CELLS - 1)
+        ty = random.randint(0, WORLD_HEIGHT_CELLS - 1)
 
         if self.npc.world.get_cell(tx, ty) == CellType.EMPTY:
             if not self.move_to((tx, ty)):

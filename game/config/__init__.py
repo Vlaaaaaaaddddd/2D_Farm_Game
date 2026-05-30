@@ -2,12 +2,14 @@
 from game.config.settings import *
 from game.config.recipes import *
 from game.config.keybinds import *
-from game.config.config import *
 
 __all__ = [
     # Settings
-    "WIDTH_CELLS",
-    "HEIGHT_CELLS",
+    "SCREEN_WIDTH_CELLS"
+    "SCREEN_HEIGHT_CELLS"
+    "WORLD_WIDTH_CELLS" 
+    "WORLD_HEIGHT_CELLS"
+    "CELL",
     "FPS",
     "GROWTH_TIME",
     "STAGE_2_AGE",

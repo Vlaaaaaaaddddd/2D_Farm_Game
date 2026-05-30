@@ -4,7 +4,7 @@ from typing import Optional
 from game.core.enums import CellType
 from game.entities.buildings.scarecrow import Scarecrow
 from game.config.settings import (
-    WIDTH_CELLS, HEIGHT_CELLS,
+    WORLD_WIDTH_CELLS, WORLD_HEIGHT_CELLS,
     GROWTH_TIME, STAGE_2_AGE, STAGE_3_AGE,
     FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
     TREE_SPAWN_CHANCE, STONE_SPAWN_CHANCE, FOREST_SPREAD_RANGE, SPAWN_SAFE_RADIUS,
@@ -17,8 +17,8 @@ class World:
     
 
     def __init__(self):
-        self._rows = HEIGHT_CELLS
-        self._cols = WIDTH_CELLS
+        self._rows = WORLD_HEIGHT_CELLS
+        self._cols = WORLD_WIDTH_CELLS
         self._grid: list[list[CellType]] = []
         self._plant_age: list[list[int]] = []
         self.active_crops: set[Tuple[int, int]] = set() #Активные грядки

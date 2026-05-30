@@ -1,8 +1,7 @@
-"""Менеджер текстур."""
 from typing import Optional
 import pygame
 
-from game.config.config import CELL
+from game.config import CELL
 from game.core.constants import ASSETS_DIR, TEXTURE_FILES
 
 

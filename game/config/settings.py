@@ -1,8 +1,15 @@
 """Настройки и баланс игры."""
 
 # === ВИДЕО ===
-WIDTH_CELLS = 15
-HEIGHT_CELLS = 8
+# Размеры окна
+SCREEN_WIDTH_CELLS = 15  
+SCREEN_HEIGHT_CELLS = 8
+
+# Размеры мира
+WORLD_WIDTH_CELLS = 50   
+WORLD_HEIGHT_CELLS = 50
+
+CELL = 128
 FPS = 60
 
 # === БАЛАНС ИГРЫ ===
@@ -12,17 +19,17 @@ STAGE_2_AGE = 300
 STAGE_3_AGE = 600
 
 #Player
-PLAYER_SPAWN = (5,5)
+PLAYER_SPAWN = (25, 25)
 
 # Торгаш
-MERCHANT_SPAWN = (8,5)
+MERCHANT_SPAWN = (30, 30)
 MERCHANT_SLEEP_MIN = 2
 MERCHANT_SLEEP_MAX = 3
 MERCHANT_MOVE_INTERVAL = 60
 
 # Птица 
-BIRD_SPAWN = (0, 0)
-BIRD_MOVE_INTERVAL = 30
+BIRD_SPAWN = (10, 10)
+BIRD_MOVE_INTERVAL = 15
 BIRD_PROTECTION_RADIUS = 1 #радиус от игрока, на котором птица не нападает на грядки 
 
 # Генерация мира
@@ -44,7 +51,7 @@ PLAYER_NEARBY_DISTANCE = 1
 
 # Погода 
 from game.core.enums import WeatherType
-WEATHER_CHANGE_INTERVAL = 1200 #Как часто меняется 
+WEATHER_CHANGE_INTERVAL = 500 #Как часто меняется 
 WEATHER_MODIFIERS = { # Какой модификатор применяется к каждому типу погоды
     WeatherType.STANDARD: 1.0,
     WeatherType.RAIN: 2.0,

@@ -1,21 +1,18 @@
-"""Рендерер игрового мира."""
 import pygame
 
 from game.core.enums import CellType
 from game.core.constants import COLORS
-from game.config.config import CELL
+from game.config import CELL
 from game.core.interfaces import IWorld
 from game.ui.renderers.textures import TextureManager
+from game.ui.camera import Camera
 
 
 class WorldRenderer:
     """
-    Отрисовка игрового мира.
-    
-    Отвечает ТОЛЬКО за рендеринг мира (фон и объекты).
+    Отрисовка игрового мира
     """
 
-    # Маппинг типов клеток к текстурам объектов
     OBJECT_TEXTURES = {
         CellType.TREE: 'tree',
         CellType.STONE: 'stone',
@@ -36,27 +33,32 @@ class WorldRenderer:
         self.screen = screen
         self.textures = texture_manager
 
-    def draw(self, world: IWorld) -> None:
+    def draw(self, world: IWorld, camera: Camera) -> None:
         """
-        Отрисовать мир.
-        
-        Args:
-            world: Объект мира для отрисовки
+        Отрисовать мир
         """
         self.screen.fill(COLORS['BG'])
 
-        # Фон
-        for x, y, cell in world.iter_cells():
-            rect = pygame.Rect(x * CELL, y * CELL, CELL, CELL)
-            self._draw_background(cell, rect)
+        start_col = max(0, camera.offset_x // CELL)
+        end_col = min(world.cols, (camera.offset_x + camera.screen_w) // CELL + 1)
+        start_row = max(0, camera.offset_y // CELL)
+        end_row = min(world.rows, (camera.offset_y + camera.screen_h) // CELL + 1)
 
-        # Объекты
-        for x, y, cell in world.iter_cells():
-            rect = pygame.Rect(x * CELL, y * CELL, CELL, CELL)
+        # Собираем только видимые клетки
+        visible_cells = []
+        for y in range(start_row, end_row):
+            for x in range(start_col, end_col):
+                cell = world.get_cell(x, y)
+                rect = camera.apply(x, y)
+                visible_cells.append((cell, rect))
+
+        for cell, rect in visible_cells:
+            self._draw_background(cell, rect)
+            
+        for cell, rect in visible_cells:
             self._draw_object(cell, rect)
 
     def _draw_background(self, cell: CellType, rect: pygame.Rect) -> None:
-        """Отрисовка фона клетки."""
         grass = self.textures.get('grass')
         farm = self.textures.get('farm_plot')
 
@@ -70,7 +72,6 @@ class WorldRenderer:
             self.screen.blit(grass, rect)
 
     def _draw_object(self, cell: CellType, rect: pygame.Rect) -> None:
-        """Отрисовка объекта клетки."""
         texture_name = self.OBJECT_TEXTURES.get(cell)
         if texture_name:
             texture = self.textures.get(texture_name)

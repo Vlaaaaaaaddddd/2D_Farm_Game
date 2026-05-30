@@ -14,6 +14,8 @@ from game.core.constants import (
     EVENT_PADDING,
     EVENT_LINE_HEIGHT,
     EVENT_MARGIN,
+    CAMERA_DEADZONE_X,
+    CAMERA_DEADZONE_Y,
     SHOP_BALANCE_Y_OFFSET,
     SHOP_ITEM_Y_START,
     COLORS,
@@ -24,8 +26,11 @@ from game.core.constants import (
     TEXTURE_FILES,
 )
 from game.config.settings import (
-    WIDTH_CELLS,
-    HEIGHT_CELLS,
+    SCREEN_WIDTH_CELLS,
+    SCREEN_HEIGHT_CELLS, 
+    WORLD_WIDTH_CELLS,
+    WORLD_HEIGHT_CELLS,
+    CELL,
     FPS,
     GROWTH_TIME,
     STAGE_2_AGE,
@@ -41,7 +46,6 @@ from game.config.settings import (
     FOREST_SPREAD_RANGE,
     SEED_DROP_CHANCE,
 )
-from game.config.config import CELL, WIDTH, HEIGHT
 from game.core.events import GameEvent, EventManager
 from game.core.errors import Errors, Messages
 from game.core.weather.weather import WeatherSystem

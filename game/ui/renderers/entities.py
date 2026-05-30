@@ -1,8 +1,7 @@
-"""Рендерер игрока и HUD."""
 from typing import Tuple
 import pygame
 
-from game.config.config import CELL, WIDTH, HEIGHT
+from game.config import CELL, SCREEN_HEIGHT_CELLS
 from game.core import (
     COLORS,
     HUD_PADDING, HUD_BG_COLOR,
@@ -15,23 +14,18 @@ from game.core.events import EventManager
 
 class PlayerRenderer:
     """
-    Отрисовка игрока.
+    Отрисовка игрока
     """
 
     def __init__(self, screen: pygame.Surface, texture_manager: TextureManager):
         self.screen: pygame.Surface = screen
         self.textures: TextureManager = texture_manager
 
-    def draw(self, player: IPlayer) -> None:
-        """
-        Отрисовать игрока.
-
-        Args:
-            player: Объект игрока для отрисовки
-        """
+    def draw(self, player: IPlayer, camera) -> None:
         rect: pygame.Rect = pygame.Rect(player.x * CELL, player.y * CELL, CELL, CELL)
         character = self.textures.get('character')
         if character:
+            rect = camera.apply(player.x, player.y)
             self.screen.blit(character, rect)
 
 class NPCRenderer:
@@ -43,16 +37,11 @@ class NPCRenderer:
         self.screen: pygame.Surface = screen
         self.textures: TextureManager = texture_manager
 
-    def draw(self, npc) -> None:
-        """
-        Отрисовать NPC
-
-        Args:
-            npc: Объект NPC с атрибутами x, y и texture_name
-        """
+    def draw(self, npc, camera) -> None:
         rect: pygame.Rect = pygame.Rect(npc.x * CELL, npc.y * CELL, CELL, CELL)
         texture = self.textures.get(npc.texture_name)
         if texture:
+            rect = camera.apply(npc.x, npc.y)
             self.screen.blit(texture, rect)
 
 class HUDRenderer:
@@ -81,12 +70,6 @@ class HUDRenderer:
         self.screen.blit(text_surf, (2 * HUD_PADDING, 2 * HUD_PADDING))
 
     def draw_events(self, event_manager: EventManager) -> None:
-        """
-        Отрисовать активные события.
-
-        Args:
-            event_manager: Менеджер событий для отображения
-        """
         events = event_manager.get_active()
         event_font = self.font
 
@@ -108,7 +91,7 @@ class HUDRenderer:
             # Фон
             y_offset: int = i * EVENT_LINE_HEIGHT + EVENT_MARGIN
             rect_x: int = EVENT_PADDING
-            rect_y: int = HEIGHT - text_surf.get_height() - 2 * EVENT_PADDING - y_offset
+            rect_y: int = SCREEN_HEIGHT_CELLS*CELL - text_surf.get_height() - 2 * EVENT_PADDING - y_offset
 
             pygame.draw.rect(
                 self.screen, (0, 0, 0),

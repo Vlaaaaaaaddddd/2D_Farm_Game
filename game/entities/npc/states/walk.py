@@ -2,7 +2,7 @@
 import random
 from game.entities.npc.states.base_move_state import BaseMoveState
 from game.core.enums import CellType, WeatherType
-from game.config.settings import MERCHANT_MOVE_INTERVAL, WIDTH_CELLS, HEIGHT_CELLS
+from game.config.settings import MERCHANT_MOVE_INTERVAL, WORLD_WIDTH_CELLS, WORLD_HEIGHT_CELLS
 from typing import TYPE_CHECKING, List, Tuple
 
 if TYPE_CHECKING:
@@ -33,8 +33,8 @@ class WalkState(BaseMoveState):
 
         num_points = random.randint(3, 5)
         while len(self.route) < num_points:
-            x = random.randint(0, WIDTH_CELLS - 1)
-            y = random.randint(0, HEIGHT_CELLS - 1)
+            x = random.randint(0, WORLD_WIDTH_CELLS - 1)
+            y = random.randint(0, WORLD_HEIGHT_CELLS - 1)
             if self.npc.world.get_cell(x, y) != CellType.STONE:
                 self.route.append((x, y))
 

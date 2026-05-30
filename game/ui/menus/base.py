@@ -1,7 +1,7 @@
 """Базовый класс меню."""
 import pygame
 
-from game.config.config import WIDTH, HEIGHT
+from game.config import SCREEN_WIDTH_CELLS, SCREEN_HEIGHT_CELLS, CELL
 from game.core import (
     COLORS,
     MENU_BORDER_WIDTH, MENU_TITLE_Y_OFFSET, MENU_HINT_Y_OFFSET,
@@ -11,9 +11,7 @@ from game.core import (
 
 class BaseMenu:
     """
-    Базовый класс для всех меню.
-
-    Отвечает за отрисовку окна меню и навигацию.
+    Базовый класс для всех меню
     """
 
     def __init__(
@@ -28,8 +26,8 @@ class BaseMenu:
         self.height: int = height
         self.title: str = title
         self.selected_index: int = 0
-        self.x: int = (WIDTH - width) // 2
-        self.y: int = (HEIGHT - height) // 2
+        self.x: int = (SCREEN_WIDTH_CELLS*CELL - width) // 2
+        self.y: int = (SCREEN_HEIGHT_CELLS*CELL - height) // 2
 
         # Шрифты
         self.title_font: pygame.font.Font = pygame.font.SysFont(None, 40)
@@ -42,7 +40,7 @@ class BaseMenu:
 
     def _draw_overlay(self) -> None:
         """Затенение фона."""
-        overlay: pygame.Surface = pygame.Surface((WIDTH, HEIGHT))
+        overlay: pygame.Surface = pygame.Surface((SCREEN_WIDTH_CELLS*CELL, SCREEN_HEIGHT_CELLS*CELL))
         overlay.set_alpha(180)
         overlay.fill((0, 0, 0))
         self.screen.blit(overlay, (0, 0))

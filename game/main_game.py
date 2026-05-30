@@ -2,7 +2,7 @@
 import pygame
 
 from game.core import (
-    GameState, FPS, CELL, WIDTH, HEIGHT,
+    GameState, FPS, CELL, SCREEN_WIDTH_CELLS, SCREEN_HEIGHT_CELLS,
     FOREST_SPREAD_INTERVAL, FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
     SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME,
     EventManager, WeatherSystem
@@ -18,16 +18,16 @@ from game.entities.npc.pest_bird import PestBird
 
 class Game:
     """
-    Основной класс игры, управляющий циклом и состояниями.
-
-    Composition Root — место сборки всех зависимостей.
+    Основной класс игры, управляющий циклом и состояниями
     """
 
     def __init__(self):
         pygame.init()
         pygame.mixer.init()
 
-        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        self.screen = pygame.display.set_mode(
+            (SCREEN_WIDTH_CELLS * CELL, SCREEN_HEIGHT_CELLS * CELL)
+        )
         pygame.display.set_caption("Sberma Farm")
         self.clock = pygame.time.Clock()
 
@@ -116,10 +116,10 @@ class Game:
         self.event_manager.clear_old()
 
     def _draw(self) -> None:
-        """Отрисовка"""
+        self.renderer.update_camera(self.player)
         #Сначала рендерим мир
         self.renderer.draw_world(self.world)
-        # Затем всех сущностейе
+        # Потом сущностейе
         self.renderer.draw_player(self.player)
         for npc in self.npcs:
             self.renderer.draw_npc(npc)
