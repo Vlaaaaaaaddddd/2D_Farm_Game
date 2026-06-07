@@ -1,6 +1,6 @@
 """Настройки и баланс игры."""
 
-# === ВИДЕО ===
+# ВИДЕО
 # Размеры окна
 SCREEN_WIDTH_CELLS = 15  
 SCREEN_HEIGHT_CELLS = 8
@@ -12,7 +12,17 @@ WORLD_HEIGHT_CELLS = 50
 CELL = 128
 FPS = 60
 
-# === БАЛАНС ИГРЫ ===
+# ГЕНЕРАЦИЯ МИРА
+NOISE_SCALE = 4.0          # Чем больше число, тем мельче острова
+NOISE_OCTAVES = 4          # Количество слоев детализации
+NOISE_PERSISTENCE = 0.8    # Влияние мелких деталей 
+NOISE_LACUNARITY = 5.0     # Изменение частоты мелких деталей
+
+THRESHOLD_STONE = 0.25
+THRESHOLD_TREE = 0.2
+RANDOM_TREE_CHANCE = 0.0015 
+
+# БАЛАНС ИГРЫ 
 # Рост растений
 GROWTH_TIME = 1200
 STAGE_2_AGE = 300
@@ -32,10 +42,6 @@ BIRD_SPAWN = (10, 10)
 BIRD_MOVE_INTERVAL = 15
 BIRD_PROTECTION_RADIUS = 1 #радиус от игрока, на котором птица не нападает на грядки 
 
-# Генерация мира
-TREE_SPAWN_CHANCE = 0.1
-STONE_SPAWN_CHANCE = 0.2
-RANDOM_TREE_CHANCE = 0.00015
 
 # Распространение леса
 FOREST_SPREAD_CHANCE = 0.003

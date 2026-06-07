@@ -2,13 +2,15 @@
 import random
 from typing import Optional
 from game.core.enums import CellType
+from game.core import PerlinNoise
 from game.entities.buildings.scarecrow import Scarecrow
 from game.config.settings import (
     WORLD_WIDTH_CELLS, WORLD_HEIGHT_CELLS,
     GROWTH_TIME, STAGE_2_AGE, STAGE_3_AGE,
     FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
-    TREE_SPAWN_CHANCE, STONE_SPAWN_CHANCE, FOREST_SPREAD_RANGE, SPAWN_SAFE_RADIUS,
-    MERCHANT_SPAWN, PLAYER_SPAWN, BIRD_SPAWN,
+    FOREST_SPREAD_RANGE, SPAWN_SAFE_RADIUS,
+    MERCHANT_SPAWN, PLAYER_SPAWN, BIRD_SPAWN, NOISE_SCALE, NOISE_OCTAVES, NOISE_PERSISTENCE, NOISE_LACUNARITY,
+    THRESHOLD_STONE, THRESHOLD_TREE
 )
 
 
@@ -37,27 +39,54 @@ class World:
         return self._cols
 
     def generate(self) -> None:
-        """Генерация начального мира."""
+        """Генерация начального мира, шум Перлина"""
         self._grid = []
         self._plant_age = []
         self.active_crops.clear()
+
+        noise_gen = PerlinNoise(seed=random.randint(0, 999999))
 
         for y in range(self._rows):
             row = []
             age_row = []
             for x in range(self._cols):
-                r = random.random()
-                if r < TREE_SPAWN_CHANCE:
-                    row.append(CellType.TREE)
-                elif r < STONE_SPAWN_CHANCE:
+
+                # Координаты для карты деревьев
+                nx_tree = x / NOISE_SCALE
+                ny_tree = y / NOISE_SCALE
+
+                # Координы для карты камня. Сдвигаем, чтобы получить новый рисунок
+                nx_stone = (x + 1000) / NOISE_SCALE
+                ny_stone = (y + 1000) / NOISE_SCALE
+                
+                tree_noise = noise_gen.generate(
+                    nx_tree, ny_tree, 
+                    octaves=NOISE_OCTAVES, 
+                    persistence=NOISE_PERSISTENCE, 
+                    lacunarity=NOISE_LACUNARITY
+                )
+
+                stone_noise = noise_gen.generate(
+                    nx_stone, ny_stone, 
+                    octaves=NOISE_OCTAVES, 
+                    persistence=NOISE_PERSISTENCE, 
+                    lacunarity=NOISE_LACUNARITY
+                )
+
+                # Универсальная система порогов 
+                if stone_noise > THRESHOLD_STONE:
                     row.append(CellType.STONE)
+                elif tree_noise > THRESHOLD_TREE:
+                    row.append(CellType.TREE)
                 else:
                     row.append(CellType.EMPTY)
+                    
                 age_row.append(-1)
+                
             self._grid.append(row)
             self._plant_age.append(age_row)
 
-        # Очистить зону вокруг точек спавна 
+        # Очистить зону вокруг точек спавна (чтобы не застрять в сгенерированной скале)
         self._clear_all_spawn_zones()
 
     def _clear_area(self, center_x: int, center_y: int, radius: int) -> None:

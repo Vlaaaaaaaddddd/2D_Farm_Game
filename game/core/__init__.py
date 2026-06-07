@@ -38,8 +38,6 @@ from game.config.settings import (
     MERCHANT_SLEEP_MIN,
     MERCHANT_SLEEP_MAX,
     MERCHANT_MOVE_INTERVAL,
-    TREE_SPAWN_CHANCE,
-    STONE_SPAWN_CHANCE,
     RANDOM_TREE_CHANCE,
     FOREST_SPREAD_CHANCE,
     FOREST_SPREAD_INTERVAL,
@@ -49,6 +47,7 @@ from game.config.settings import (
 from game.core.events import GameEvent, EventManager
 from game.core.errors import Errors, Messages
 from game.core.weather.weather import WeatherSystem
+from game.core.perlin_noise.perlin_noise import PerlinNoise
 
 __all__ = [
     # Enums
@@ -107,4 +106,6 @@ __all__ = [
     "Messages",
     # Погода
     "WeatherSystem",
+    # Перлин
+    "PerlinNoise",
 ]
