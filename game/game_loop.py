@@ -1,0 +1,44 @@
+from game.bootstrap import GameSession
+from game.config import (
+    FOREST_SPREAD_CHANCE,
+    FOREST_SPREAD_INTERVAL,
+    GameState,
+    RANDOM_TREE_CHANCE,
+    WEATHER_CHANGE_INTERVAL,
+)
+
+
+class GameLoop:
+    """Обновление состояния игры"""
+
+    def __init__(self, session: GameSession):
+        self.session = session
+        self.state = GameState.GAME
+        self.tick = 0
+        self.running = True
+
+    def set_state(self, state: GameState) -> None:
+        self.state = state
+
+    def tick_frame(self) -> None:
+        self.tick += 1
+        self.update()
+
+    def update(self) -> None:
+        session = self.session
+        session.event_manager.clear_old()
+
+        if self.state != GameState.GAME:
+            return
+
+        if self.tick > 0 and self.tick % WEATHER_CHANGE_INTERVAL == 0:
+            session.weather.update()
+
+        session.world.update_plants(session.weather.growth_modifier)
+
+        if self.tick > 0 and self.tick % FOREST_SPREAD_INTERVAL == 0:
+            session.world.spread_forest(FOREST_SPREAD_CHANCE)
+
+        session.world.random_spawn(RANDOM_TREE_CHANCE)
+        session.merchant.update()
+        session.pest_bird.update()

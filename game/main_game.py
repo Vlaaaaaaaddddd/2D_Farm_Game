@@ -5,23 +5,17 @@ from game.bootstrap import build_game_session
 from game.config import (
     BGMUSIC_FILE,
     BGMUSIC_VOLUME,
-    FOREST_SPREAD_CHANCE,
-    FOREST_SPREAD_INTERVAL,
     FPS,
-    GameState,
-    RANDOM_TREE_CHANCE,
-    SOUND_DIR,
-    WEATHER_CHANGE_INTERVAL,
     CELL,
     SCREEN_HEIGHT_CELLS,
     SCREEN_WIDTH_CELLS,
+    SOUND_DIR,
 )
+from game.game_loop import GameLoop
 
 
 class Game:
-    """
-    Основной класс игры, управляющий циклом и состояниями
-    """
+    """Тонкая обёртка над pygame: окно, ввод, отрисовка."""
 
     def __init__(self):
         pygame.init()
@@ -35,7 +29,8 @@ class Game:
 
         self._load_music()
 
-        session = build_game_session(self.screen, on_state_change=self._set_state)
+        self.loop = GameLoop(build_game_session(self.screen, on_state_change=self._set_state))
+        session = self.loop.session
         self.world = session.world
         self.player = session.player
         self.renderer = session.renderer
@@ -48,10 +43,6 @@ class Game:
         self.npcs = session.npcs
         self.input_handler = session.input_handler
 
-        self.state = GameState.GAME
-        self.running = True
-        self.tick = 0
-
     def _load_music(self) -> None:
         try:
             pygame.mixer.music.load(f"{SOUND_DIR}/{BGMUSIC_FILE}")
@@ -60,18 +51,15 @@ class Game:
         except pygame.error as e:
             print(f"Не удалось загрузить музыку: {e}")
 
-    def _set_state(self, state: GameState) -> None:
-        self.state = state
+    def _set_state(self, state) -> None:
+        self.loop.set_state(state)
 
     def run(self) -> None:
-        while self.running:
+        while self.loop.running:
             self.clock.tick(FPS)
-            self.tick += 1
-
             self._handle_events()
-            self._update()
+            self.loop.tick_frame()
             self._draw()
-
             pygame.display.flip()
 
         pygame.quit()
@@ -79,27 +67,9 @@ class Game:
     def _handle_events(self) -> None:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                self.running = False
+                self.loop.running = False
                 return
-            self.input_handler.handle_event(event, self.state)
-
-    def _update(self) -> None:
-        self.event_manager.clear_old()
-
-        if self.state != GameState.GAME:
-            return
-
-        if self.tick > 0 and self.tick % WEATHER_CHANGE_INTERVAL == 0:
-            self.weather.update()
-
-        self.world.update_plants(self.weather.growth_modifier)
-
-        if self.tick > 0 and self.tick % FOREST_SPREAD_INTERVAL == 0:
-            self.world.spread_forest(FOREST_SPREAD_CHANCE)
-
-        self.world.random_spawn(RANDOM_TREE_CHANCE)
-        self.merchant.update()
-        self.pest_bird.update()
+            self.input_handler.handle_event(event, self.loop.state)
 
     def _draw(self) -> None:
         self.renderer.render_frame(
@@ -108,7 +78,7 @@ class Game:
             npcs=self.npcs,
             weather=self.weather,
             event_manager=self.event_manager,
-            state=self.state,
+            state=self.loop.state,
             merchant_menu=self.merchant_menu,
             build_menu=self.build_menu,
         )

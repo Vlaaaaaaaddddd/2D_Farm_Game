@@ -1,0 +1,89 @@
+from unittest.mock import MagicMock
+
+import pytest
+
+from game.bootstrap import GameSession
+from game.config import FOREST_SPREAD_INTERVAL, GameState, WEATHER_CHANGE_INTERVAL
+from game.game_loop import GameLoop
+
+
+@pytest.fixture
+def game_loop():
+    world = MagicMock()
+    weather = MagicMock()
+    weather.growth_modifier = 1.5
+    merchant = MagicMock()
+    pest_bird = MagicMock()
+    event_manager = MagicMock()
+
+    session = GameSession(
+        world=world,
+        player=MagicMock(),
+        renderer=MagicMock(),
+        merchant_menu=MagicMock(),
+        build_menu=MagicMock(),
+        event_manager=event_manager,
+        weather=weather,
+        merchant=merchant,
+        pest_bird=pest_bird,
+        npcs=[merchant, pest_bird],
+        input_handler=MagicMock(),
+    )
+    return GameLoop(session), world, weather, merchant, pest_bird, event_manager
+
+
+@pytest.mark.parametrize("menu_state", [GameState.SHOP, GameState.BUILD_MENU])
+def test_update_pauses_simulation_in_menus(game_loop, menu_state):
+    loop, world, weather, merchant, pest_bird, event_manager = game_loop
+    loop.state = menu_state
+    loop.tick = 10
+
+    loop.update()
+
+    event_manager.clear_old.assert_called_once()
+    weather.update.assert_not_called()
+    world.update_plants.assert_not_called()
+    world.spread_forest.assert_not_called()
+    world.random_spawn.assert_not_called()
+    merchant.update.assert_not_called()
+    pest_bird.update.assert_not_called()
+
+
+def test_update_runs_simulation_in_game_state(game_loop):
+    loop, world, weather, merchant, pest_bird, event_manager = game_loop
+    loop.state = GameState.GAME
+    loop.tick = 10
+
+    loop.update()
+
+    event_manager.clear_old.assert_called_once()
+    world.update_plants.assert_called_once_with(1.5)
+    world.random_spawn.assert_called_once()
+    merchant.update.assert_called_once()
+    pest_bird.update.assert_called_once()
+
+
+def test_weather_and_forest_skip_tick_zero_and_run_on_interval(game_loop):
+    loop, world, weather, merchant, pest_bird, _ = game_loop
+    loop.state = GameState.GAME
+
+    loop.tick = 0
+    loop.update()
+    weather.update.assert_not_called()
+    world.spread_forest.assert_not_called()
+
+    weather.update.reset_mock()
+    world.spread_forest.reset_mock()
+
+    loop.tick = WEATHER_CHANGE_INTERVAL
+    loop.update()
+    weather.update.assert_called_once()
+    world.spread_forest.assert_not_called()
+
+    weather.update.reset_mock()
+    world.spread_forest.reset_mock()
+
+    loop.tick = FOREST_SPREAD_INTERVAL
+    loop.update()
+    weather.update.assert_not_called()
+    world.spread_forest.assert_called_once()

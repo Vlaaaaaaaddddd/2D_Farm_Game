@@ -22,7 +22,7 @@ from game.world import World
 
 @dataclass
 class GameSession:
-    """Собранные зависимости одной игровой сессии."""
+    """Класс регистрации игровой сессии"""
 
     world: World
     player: Player
@@ -41,7 +41,7 @@ def build_game_session(
     screen: pygame.Surface,
     on_state_change: Callable[[GameState], None],
 ) -> GameSession:
-    """Создать и связать все игровые объекты."""
+
     world = World()
     player = Player(*PLAYER_SPAWN)
     world.register_protector(player)
