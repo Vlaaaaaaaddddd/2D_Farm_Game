@@ -1,12 +1,11 @@
 """Обработчик ввода игрока на основе команд."""
-from typing import Callable, Optional, Tuple
+from typing import Optional, Tuple
 import pygame
 
 from game.config.enums import GameState
 from game.config.keybinds import GAME_KEYBINDS, TOGGLE_STATE_KEY
-from game.config.settings import PLAYER_NEARBY_DISTANCE
 from game.entities import Player
-from game.core.interfaces import IWorld, IEventManager, IStateHandler, IGridOccupant
+from game.core.interfaces import IWorld, IEventManager, IStateHandler
 from game.ui import MerchantMenu, BuildMenu
 from game.core.commands import (
     CommandRegistry,

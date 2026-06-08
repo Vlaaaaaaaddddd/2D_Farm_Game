@@ -1,12 +1,11 @@
 """Реестр команд для регистрации и выполнения действий."""
-from typing import Dict, Callable, Optional, Tuple
+from typing import Callable, Dict, Optional, Tuple
+
 from game.core.commands.base import Command
 
 
 class CommandRegistry:
-    """
-    Реестр команд
-    """
+    """Реестр команд"""
 
     def __init__(self):
         self._commands: Dict[str, Callable[[], Optional[Command]]] = {}
@@ -14,17 +13,13 @@ class CommandRegistry:
     def register(
         self,
         key: str,
-        command_factory: Callable[[], Optional[Command]]
+        command_factory: Callable[[], Optional[Command]],
     ) -> None:
-        """
-        Зарегистрировать команду
-        """
+        """Зарегистрировать команду"""
         self._commands[key] = command_factory
 
     def execute(self, key: str) -> Optional[Tuple[bool, str]]:
-        """
-        Выполнить команду по ключу
-        """
+        """Выполнить команду"""
         factory = self._commands.get(key)
         if factory is None:
             return None
@@ -36,7 +31,7 @@ class CommandRegistry:
         return command.execute()
 
     def has_command(self, key: str) -> bool:
-        """Проверить наличие команды по ключу"""
+        """Проверить наличие команды"""
         return key in self._commands
 
     def clear(self) -> None:

@@ -17,7 +17,7 @@ class SleepState(State):
         self.merchant = merchant
         self.sleep_timer = 0
 
-    def enter(self) -> None:
+    def enter(self, **kwargs) -> None:
         self.merchant.texture_name = "merchant_sleep"
 
         self.sleep_timer = random.randint(MERCHANT_SLEEP_MIN, MERCHANT_SLEEP_MAX)

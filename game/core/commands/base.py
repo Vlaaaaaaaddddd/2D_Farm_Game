@@ -1,21 +1,14 @@
 """Базовый класс для команд."""
 from abc import ABC, abstractmethod
-from typing import Tuple, Optional
+from typing import Optional, Tuple
 
 
 class Command(ABC):
-    """
-    Абстрактная команда.
-    
-    Все команды должны наследовать этот класс и реализовать execute().
-    """
+    """Абстрактная команда"""
 
     @abstractmethod
     def execute(self) -> Optional[Tuple[bool, str]]:
         """
-        Выполнить команду.
-        
-        Returns:
-            (успех, сообщение) или None если команда не требует результата
+        Выполнить команду
         """
         pass
