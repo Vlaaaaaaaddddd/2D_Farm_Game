@@ -116,6 +116,10 @@ class World:
     def is_valid_position(self, x: int, y: int) -> bool:
         """Проверка корректности позиции"""
         return 0 <= x < self._cols and 0 <= y < self._rows
+
+    def register_protector(self, protector) -> None:
+        """Добавить защитника грядок (пугало, игрок и т.д.)."""
+        self.threats.append(protector)
     
     def is_area_protected(self, x: int, y: int, default_radius: int) -> bool:
         """Проверяет, находится ли точка под защитой"""

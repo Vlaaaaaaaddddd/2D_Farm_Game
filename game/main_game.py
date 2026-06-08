@@ -1,19 +1,21 @@
 """Основной класс игры."""
 import pygame
 
+from game.bootstrap import build_game_session
 from game.config import (
-    GameState, FPS, CELL, SCREEN_WIDTH_CELLS, SCREEN_HEIGHT_CELLS,
-    FOREST_SPREAD_INTERVAL, FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
-    SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME,
-    EventManager, PLAYER_SPAWN, MERCHANT_SPAWN, BIRD_SPAWN, WEATHER_CHANGE_INTERVAL,
+    BGMUSIC_FILE,
+    BGMUSIC_VOLUME,
+    FOREST_SPREAD_CHANCE,
+    FOREST_SPREAD_INTERVAL,
+    FPS,
+    GameState,
+    RANDOM_TREE_CHANCE,
+    SOUND_DIR,
+    WEATHER_CHANGE_INTERVAL,
+    CELL,
+    SCREEN_HEIGHT_CELLS,
+    SCREEN_WIDTH_CELLS,
 )
-from game.core import WeatherSystem
-from game.world import World
-from game.entities import Player
-from game.ui import Renderer, MerchantMenu, BuildMenu
-from game.core.input_handler import InputHandler
-from game.entities.npc.merchant import Merchant
-from game.entities.npc.pest_bird import PestBird
 
 
 class Game:
@@ -33,37 +35,19 @@ class Game:
 
         self._load_music()
 
-        # Игровые объекты
-        self.world = World()
-        
-        self.player = Player(*PLAYER_SPAWN)
-        self.world.threats.append(self.player)
+        session = build_game_session(self.screen, on_state_change=self._set_state)
+        self.world = session.world
+        self.player = session.player
+        self.renderer = session.renderer
+        self.merchant_menu = session.merchant_menu
+        self.build_menu = session.build_menu
+        self.event_manager = session.event_manager
+        self.weather = session.weather
+        self.merchant = session.merchant
+        self.pest_bird = session.pest_bird
+        self.npcs = session.npcs
+        self.input_handler = session.input_handler
 
-        self.renderer = Renderer(self.screen)
-        self.merchant_menu = MerchantMenu(self.screen)
-        self.build_menu = BuildMenu(self.screen)
-        self.event_manager = EventManager()
-
-        self.weather = WeatherSystem(self.event_manager)
-
-        self.merchant = Merchant(*MERCHANT_SPAWN, self.world, self.weather)
-        self.pest_bird = PestBird(*BIRD_SPAWN, self.world, self.weather)
-        self.npcs = [self.merchant, self.pest_bird]
-
-        
-
-        # Обработчик ввода (использует интерфейсы)
-        self.input_handler = InputHandler(
-            player=self.player,
-            world=self.world,
-            merchant_menu=self.merchant_menu,
-            build_menu=self.build_menu,
-            on_state_change=self._set_state,
-            event_manager=self.event_manager,
-            npcs=self.npcs,
-        )
-
-        # Состояние
         self.state = GameState.GAME
         self.running = True
         self.tick = 0
@@ -93,7 +77,6 @@ class Game:
         pygame.quit()
 
     def _handle_events(self) -> None:
-        """Обработка событий"""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
@@ -101,38 +84,31 @@ class Game:
             self.input_handler.handle_event(event, self.state)
 
     def _update(self) -> None:
-        """Обновление игрового мира"""
-        if self.tick % WEATHER_CHANGE_INTERVAL == 0:
+        self.event_manager.clear_old()
+
+        if self.state != GameState.GAME:
+            return
+
+        if self.tick > 0 and self.tick % WEATHER_CHANGE_INTERVAL == 0:
             self.weather.update()
 
         self.world.update_plants(self.weather.growth_modifier)
 
-        if self.tick % FOREST_SPREAD_INTERVAL == 0:
+        if self.tick > 0 and self.tick % FOREST_SPREAD_INTERVAL == 0:
             self.world.spread_forest(FOREST_SPREAD_CHANCE)
 
         self.world.random_spawn(RANDOM_TREE_CHANCE)
         self.merchant.update()
         self.pest_bird.update()
-        self.event_manager.clear_old()
 
     def _draw(self) -> None:
-        self.renderer.update_camera(self.player)
-        #Сначала рендерим мир
-        self.renderer.draw_world(self.world)
-        # Потом сущностейе
-        self.renderer.draw_player(self.player)
-        for npc in self.npcs:
-            self.renderer.draw_npc(npc)
-
-        # Потом погоду
-        self.renderer.draw_weather(self.weather)
-
-        # Затем интерфейс
-        self.renderer.draw_hud(self.player)
-        self.renderer.draw_events(self.event_manager)
-
-        if self.state == GameState.SHOP:
-            self.merchant_menu.draw(self.player)
-        if self.state == GameState.BUILD_MENU:
-            self.build_menu.draw(self.player)
-
+        self.renderer.render_frame(
+            world=self.world,
+            player=self.player,
+            npcs=self.npcs,
+            weather=self.weather,
+            event_manager=self.event_manager,
+            state=self.state,
+            merchant_menu=self.merchant_menu,
+            build_menu=self.build_menu,
+        )
