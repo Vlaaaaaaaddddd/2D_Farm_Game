@@ -2,7 +2,7 @@ import math
 import random
 
 class PerlinNoise:
-    def __init__(self, seed: None):
+    def __init__(self):
         # Таблица перестановок 
         self.p = list(range(256))
         random.shuffle(self.p)

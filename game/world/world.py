@@ -23,11 +23,8 @@ class World:
         self._cols = WORLD_WIDTH_CELLS
         self._grid: list[list[CellType]] = []
         self._plant_age: list[list[int]] = []
-        self.active_crops: set[Tuple[int, int]] = set() #Активные грядки
-        self.threats: list[IProtector] = [] #Защитники грядок
-        self._merchant_spawn = MERCHANT_SPAWN
-        self._player_spawn = PLAYER_SPAWN
-        self._bird_spawn = BIRD_SPAWN
+        self.active_crops = set()  # Активные грядки
+        self.protectors = []  # Защитники грядок
         self.generate()
 
     @property
@@ -44,7 +41,7 @@ class World:
         self._plant_age = []
         self.active_crops.clear()
 
-        noise_gen = PerlinNoise(seed=random.randint(0, 999999))
+        noise_gen = PerlinNoise()
 
         for y in range(self._rows):
             row = []
@@ -103,9 +100,9 @@ class World:
         """Очищает зоны вокруг точек спавна"""
         # Собираем все точки, которые нужно очистить
         spawn_points = [
-            self._player_spawn,
-            self._merchant_spawn,
-            self._bird_spawn,
+            PLAYER_SPAWN,
+            MERCHANT_SPAWN,
+            BIRD_SPAWN,
         ]
 
         for point in spawn_points:
@@ -119,13 +116,16 @@ class World:
 
     def register_protector(self, protector) -> None:
         """Добавить защитника грядок (пугало, игрок и т.д.)."""
-        self.threats.append(protector)
+        self.protectors.append(protector)
     
     def is_area_protected(self, x: int, y: int, default_radius: int) -> bool:
         """Проверяет, находится ли точка под защитой"""
-        for threat in self.threats:
-            r = getattr(threat, 'radius', default_radius) # Получаем радиус пугала или используем default
-            if (x - threat.x)**2 + (y - threat.y)**2 <= r**2:
+        for protector in self.protectors:
+            # Поддерживаем оба варианта: protection_radius (желательно) и radius (исторически)
+            r = getattr(protector, "protection_radius", None)
+            if r is None:
+                r = getattr(protector, "radius", default_radius)
+            if (x - protector.x) ** 2 + (y - protector.y) ** 2 <= r ** 2:
                 return True
         return False
 
@@ -156,7 +156,13 @@ class World:
 
         # Пугало 
         if cell_type == CellType.SCARECROW and old_cell != CellType.SCARECROW:
-            self.threats.append(Scarecrow(x, y))
+            self.register_protector(Scarecrow(x, y))
+        elif old_cell == CellType.SCARECROW and cell_type != CellType.SCARECROW:
+            # Если убрали пугало, то убираем защиту
+            self.protectors = [
+                p for p in self.protectors
+                if not (isinstance(p, Scarecrow) and p.x == x and p.y == y)
+            ]
 
         self._grid[y][x] = cell_type
         return True
@@ -190,17 +196,17 @@ class World:
             current_age = self._plant_age[y][x]
             if current_age >= GROWTH_TIME:
                 if self._grid[y][x] != CellType.MATURE:
-                    self._grid[y][x] = CellType.MATURE
+                    self.set_cell(x, y, CellType.MATURE)
             elif current_age >= STAGE_3_AGE:
                 if self._grid[y][x] != CellType.STAGE_3:
-                    self._grid[y][x] = CellType.STAGE_3
+                    self.set_cell(x, y, CellType.STAGE_3)
             elif current_age >= STAGE_2_AGE:
                 if self._grid[y][x] != CellType.STAGE_2:
-                    self._grid[y][x] = CellType.STAGE_2
+                    self.set_cell(x, y, CellType.STAGE_2)
 
     def spread_forest(self, chance: float = FOREST_SPREAD_CHANCE) -> None:
         """Распространение деревьев от существующих"""
-        new_trees = []
+        new_trees = set()
         for y in range(self._rows):
             for x in range(self._cols):
                 if self._grid[y][x] == CellType.TREE:
@@ -215,10 +221,10 @@ class World:
                         for nx, ny in neighbors:
                             if (self.is_valid_position(nx, ny) and
                                     self._grid[ny][nx] == CellType.EMPTY):
-                                new_trees.append((nx, ny))
+                                new_trees.add((nx, ny))
                                 break
         for x, y in new_trees:
-            self._grid[y][x] = CellType.TREE
+            self.set_cell(x, y, CellType.TREE)
 
     def random_spawn(self, chance: float = RANDOM_TREE_CHANCE) -> None:
         """Случайное появление нового дерева"""
@@ -226,7 +232,7 @@ class World:
             x = random.randint(0, self._cols - 1)
             y = random.randint(0, self._rows - 1)
             if self._grid[y][x] == CellType.EMPTY:
-                self._grid[y][x] = CellType.TREE
+                self.set_cell(x, y, CellType.TREE)
 
     def iter_cells(self):
         """Итератор по всем клеткам мира"""

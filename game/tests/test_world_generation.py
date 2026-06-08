@@ -31,10 +31,9 @@ def _spawn_zone_cells(spawn_point: tuple[int, int]) -> list[tuple[int, int]]:
 
 
 def test_generate_creates_grid_with_expected_dimensions(monkeypatch):
-    monkeypatch.setattr("game.world.world.random.randint", lambda *_: 0)
     monkeypatch.setattr(
         "game.world.world.PerlinNoise",
-        lambda seed: ConstantNoise(tree_value=0.0, stone_value=0.0),
+        lambda: ConstantNoise(tree_value=0.0, stone_value=0.0),
     )
 
     world = World()
@@ -46,10 +45,9 @@ def test_generate_creates_grid_with_expected_dimensions(monkeypatch):
 
 
 def test_generate_initializes_only_valid_terrain_and_plant_age(monkeypatch):
-    monkeypatch.setattr("game.world.world.random.randint", lambda *_: 0)
     monkeypatch.setattr(
         "game.world.world.PerlinNoise",
-        lambda seed: ConstantNoise(tree_value=0.3, stone_value=0.1),
+        lambda: ConstantNoise(tree_value=0.3, stone_value=0.1),
     )
 
     world = World()
@@ -63,10 +61,9 @@ def test_generate_initializes_only_valid_terrain_and_plant_age(monkeypatch):
 
 
 def test_generate_stone_has_priority_over_tree(monkeypatch):
-    monkeypatch.setattr("game.world.world.random.randint", lambda *_: 0)
     monkeypatch.setattr(
         "game.world.world.PerlinNoise",
-        lambda seed: ConstantNoise(tree_value=0.9, stone_value=0.9),
+        lambda: ConstantNoise(tree_value=0.9, stone_value=0.9),
     )
 
     world = World()
@@ -82,10 +79,9 @@ def test_generate_stone_has_priority_over_tree(monkeypatch):
 
 
 def test_generate_clears_spawn_zones(monkeypatch):
-    monkeypatch.setattr("game.world.world.random.randint", lambda *_: 0)
     monkeypatch.setattr(
         "game.world.world.PerlinNoise",
-        lambda seed: ConstantNoise(tree_value=0.9, stone_value=0.9),
+        lambda: ConstantNoise(tree_value=0.9, stone_value=0.9),
     )
 
     world = World()
@@ -96,9 +92,7 @@ def test_generate_clears_spawn_zones(monkeypatch):
 
 
 def test_generate_is_reproducible_with_same_noise(monkeypatch):
-    monkeypatch.setattr("game.world.world.random.randint", lambda *_: 123)
-
-    def noise_factory(seed):
+    def noise_factory():
         return ConstantNoise(tree_value=0.3, stone_value=0.4)
 
     monkeypatch.setattr("game.world.world.PerlinNoise", noise_factory)

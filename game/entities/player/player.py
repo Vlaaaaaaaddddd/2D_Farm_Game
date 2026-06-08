@@ -3,10 +3,10 @@ import random
 from typing import Optional, Tuple
 
 from game.config.enums import CellType
-from game.config.settings import GROWTH_TIME, SEED_DROP_CHANCE
+from game.config.settings import SEED_DROP_CHANCE
 from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES, ShopItem
 from game.config.errors import Errors, Messages
-from game.core.interfaces import IPushable, IWorld
+from game.core.interfaces import IWorld
 from game.entities.systems import ResourceStorage, TradingSystem
 
 
@@ -149,7 +149,7 @@ class Player:
     def destroy_building(self, world: IWorld) -> Tuple[bool, str]:
         """Уничтожить постройку"""
         cell = world.get_cell(self._x, self._y)
-        if cell == CellType.EMPTY:
+        if cell not in BUILD_RECIPES:
             return False, Errors.CANT_DESTROY
         world.clear_cell(self._x, self._y)
         return True, Messages.DESTROYED

@@ -12,23 +12,21 @@ class ResourceStorage:
     wood: int = 5
     seeds: int = 0
     coins: int = 10
-    _tools: dict[str, int | bool] = field(default_factory=lambda: {
+    _tools: dict[str, bool] = field(default_factory=lambda: {
         "hoe": False,
-        "hummer": False
+        "hummer": False,
     })
 
     @property
     def has_hoe(self) -> bool:
-        return bool(self._tools.get("hoe"))
-    
+        return self._tools.get("hoe", False)
+
     @property
     def has_hummer(self) -> bool:
-        return bool(self._tools.get("hummer"))
+        return self._tools.get("hummer", False)
 
     def add_resource(self, resource: ResourceType, amount: int) -> bool:
-        """
-        Добавить ресурс
-        """
+        """Добавить ресурс"""
         if resource == ResourceType.WOOD:
             self.wood += amount
         elif resource == ResourceType.SEEDS:
@@ -40,9 +38,7 @@ class ResourceStorage:
         return True
 
     def remove_resource(self, resource: ResourceType, amount: int) -> Tuple[bool, str]:
-        """
-        Убрать ресурс
-        """
+        """Убрать ресурс"""
         if resource == ResourceType.WOOD:
             if self.wood < amount:
                 return False, Errors.NOT_ENOUGH_WOOD
@@ -71,18 +67,8 @@ class ResourceStorage:
             return self.coins >= amount
         return False
 
-    def get_tool_count(self, tool: str) -> int | bool:
-        return self._tools.get(tool, False)
-
-    def add_tool(self, tool: str, amount: int = 1) -> None:
-        current = self._tools.get(tool, 0)
-        if isinstance(current, int):
-            self._tools[tool] = current + amount
-        else:
-            self._tools[tool] = amount
-
-    def set_tool(self, tool: str, value: int | bool) -> None:
-        self._tools[tool] = value
+    def set_tool(self, tool: str, owned: bool) -> None:
+        self._tools[tool] = owned
 
     def get_inventory_str(self) -> str:
         hoe_status = "ЕСТЬ" if self.has_hoe else "НЕТ"

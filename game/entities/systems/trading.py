@@ -1,5 +1,5 @@
 """Система торговли (магазин)"""
-from typing import Tuple, TYPE_CHECKING
+from typing import Tuple
 
 from game.config.enums import ResourceType
 from game.config.errors import Errors, Messages

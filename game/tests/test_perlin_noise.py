@@ -10,7 +10,7 @@ def deterministic_perlin(monkeypatch):
         "game.core.perlin_noise.perlin_noise.random.shuffle",
         lambda permutation: None,
     )
-    return PerlinNoise(seed=42)
+    return PerlinNoise()
 
 
 def test_generate_is_deterministic_for_same_coordinates(deterministic_perlin):
@@ -56,7 +56,7 @@ def test_different_permutation_tables_produce_different_values(monkeypatch):
         "game.core.perlin_noise.perlin_noise.random.shuffle",
         lambda permutation: None,
     )
-    first_noise = PerlinNoise(seed=1)
+    first_noise = PerlinNoise()
 
     def rotate_shuffle(permutation):
         permutation.append(permutation.pop(0))
@@ -65,6 +65,6 @@ def test_different_permutation_tables_produce_different_values(monkeypatch):
         "game.core.perlin_noise.perlin_noise.random.shuffle",
         rotate_shuffle,
     )
-    second_noise = PerlinNoise(seed=2)
+    second_noise = PerlinNoise()
 
     assert first_noise.generate(5.2, 5.8) != second_noise.generate(5.2, 5.8)

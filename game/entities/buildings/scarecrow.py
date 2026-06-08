@@ -12,3 +12,7 @@ class Scarecrow:
     @property
     def y(self) -> int:
         return self._y
+
+    @property
+    def protection_radius(self) -> int:
+        return self.radius
