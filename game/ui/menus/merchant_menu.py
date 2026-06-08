@@ -2,7 +2,7 @@
 from typing import Literal, Optional, Tuple
 import pygame
 
-from game.core import (
+from game.config import (
     COLORS,
     MENU_ITEM_X_OFFSET, MENU_ITEM_Y_OFFSET, TAB_LINE_Y_OFFSET,
     SHOP_BALANCE_Y_OFFSET, SHOP_ITEM_Y_START,

@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 from game.entities.npc.base import NPC
-from game.core.fsm.fsm import FSM
-from game.core.pathfinding.astar import PathFinder
+from game.core.fsm import FSM
+from game.core.pathfinding import PathFinder
 from game.entities.npc.states.bird_states import WalkState, AttackState, IdleState
 
 if TYPE_CHECKING:

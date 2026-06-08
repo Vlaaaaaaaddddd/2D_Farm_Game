@@ -2,8 +2,8 @@
 from dataclasses import dataclass, field
 from typing import Tuple
 
-from game.core.enums import ResourceType
-from game.core.errors import Errors
+from game.config.enums import ResourceType
+from game.config.errors import Errors
 
 
 @dataclass
@@ -27,14 +27,7 @@ class ResourceStorage:
 
     def add_resource(self, resource: ResourceType, amount: int) -> bool:
         """
-        Добавить ресурс.
-
-        Args:
-            resource: Тип ресурса (ResourceType)
-            amount: Количество
-
-        Returns:
-            True если ресурс добавлен, False если тип ресурса неизвестен.
+        Добавить ресурс
         """
         if resource == ResourceType.WOOD:
             self.wood += amount
@@ -48,14 +41,7 @@ class ResourceStorage:
 
     def remove_resource(self, resource: ResourceType, amount: int) -> Tuple[bool, str]:
         """
-        Убрать ресурс.
-
-        Args:
-            resource: Тип ресурса (ResourceType)
-            amount: Количество
-
-        Returns:
-            (успех, сообщение об ошибке или пустая строка)
+        Убрать ресурс
         """
         if resource == ResourceType.WOOD:
             if self.wood < amount:

@@ -1,5 +1,5 @@
-from game.core.enums import CellType
-from game.core.pathfinding.astar import PathFinder
+from game.config.enums import CellType
+from game.core.pathfinding import PathFinder
 
 
 class DummyWorld:

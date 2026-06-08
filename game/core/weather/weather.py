@@ -1,8 +1,8 @@
 import random
 from typing import TYPE_CHECKING
-from game.core.enums import WeatherType
+from game.config.enums import WeatherType
 from game.config.settings import WEATHER_MODIFIERS, WEATHER_SPEED_MODIFIERS, WEATHER_TRANSITIONS
-from game.core.errors import Messages
+from game.config.errors import Messages
 from game.core.weather.markov_engine import MarkovEngine
 
 if TYPE_CHECKING:

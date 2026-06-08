@@ -1,5 +1,5 @@
 from typing import List, Tuple, Optional
-from game.core.fsm.state import State
+from game.core.fsm import State
 
 class BaseMoveState(State):
     """

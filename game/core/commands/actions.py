@@ -2,7 +2,7 @@
 from typing import Optional, Tuple
 
 from game.core.commands.base import Command
-from game.core.enums import CellType
+from game.config.enums import CellType
 from game.core.interfaces import IPushable, IWorld
 from game.entities import Player
 

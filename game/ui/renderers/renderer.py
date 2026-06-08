@@ -5,7 +5,7 @@ from game.ui.renderers.textures import TextureManager
 from game.ui.renderers.world import WorldRenderer
 from game.ui.renderers.entities import PlayerRenderer, HUDRenderer, NPCRenderer
 from game.core.interfaces import IWorld, IPlayer
-from game.core.events import EventManager
+from game.config import EventManager
 from game.ui.renderers.weather import WeatherRenderer
 from game.ui.camera import Camera
 

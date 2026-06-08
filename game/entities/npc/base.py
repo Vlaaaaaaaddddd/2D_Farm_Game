@@ -1,27 +1,14 @@
 """Базовый класс NPC."""
 import math
-from game.core.fsm.fsm import FSM
-from game.core.enums import CellType
+from game.core.fsm import FSM
+from game.config.enums import CellType
 
 class NPC:
     """
-    Базовый класс для всех NPC.
-
-    Отвечает за:
-    - Позицию NPC на карте
-    - Текстуру для отрисовки
-    - Базовое обновление (делегирование FSM)
+    Базовый класс для всех NPC
     """
 
     def __init__(self, x: int, y: int, texture_name: str):
-        """
-        Инициализация NPC.
-
-        Args:
-            x: Начальная позиция X (в клетках)
-            y: Начальная позиция Y (в клетках)
-            texture_name: Ключ текстуры из TEXTURE_FILES
-        """
         self._x = x
         self._y = y
         self.texture_name = texture_name
@@ -68,13 +55,7 @@ class NPC:
 
     def distance_to(self, other) -> float:
         """
-        Вычислить расстояние до другого объекта.
-
-        Args:
-            other: Объект с атрибутами x и y (например, Player)
-
-        Returns:
-            Расстояние
+        Вычислить расстояние до другого объекта
         """
         ox, oy = other.x, other.y
         return math.hypot(self._x - ox, self._y - oy)

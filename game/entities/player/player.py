@@ -2,20 +2,17 @@
 import random
 from typing import Optional, Tuple
 
-from game.core.enums import CellType
+from game.config.enums import CellType
 from game.config.settings import GROWTH_TIME, SEED_DROP_CHANCE
 from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES, ShopItem
-from game.core.errors import Errors, Messages
+from game.config.errors import Errors, Messages
 from game.core.interfaces import IPushable, IWorld
-from game.entities.systems.resource_storage import ResourceStorage
-from game.entities.systems.trading import TradingSystem
+from game.entities.systems import ResourceStorage, TradingSystem
 
 
 class Player:
     """
-    Игрок с системами управления ресурсами.
-
-    Использует композицию: делегирует задачи специализированным системам.
+    Основной класс игрока
     """
 
     def __init__(self, x: int, y: int):
@@ -69,7 +66,7 @@ class Player:
         world: IWorld,
         npcs_map: dict,
     ) -> bool:
-        """Перемещение игрока. Возвращает True если успешно"""
+        """Перемещение игрока"""
         new_x = self._x + dx
         new_y = self._y + dy
 
@@ -90,7 +87,7 @@ class Player:
         return True
 
     def chop_tree(self, world: IWorld) -> Tuple[bool, str]:
-        """Срубить дерево. Возвращает (успех, сообщение)"""
+        """Срубить дерево"""
         cell = world.get_cell(self._x, self._y)
         if cell != CellType.TREE:
             return False, Errors.NO_TREES
@@ -104,7 +101,7 @@ class Player:
         return True, Messages.TREE_CHOPPED
 
     def harvest_crop(self, world: IWorld) -> Tuple[bool, str]:
-        """Собрать урожай. Возвращает (успех, сообщение)."""
+        """Собрать урожай"""
         cell = world.get_cell(self._x, self._y)
         if cell in (CellType.STAGE_1, CellType.STAGE_2, CellType.STAGE_3):
             return False, Errors.NOT_MATURE
@@ -159,7 +156,7 @@ class Player:
 
 
     def plant_seed(self, world: IWorld) -> Tuple[bool, str]:
-        """Посадить семя. Возвращает (успех, сообщение)."""
+        """Посадить семя"""
         cell = world.get_cell(self._x, self._y)
         if cell != CellType.FARM_PLOT:
             return False, Errors.CANT_PLANT_HERE

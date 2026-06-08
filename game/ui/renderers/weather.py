@@ -2,8 +2,7 @@ import random
 import pygame
 import math
 
-from game.core.enums import WeatherType
-from game.core.constants import COLORS, MAX_PREGEN_DEPTH, MAX_PREGEN_ROOTS
+from game.config import COLORS, MAX_PREGEN_DEPTH, MAX_PREGEN_ROOTS, WeatherType
 
 class WeatherRenderer:
     """

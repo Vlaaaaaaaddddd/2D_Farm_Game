@@ -1,7 +1,7 @@
 import random
-from game.core.fsm.state import State
+from game.core.fsm import State
 from game.config.settings import MERCHANT_SLEEP_MIN, MERCHANT_SLEEP_MAX
-from game.core.enums import WeatherType
+from game.config.enums import WeatherType
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

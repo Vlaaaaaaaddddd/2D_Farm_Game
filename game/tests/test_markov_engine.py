@@ -1,4 +1,4 @@
-from game.core.weather.markov_engine import MarkovEngine
+from game.core.weather import MarkovEngine
 
 
 def test_get_next_state_uses_transition_population_and_weights(monkeypatch):

@@ -1,13 +1,13 @@
 """Основной класс игры."""
 import pygame
 
-from game.core import (
+from game.config import (
     GameState, FPS, CELL, SCREEN_WIDTH_CELLS, SCREEN_HEIGHT_CELLS,
     FOREST_SPREAD_INTERVAL, FOREST_SPREAD_CHANCE, RANDOM_TREE_CHANCE,
     SOUND_DIR, BGMUSIC_FILE, BGMUSIC_VOLUME,
-    EventManager, WeatherSystem
+    EventManager, PLAYER_SPAWN, MERCHANT_SPAWN, BIRD_SPAWN, WEATHER_CHANGE_INTERVAL,
 )
-from game.config import PLAYER_SPAWN, MERCHANT_SPAWN, BIRD_SPAWN, WEATHER_CHANGE_INTERVAL
+from game.core import WeatherSystem
 from game.world import World
 from game.entities import Player
 from game.ui import Renderer, MerchantMenu, BuildMenu

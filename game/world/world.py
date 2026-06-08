@@ -1,8 +1,8 @@
 """Игровой мир с генерацией и обновлением объектов."""
 import random
 from typing import Optional
-from game.core.enums import CellType
-from game.core import PerlinNoise
+from game.config.enums import CellType
+from game.core.perlin_noise import PerlinNoise
 from game.entities.buildings.scarecrow import Scarecrow
 from game.config.settings import (
     WORLD_WIDTH_CELLS, WORLD_HEIGHT_CELLS,
@@ -15,7 +15,7 @@ from game.config.settings import (
 
 
 class World:
-    """Игровой мир с клетками и растениями."""
+    """Игровой мир с клетками и растениями"""
     
 
     def __init__(self):
@@ -90,7 +90,7 @@ class World:
         self._clear_all_spawn_zones()
 
     def _clear_area(self, center_x: int, center_y: int, radius: int) -> None:
-        """Очищает зону вокруг указанных координат, превращая препятствия в EMPTY."""
+        """Очищает зону вокруг указанных координат"""
         for dy in range(-radius, radius + 1):
             for dx in range(-radius, radius + 1):
                 nx, ny = center_x + dx, center_y + dy
@@ -100,7 +100,7 @@ class World:
 
 
     def _clear_all_spawn_zones(self) -> None:
-        """Очищает зоны вокруг всех ключевых точек спавна."""
+        """Очищает зоны вокруг точек спавна"""
         # Собираем все точки, которые нужно очистить
         spawn_points = [
             self._player_spawn,

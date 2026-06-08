@@ -4,7 +4,7 @@ from game.config.settings import (
     SCREEN_WIDTH_CELLS, SCREEN_HEIGHT_CELLS, 
     WORLD_WIDTH_CELLS, WORLD_HEIGHT_CELLS
 )
-from game.core import CAMERA_DEADZONE_X, CAMERA_DEADZONE_Y
+from game.config import CAMERA_DEADZONE_X, CAMERA_DEADZONE_Y
 
 class Camera:
     def __init__(self):

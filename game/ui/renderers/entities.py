@@ -1,15 +1,15 @@
 from typing import Tuple
 import pygame
 
-from game.config import CELL, SCREEN_HEIGHT_CELLS
-from game.core import (
+from game.config import (
+    CELL, SCREEN_HEIGHT_CELLS,
     COLORS,
     HUD_PADDING, HUD_BG_COLOR,
     EVENT_PADDING, EVENT_LINE_HEIGHT, EVENT_MARGIN,
+    EventManager,
 )
 from game.ui.renderers.textures import TextureManager
 from game.core.interfaces import IPlayer
-from game.core.events import EventManager
 
 
 class PlayerRenderer:

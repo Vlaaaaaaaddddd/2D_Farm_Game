@@ -2,8 +2,8 @@
 from typing import Tuple, TYPE_CHECKING
 
 from game.entities.npc.base import NPC
-from game.core.fsm.fsm import FSM
-from game.core.errors import Errors
+from game.core.fsm import FSM
+from game.config.errors import Errors
 from game.entities.npc.states import SleepState, WalkState, IdleState
 from game.core.pathfinding import PathFinder
 from game.config.settings import PLAYER_NEARBY_DISTANCE
@@ -40,7 +40,7 @@ class Merchant(NPC):
 
     def is_player_nearby(self, player: "Player", distance: int = 1) -> bool:
         """
-        Проверить, что игрок рядом.
+        Проверить, что игрок рядом
         """
         return self.distance_to(player) <= distance
     

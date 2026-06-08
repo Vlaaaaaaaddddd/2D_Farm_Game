@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import MagicMock
-from game.core.events import EventManager
+from game.config import EventManager
 from game.world import World
 
 @pytest.fixture

@@ -1,7 +1,7 @@
 """Состояние WALK — торговец гуляет."""
 import random
 from game.entities.npc.states.base_move_state import BaseMoveState
-from game.core.enums import CellType, WeatherType
+from game.config.enums import CellType, WeatherType
 from game.config.settings import MERCHANT_MOVE_INTERVAL, WORLD_WIDTH_CELLS, WORLD_HEIGHT_CELLS
 from typing import TYPE_CHECKING, List, Tuple
 

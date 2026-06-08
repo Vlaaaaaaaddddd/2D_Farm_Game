@@ -2,34 +2,15 @@
 import heapq
 from typing import List, Tuple, Optional, Dict
 
-from game.core.enums import CellType
+from game.config.enums import CellType
 
 
 class PathFinder:
     """
-    Поиск пути алгоритмом A* (A-star).
-
-    Находит кратчайший путь между двумя точками,
-    обходя препятствия (камни)
-
-    Как работает A*:
-    1. Берёт начальную точку
-    2. Проверяет соседей (вверх, вниз, влево, вправо)
-    3. Для каждого соседа считает:
-       - g_score: расстояние от старта до этого соседа
-       - h_score: эвристика (расстояние до цели по прямой)
-       - f_score = g_score + h_score (общая оценка)
-    4. Выбирает соседа с наименьшим f_score
-    5. Повторяет, пока не дойдёт до цели
+    Поиск пути алгоритмом A* 
     """
 
     def __init__(self, world):
-        """
-        Инициализация.
-
-        Args:
-            world: Объект мира (World) — нужен для проверки клеток
-        """
         self.world = world
 
     def find_path(
@@ -37,16 +18,7 @@ class PathFinder:
         start: Tuple[int, int],
         end: Tuple[int, int]
     ) -> Optional[List[Tuple[int, int]]]:
-        """
-        Найти кратчайший путь от start до end.
 
-        Args:
-            start: Начальная точка (x, y)
-            end: Конечная точка (x, y)
-
-        Returns:
-            Список точек пути [(x1,y1), (x2,y2), ...] или None если путь не найден
-        """
         start_cell = self.world.get_cell(*start)
         end_cell = self.world.get_cell(*end)
         
@@ -93,13 +65,6 @@ class PathFinder:
         """
         A* - оценка расстояния между точками
 
-        Используем Manhattan distance 
-        Args:
-            a: Точка A (x, y)
-            b: Точка B (x, y)
-
-        Returns:
-            Расстояние (целое число)
         """
         # Формула: |x1-x2| + |y1-y2|
         return abs(a[0] - b[0]) + abs(a[1] - b[1])
@@ -110,14 +75,7 @@ class PathFinder:
         current: Tuple[int, int]
     ) -> List[Tuple[int, int]]:
         """
-        Восстановить путь из словаря came_from.
-
-        Args:
-            came_from: Кто привёл к каждой точке
-            current: Конечная точка
-
-        Returns:
-            Список точек от старта до конца
+        Восстановить путь из словаря
         """
         path = [current]
         

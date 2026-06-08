@@ -1,7 +1,7 @@
 """Интерфейсы (Protocol) для основных компонентов игры."""
 from typing import Iterator, Optional, Protocol, Tuple
 
-from game.core.enums import CellType, GameState
+from game.config.enums import CellType, GameState
 
 
 class IGridOccupant(Protocol):

@@ -1,9 +1,10 @@
-"""Состояния торговца (FSM states)."""
-from game.entities.npc.states.walk import WalkState
-from game.entities.npc.states.sleep import SleepState
+"""Состояния FSM торговца."""
 from game.entities.npc.states.idle import IdleState
+from game.entities.npc.states.sleep import SleepState
+from game.entities.npc.states.walk import WalkState
 
 __all__ = [
-    "WalkState",
+    "IdleState",
     "SleepState",
+    "WalkState",
 ]

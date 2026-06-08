@@ -1,14 +1,14 @@
 from typing import Optional, Tuple
 import pygame
 
-from game.core import (
+from game.config import (
     COLORS,
     MENU_ITEM_X_OFFSET, MENU_ITEM_Y_OFFSET, SHOP_ITEM_Y_START,
+    CellType,
 )
 from game.ui.menus.base import BaseMenu
 from game.config.recipes import BUILD_RECIPES
 from game.entities import Player
-from game.core.enums import CellType
 
 class BuildMenu(BaseMenu):
     def __init__(self, screen: pygame.Surface):

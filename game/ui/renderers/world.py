@@ -1,8 +1,6 @@
 import pygame
 
-from game.core.enums import CellType
-from game.core.constants import COLORS
-from game.config import CELL
+from game.config import CELL, COLORS, CellType
 from game.core.interfaces import IWorld
 from game.ui.renderers.textures import TextureManager
 from game.ui.camera import Camera

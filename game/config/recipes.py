@@ -1,7 +1,7 @@
 """Рецепты крафта и товары магазина."""
 from dataclasses import dataclass
 from typing import Optional
-from game.core.enums import CellType, ResourceType
+from game.config.enums import CellType, ResourceType
 
 @dataclass
 class ShopItem:

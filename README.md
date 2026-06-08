@@ -76,13 +76,10 @@ SberMA_game/
 │   ├── main_game.py        # Класс Game: цикл, сборка зависимостей
 │   │
 │   ├── core/
-│   │   ├── enums.py        # CellType, GameState, WeatherType, ResourceType
-│   │   ├── events.py       # EventManager — всплывающие сообщения
-│   │   ├── errors.py       # Тексты ошибок и успеха
-│   │   ├── constants.py    # UI, цвета, пути к ассетам
-│   │   ├── input_handler.py
+│   │   ├── input_handler/  # Обработка клавиатурного ввода
 │   │   ├── fsm/            # Конечный автомат для NPC
 │   │   ├── pathfinding/    # A* по сетке
+│   │   ├── perlin_noise/   # Генерация шума Перлина
 │   │   ├── commands/       # Command + Registry для ввода в поле
 │   │   ├── interfaces/     # Protocol-интерфейсы (IWorld, IProtector, …)
 │   │   └── weather/        # WeatherSystem
@@ -102,7 +99,10 @@ SberMA_game/
 │   │
 │   ├── config/
 │   │   ├── settings.py     # Сетка, FPS, баланс, погода, спавны
-│   │   ├── config.py       # CELL, WIDTH, HEIGHT
+│   │   ├── enums.py        # CellType, GameState, WeatherType, ResourceType
+│   │   ├── events.py       # EventManager — всплывающие сообщения
+│   │   ├── errors.py       # Тексты ошибок и успеха
+│   │   ├── constants.py    # UI, цвета, пути к ассетам
 │   │   ├── keybinds.py
 │   │   └── recipes.py      # Магазин, строительство, посадка
 │   │
@@ -112,7 +112,12 @@ SberMA_game/
 │   │
 │   └── tests/
 │       ├── conftest.py
-│       └── test_merchant.py
+│       ├── test_merchant.py
+│       ├── test_pathfinder.py
+│       ├── test_perlin_noise.py
+│       ├── test_world_generation.py
+│       ├── test_markov_engine.py
+│       └── test_trading_system.py
 ```
 
 ## Архитектура

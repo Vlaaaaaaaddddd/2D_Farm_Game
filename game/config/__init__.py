@@ -1,45 +1,121 @@
-"""Конфигурация: настройки, рецепты, привязки клавиш."""
+"""Конфигурация: настройки, рецепты, привязки клавиш, перечисления и константы."""
 from game.config.settings import *
 from game.config.recipes import *
 from game.config.keybinds import *
+from game.config.enums import CellType, GameState, PlantStage, ResourceType, WeatherType
+from game.config.errors import Errors, Messages
+from game.config.events import GameEvent, EventManager
+from game.config.constants import (
+    MENU_BORDER_WIDTH,
+    MENU_TITLE_Y_OFFSET,
+    MENU_HINT_Y_OFFSET,
+    MENU_HINT_X_OFFSET,
+    MENU_ITEM_X_OFFSET,
+    MENU_ITEM_Y_OFFSET,
+    MENU_ITEM_Y_START,
+    TAB_LINE_Y_OFFSET,
+    HUD_PADDING,
+    HUD_BG_COLOR,
+    EVENT_PADDING,
+    EVENT_LINE_HEIGHT,
+    EVENT_MARGIN,
+    CAMERA_DEADZONE_X,
+    CAMERA_DEADZONE_Y,
+    SHOP_BALANCE_Y_OFFSET,
+    SHOP_ITEM_Y_START,
+    COLORS,
+    ASSETS_DIR,
+    SOUND_DIR,
+    BGMUSIC_FILE,
+    BGMUSIC_VOLUME,
+    TEXTURE_FILES,
+    MAX_PREGEN_DEPTH,
+    MAX_PREGEN_ROOTS,
+)
 
 __all__ = [
-    # Settings
-    "SCREEN_WIDTH_CELLS"
-    "SCREEN_HEIGHT_CELLS"
-    "WORLD_WIDTH_CELLS" 
-    "WORLD_HEIGHT_CELLS"
+    # settings
+    "SCREEN_WIDTH_CELLS",
+    "SCREEN_HEIGHT_CELLS",
+    "WORLD_WIDTH_CELLS",
+    "WORLD_HEIGHT_CELLS",
     "CELL",
     "FPS",
+    "NOISE_SCALE",
+    "NOISE_OCTAVES",
+    "NOISE_PERSISTENCE",
+    "NOISE_LACUNARITY",
+    "THRESHOLD_STONE",
+    "THRESHOLD_TREE",
+    "RANDOM_TREE_CHANCE",
     "GROWTH_TIME",
     "STAGE_2_AGE",
     "STAGE_3_AGE",
+    "PLAYER_SPAWN",
+    "MERCHANT_SPAWN",
+    "BIRD_SPAWN",
     "MERCHANT_SLEEP_MIN",
     "MERCHANT_SLEEP_MAX",
     "MERCHANT_MOVE_INTERVAL",
-    "TREE_SPAWN_CHANCE",
-    "STONE_SPAWN_CHANCE",
-    "RANDOM_TREE_CHANCE",
+    "BIRD_MOVE_INTERVAL",
+    "BIRD_PROTECTION_RADIUS",
     "FOREST_SPREAD_CHANCE",
     "FOREST_SPREAD_INTERVAL",
     "FOREST_SPREAD_RANGE",
     "SEED_DROP_CHANCE",
-    "PLAYER_SPAWN",
-    "MERCHANT_SPAWN",
-    "BIRD_SPAWN",
+    "SPAWN_SAFE_RADIUS",
+    "PLAYER_NEARBY_DISTANCE",
     "WEATHER_CHANGE_INTERVAL",
-    # Recipes
-    "CraftRecipe",
+    "WEATHER_MODIFIERS",
+    "WEATHER_SPEED_MODIFIERS",
+    "WEATHER_TRANSITIONS",
+    # recipes
     "ShopItem",
     "BuildRecipe",
     "PlantRecipe",
     "SHOP_ITEMS",
     "BUILD_RECIPES",
     "PLANT_RECIPES",
-    # Keybinds
+    # keybinds
     "GAME_KEYBINDS",
     "TOGGLE_STATE_KEY",
-    # Config
-    "WIDTH", 
-    "HEIGHT",
+    "BUILD_MENU_KEY",
+    # enums
+    "CellType",
+    "GameState",
+    "PlantStage",
+    "ResourceType",
+    "WeatherType",
+    # errors / messages
+    "Errors",
+    "Messages",
+    # events
+    "GameEvent",
+    "EventManager",
+    # UI / assets
+    "MENU_BORDER_WIDTH",
+    "MENU_TITLE_Y_OFFSET",
+    "MENU_HINT_Y_OFFSET",
+    "MENU_HINT_X_OFFSET",
+    "MENU_ITEM_X_OFFSET",
+    "MENU_ITEM_Y_OFFSET",
+    "MENU_ITEM_Y_START",
+    "TAB_LINE_Y_OFFSET",
+    "HUD_PADDING",
+    "HUD_BG_COLOR",
+    "EVENT_PADDING",
+    "EVENT_LINE_HEIGHT",
+    "EVENT_MARGIN",
+    "CAMERA_DEADZONE_X",
+    "CAMERA_DEADZONE_Y",
+    "SHOP_BALANCE_Y_OFFSET",
+    "SHOP_ITEM_Y_START",
+    "COLORS",
+    "ASSETS_DIR",
+    "SOUND_DIR",
+    "BGMUSIC_FILE",
+    "BGMUSIC_VOLUME",
+    "TEXTURE_FILES",
+    "MAX_PREGEN_DEPTH",
+    "MAX_PREGEN_ROOTS",
 ]

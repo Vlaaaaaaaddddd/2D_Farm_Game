@@ -1,8 +1,8 @@
 """Система торговли (магазин)"""
 from typing import Tuple, TYPE_CHECKING
 
-from game.core.enums import ResourceType
-from game.core.errors import Errors, Messages
+from game.config.enums import ResourceType
+from game.config.errors import Errors, Messages
 from game.entities.systems.resource_storage import ResourceStorage
 from game.config.recipes import ShopItem
 

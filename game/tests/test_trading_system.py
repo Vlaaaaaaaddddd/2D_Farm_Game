@@ -1,8 +1,5 @@
-from game.config.recipes import ShopItem
-from game.core.enums import ResourceType
-from game.core.errors import Errors
-from game.entities.systems.resource_storage import ResourceStorage
-from game.entities.systems.trading import TradingSystem
+from game.config import Errors, ResourceType, ShopItem
+from game.entities.systems import ResourceStorage, TradingSystem
 
 
 def test_buy_resource_item_updates_balance_and_inventory():

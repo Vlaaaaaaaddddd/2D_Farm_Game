@@ -1,8 +1,7 @@
 from typing import Optional
 import pygame
 
-from game.config import CELL
-from game.core.constants import ASSETS_DIR, TEXTURE_FILES
+from game.config import ASSETS_DIR, CELL, TEXTURE_FILES
 
 
 class TextureManager:
@@ -11,7 +10,7 @@ class TextureManager:
         self._load()
 
     def _load(self) -> None:
-        """Загрузить все текстуры."""
+        """Загрузить все текстуры"""
         for name, filename in TEXTURE_FILES.items():
             try:
                 path = f"{ASSETS_DIR}/{filename}"
