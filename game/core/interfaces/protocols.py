@@ -19,7 +19,7 @@ class IGridOccupant(Protocol):
 
 class IPushable(IGridOccupant, Protocol):
     """Сущность, с которой игрок имеет коллизию и может её толкнуть"""
-    def push(self, dx: int, dy: int, world: "IWorld") -> bool: ...
+    def push(self, dx: int, dy: int, world: "IWorld", npcs_map: dict) -> bool: ...
 
 class IProtector(IGridOccupant, Protocol):
     """Сущность, защищающая территорию (например, пугало)."""

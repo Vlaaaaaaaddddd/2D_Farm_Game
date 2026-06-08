@@ -2,7 +2,6 @@
 from typing import Tuple, TYPE_CHECKING
 
 from game.entities.npc.base import NPC
-from game.core.fsm import FSM
 from game.config.errors import Errors
 from game.entities.npc.states import SleepState, WalkState, IdleState
 from game.core.pathfinding import PathFinder

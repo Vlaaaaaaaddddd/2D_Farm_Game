@@ -18,8 +18,6 @@ class SleepState(State):
         self.sleep_timer = 0
 
     def enter(self) -> None:
-        sx, sy = self.merchant.sleep_point
-        # self.merchant.set_cell(sx, sy)
         self.merchant.texture_name = "merchant_sleep"
 
         self.sleep_timer = random.randint(MERCHANT_SLEEP_MIN, MERCHANT_SLEEP_MAX)

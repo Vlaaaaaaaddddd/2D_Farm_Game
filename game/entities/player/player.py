@@ -79,7 +79,7 @@ class Player:
 
         blocking_npc = npcs_map.get((new_x, new_y))
         if blocking_npc:
-            if not blocking_npc.push(dx, dy, world):
+            if not blocking_npc.push(dx, dy, world, npcs_map):
                 return False
 
         self._x = new_x
