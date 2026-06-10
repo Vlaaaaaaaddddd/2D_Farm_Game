@@ -22,8 +22,7 @@ class WeatherRenderer:
             self._crack_segments.clear()
             self._draw_rain(width, height)
         elif weather.current_state == WeatherType.DROUGHT:
-            duration = getattr(weather, '_current_duration', 1)
-            self._draw_drought(width, height, duration)
+            self._draw_drought(width, height, weather.duration)
         else:
             self._last_weather_state = weather.current_state
             self._crack_segments.clear()

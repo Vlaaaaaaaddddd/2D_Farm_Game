@@ -8,6 +8,7 @@ from game.config import (
     EVENT_PADDING, EVENT_LINE_HEIGHT, EVENT_MARGIN,
     EventManager,
 )
+from game.ui.camera import Camera
 from game.ui.renderers.textures import TextureManager
 from game.core.interfaces import IPlayer
 
@@ -21,12 +22,10 @@ class PlayerRenderer:
         self.screen: pygame.Surface = screen
         self.textures: TextureManager = texture_manager
 
-    def draw(self, player: IPlayer, camera) -> None:
-        rect: pygame.Rect = pygame.Rect(player.x * CELL, player.y * CELL, CELL, CELL)
+    def draw(self, player: IPlayer, camera: Camera) -> None:
         character = self.textures.get('character')
         if character:
-            rect = camera.apply(player.x, player.y)
-            self.screen.blit(character, rect)
+            self.screen.blit(character, camera.apply(player.x, player.y))
 
 class NPCRenderer:
     """
@@ -37,12 +36,10 @@ class NPCRenderer:
         self.screen: pygame.Surface = screen
         self.textures: TextureManager = texture_manager
 
-    def draw(self, npc, camera) -> None:
-        rect: pygame.Rect = pygame.Rect(npc.x * CELL, npc.y * CELL, CELL, CELL)
+    def draw(self, npc, camera: Camera) -> None:
         texture = self.textures.get(npc.texture_name)
         if texture:
-            rect = camera.apply(npc.x, npc.y)
-            self.screen.blit(texture, rect)
+            self.screen.blit(texture, camera.apply(npc.x, npc.y))
 
 class HUDRenderer:
     """

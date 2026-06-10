@@ -32,6 +32,10 @@ class WeatherSystem:
     def current_weather(self) -> WeatherType:
         return self.current_state
 
+    @property
+    def duration(self) -> int:
+        return self._current_duration
+
     def update(self) -> None:
         new_state = self.engine.get_next_state(self._history)
 
