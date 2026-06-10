@@ -1,11 +1,13 @@
 from typing import TYPE_CHECKING
+
 from game.entities.npc.base import NPC
 from game.core.pathfinding import PathFinder
-from game.entities.npc.states.bird_states import WalkState, AttackState, IdleState
+from game.entities.npc.states import BirdAttackState, BirdWalkState, IdleState
 
 if TYPE_CHECKING:
     from game.world.world import World
     from game.entities.player import Player
+
 
 class PestBird(NPC):
     def __init__(self, x: int, y: int, world: "World", weather_system: "WeatherSystem"):
@@ -13,12 +15,10 @@ class PestBird(NPC):
         self.world = world
         self.weather_system = weather_system
         self.pathfinder = PathFinder(world)
-        
-        self.add_states({
-            "walk": WalkState(self),
-            "attack": AttackState(self),
-            "idle": IdleState(self)
 
+        self.add_states({
+            "walk": BirdWalkState(self),
+            "attack": BirdAttackState(self),
+            "idle": IdleState(self),
         })
         self.fsm.set_state("walk")
-

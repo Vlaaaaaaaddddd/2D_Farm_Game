@@ -1,7 +1,7 @@
 import random
 import math
 from game.entities.npc.states.base_move_state import BaseMoveState
-from game.entities.npc.states import IdleState
+from game.entities.npc.states.idle import IdleState
 from game.config.enums import CellType
 from game.config.settings import WORLD_WIDTH_CELLS, WORLD_HEIGHT_CELLS, BIRD_MOVE_INTERVAL, BIRD_PROTECTION_RADIUS
 from typing import TYPE_CHECKING, List, Tuple, Optional
@@ -9,10 +9,8 @@ from typing import TYPE_CHECKING, List, Tuple, Optional
 if TYPE_CHECKING:
     from game.entities.npc.pest_bird import PestBird
 
-class WalkState(BaseMoveState):
-    """
-    Состояние: птица ищет случайную точку и параллельно высматривает грядки
-    """
+class BirdWalkState(BaseMoveState):
+    """Птица ищет случайную точку и параллельно высматривает грядки"""
 
     def __init__(self, bird: "PestBird"):
         super().__init__(bird, BIRD_MOVE_INTERVAL)
@@ -63,7 +61,7 @@ class WalkState(BaseMoveState):
         self.reset_movement()
 
 
-class AttackState(BaseMoveState):
+class BirdAttackState(BaseMoveState):
     """Птица атакует грядку, когда игрок отошел"""
     def __init__(self, bird: "PestBird"):
         super().__init__(bird, BIRD_MOVE_INTERVAL)

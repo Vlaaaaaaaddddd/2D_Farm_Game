@@ -9,18 +9,11 @@ if TYPE_CHECKING:
     from game.entities.npc.merchant import Merchant
 
 
-class WalkState(BaseMoveState):
-    """
-    Состояние: Торговец идёт по случайному маршруту
-    """
+class MerchantWalkState(BaseMoveState):
+    """Торговец идёт по случайному маршруту"""
 
     def __init__(self, merchant: "Merchant"):
-        """
-        Инициализация.
 
-        Args:
-            merchant: Ссылка на торговца
-        """
         super().__init__(merchant, MERCHANT_MOVE_INTERVAL)
         self.route: List[Tuple[int, int]] = [] # Список точек маршрута
         self.waypoint_index: int = 0 # Какой элемент route сейчас цель
@@ -29,7 +22,6 @@ class WalkState(BaseMoveState):
         super().reset_movement() # Очищаем путь при входе
         self.waypoint_index = 0
         self.route = []
-        self.npc.texture_name = "merchant"
 
         num_points = random.randint(3, 5)
         while len(self.route) < num_points:

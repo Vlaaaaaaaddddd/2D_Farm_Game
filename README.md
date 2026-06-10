@@ -73,7 +73,9 @@ SberMA_game/
 │
 ├── game/
 │   ├── __init__.py         # Реэкспорт Game
-│   ├── main_game.py        # Класс Game: цикл, сборка зависимостей
+│   ├── main_game.py        # Класс Game: pygame, окно, ввод, отрисовка
+│   ├── bootstrap.py        # Сборка GameSession (composition root)
+│   ├── game_loop.py        # Тик симуляции (мир, погода, NPC)
 │   │
 │   ├── core/
 │   │   ├── input_handler/  # Обработка клавиатурного ввода
@@ -88,14 +90,15 @@ SberMA_game/
 │   │   ├── player/
 │   │   ├── systems/        # ResourceStorage, TradingSystem
 │   │   ├── buildings/      # Scarecrow
-│   │   └── npc/            # Merchant, PestBird + states/
+│   │   └── npc/            # NPC, Merchant, PestBird + states/
 │   │
 │   ├── world/
 │   │   └── world.py        # Сетка, рост, лес, защита грядок
 │   │
 │   ├── ui/
 │   │   ├── renderers/      # Renderer, world, entities, weather
-│   │   └── menus/          # MerchantMenu, BuildMenu
+│   │   ├── menus/          # MerchantMenu, BuildMenu
+│   │   └── camera.py       # Камера и deadzone
 │   │
 │   ├── config/
 │   │   ├── settings.py     # Сетка, FPS, баланс, погода, спавны
@@ -112,21 +115,26 @@ SberMA_game/
 │   │
 │   └── tests/
 │       ├── conftest.py
+│       ├── test_game_loop.py
+│       ├── test_markov_engine.py
 │       ├── test_merchant.py
+│       ├── test_npc_push.py
 │       ├── test_pathfinder.py
 │       ├── test_perlin_noise.py
+│       ├── test_trading_system.py
 │       ├── test_world_generation.py
-│       ├── test_markov_engine.py
-│       └── test_trading_system.py
+│       └── test_world_plants.py
 ```
 
 ## Архитектура
 
 | Компонент | Описание |
 |-----------|----------|
-| **Game** | Игровой цикл, pygame, состояния GAME / SHOP / BUILD_MENU, composition root |
-| **World** | Сетка клеток, рост растений, распространение леса, реестр `active_crops`, защита грядок |
-| **Player** | Позиция, действия; композиция: `ResourceStorage`, `TradingSystem`; игрок в `threats` — зона отпугивания птицы |
+| **Game** | Обёртка pygame: окно, clock, события, вызов `GameLoop` и `Renderer` |
+| **bootstrap** | Composition root: сборка `GameSession` (мир, игрок, UI, NPC, ввод) |
+| **GameLoop** | Симуляция по тикам; пауза в SHOP / BUILD_MENU |
+| **World** | Сетка клеток, рост растений, распространение леса, реестр `active_crops`, `protectors` |
+| **Player** | Позиция, действия; композиция: `ResourceStorage`, `TradingSystem`; игрок — защитник грядок |
 | **Merchant** | NPC с FSM (sleep / walk / idle), A*, открытие магазина по TAB |
 | **PestBird** | NPC-вредитель, FSM (walk / attack / idle), атакует незащищённые грядки |
 | **Scarecrow** | Защитник грядок с радиусом (создаётся при установке пугала) |
@@ -149,7 +157,7 @@ pip install pytest
 pytest
 ```
 
-Сейчас покрыт базовый сценарий торговца (`game/tests/test_merchant.py`).
+34 теста: pathfinder, погода (Markov), торговля, торговец, мир, game loop, толкание NPC и др. (`game/tests/`).
 
 ## Технологии
 
@@ -164,4 +172,5 @@ pytest
 - **FSM** — поведение NPC (торговец и птица)
 - **Facade** — `Renderer`
 - **Protocol** — абстракции в `core/interfaces/`
-- **Dependency Injection** — зависимости передаются через конструкторы (`Game` как composition root)
+- **Dependency Injection** — зависимости собираются в `bootstrap.build_game_session()`
+- **Model / View** — логика в `world` / `entities` / `core`, отрисовка в `ui/`

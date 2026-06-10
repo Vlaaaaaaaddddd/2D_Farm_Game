@@ -3,7 +3,7 @@ from typing import Tuple, TYPE_CHECKING
 
 from game.entities.npc.base import NPC
 from game.config.errors import Errors
-from game.entities.npc.states import SleepState, WalkState, IdleState
+from game.entities.npc.states import IdleState, MerchantWalkState, SleepState
 from game.core.pathfinding import PathFinder
 from game.config.settings import PLAYER_NEARBY_DISTANCE
 
@@ -26,7 +26,7 @@ class Merchant(NPC):
         self.pathfinder = PathFinder(world)
         self.add_states({
             "sleep": SleepState(self),
-            "walk": WalkState(self), 
+            "walk": MerchantWalkState(self), 
             "idle": IdleState(self)
         })
         self.fsm.set_state("sleep")

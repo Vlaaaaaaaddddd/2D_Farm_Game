@@ -1,5 +1,5 @@
 import pytest
-from game.entities.npc.merchant import Merchant
+from game.entities.npc import Merchant
 from unittest.mock import MagicMock
 
 def test_merchant_initial_state(mock_world):

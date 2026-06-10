@@ -1,7 +1,7 @@
 from unittest.mock import MagicMock
 
 from game.config.enums import CellType
-from game.entities.npc.base import NPC
+from game.entities.npc import NPC
 
 
 def _world(cells: dict[tuple[int, int], CellType], cols: int = 5, rows: int = 5):

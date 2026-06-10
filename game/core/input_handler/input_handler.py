@@ -5,6 +5,7 @@ import pygame
 from game.config.enums import GameState
 from game.config.keybinds import GAME_KEYBINDS, TOGGLE_STATE_KEY
 from game.entities import Player
+from game.entities.npc import Merchant
 from game.core.interfaces import IWorld, IEventManager, IStateHandler
 from game.ui import MerchantMenu, BuildMenu
 from game.core.commands import (
@@ -30,7 +31,7 @@ class InputHandler:
         build_menu: BuildMenu,
         on_state_change: IStateHandler,
         event_manager: IEventManager,
-        npcs: list = None,
+        npcs: list | None = None,
     ):
         self.player = player
         self.world = world
@@ -39,7 +40,7 @@ class InputHandler:
         self.on_state_change = on_state_change
         self.event_manager = event_manager
         self.npcs = npcs or []
-        self.merchant = next((n for n in self.npcs if hasattr(n, 'try_open_shop')), None)
+        self.merchant = next((n for n in self.npcs if isinstance(n, Merchant)), None)
 
         # Реестр команд
         self.registry = CommandRegistry()

@@ -14,8 +14,7 @@ from game.config import (
 from game.core import WeatherSystem
 from game.core.input_handler import InputHandler
 from game.entities import Player
-from game.entities.npc.merchant import Merchant
-from game.entities.npc.pest_bird import PestBird
+from game.entities.npc import Merchant, PestBird
 from game.ui import BuildMenu, MerchantMenu, Renderer
 from game.world import World
 
