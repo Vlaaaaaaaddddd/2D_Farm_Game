@@ -1,5 +1,3 @@
-"""Визуальные константы, цвета и пути к ассетам."""
-
 # Меню
 MENU_BORDER_WIDTH = 3
 MENU_TITLE_Y_OFFSET = 40
@@ -47,14 +45,17 @@ COLORS = {
 # Константы 
 MAX_PREGEN_DEPTH = 12
 MAX_PREGEN_ROOTS = 25
+# L-система трещин засухи
+CRACK_LSYSTEM_AXIOM = "F"
+CRACK_LSYSTEM_EXPAND_ITERATIONS = 6
 
-# === АССЕТЫ ===
+# АССЕТЫ
 ASSETS_DIR = "game/assets/images"
 SOUND_DIR = "game/assets/sounds"
 BGMUSIC_FILE = "background.mp3"
 BGMUSIC_VOLUME = 0.5
 
-# === ТЕКСТУРЫ ===
+# ТЕКСТУРЫ
 TEXTURE_FILES = {
     'character': 'character_front.png',
     'grass': 'grass.png',
@@ -65,7 +66,6 @@ TEXTURE_FILES = {
     'stage2': 'stage2.png',
     'stage3': 'stage3.png',
     'mature': 'mature.png',
-    'character': 'character_front.png',
     'merchant': 'merchant.png',
     'merchant_sleep': 'merchant_sleep.png',
     'bird': 'bird.png',

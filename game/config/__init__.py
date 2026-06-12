@@ -31,6 +31,8 @@ from game.config.constants import (
     TEXTURE_FILES,
     MAX_PREGEN_DEPTH,
     MAX_PREGEN_ROOTS,
+    CRACK_LSYSTEM_AXIOM,
+    CRACK_LSYSTEM_EXPAND_ITERATIONS,
 )
 
 __all__ = [
@@ -118,4 +120,6 @@ __all__ = [
     "TEXTURE_FILES",
     "MAX_PREGEN_DEPTH",
     "MAX_PREGEN_ROOTS",
+    "CRACK_LSYSTEM_AXIOM",
+    "CRACK_LSYSTEM_EXPAND_ITERATIONS",
 ]

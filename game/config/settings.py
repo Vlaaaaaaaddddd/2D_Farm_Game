@@ -57,7 +57,7 @@ PLAYER_NEARBY_DISTANCE = 1
 
 # Погода 
 from game.config.enums import WeatherType
-WEATHER_CHANGE_INTERVAL = 500 #Как часто меняется 
+WEATHER_CHANGE_INTERVAL = 100 #Как часто меняется 
 WEATHER_MODIFIERS = { # Какой модификатор применяется к каждому типу погоды
     WeatherType.STANDARD: 1.0,
     WeatherType.RAIN: 2.0,
