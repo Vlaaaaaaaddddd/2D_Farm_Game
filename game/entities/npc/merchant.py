@@ -18,7 +18,7 @@ class Merchant(NPC):
     """
 
     def __init__(self, x: int, y: int, world: "IWorld", weather_system: "WeatherSystem"):
-        super().__init__(x, y, "merchant")
+        super().__init__(x, y)
 
         self._sleep_point: Tuple[int, int] = (x, y)
         self.world = world

@@ -14,7 +14,7 @@ def _world(cells: dict[tuple[int, int], CellType], cols: int = 5, rows: int = 5)
 
 
 def test_npc_push_moves_into_empty_cell():
-    npc = NPC(1, 1, "bird")
+    npc = NPC(1, 1)
     npcs_map = {(1, 1): npc}
     world = _world({})
 
@@ -24,7 +24,7 @@ def test_npc_push_moves_into_empty_cell():
 
 
 def test_npc_push_fails_on_stone():
-    npc = NPC(1, 1, "bird")
+    npc = NPC(1, 1)
     npcs_map = {(1, 1): npc}
     world = _world({(2, 1): CellType.STONE})
 
@@ -34,8 +34,8 @@ def test_npc_push_fails_on_stone():
 
 
 def test_npc_push_chain_moves_both_npcs():
-    first = NPC(1, 1, "merchant")
-    second = NPC(2, 1, "bird")
+    first = NPC(1, 1)
+    second = NPC(2, 1)
     npcs_map = {(1, 1): first, (2, 1): second}
     world = _world({})
 
@@ -46,8 +46,8 @@ def test_npc_push_chain_moves_both_npcs():
 
 
 def test_npc_push_chain_fails_when_blocked():
-    first = NPC(1, 1, "merchant")
-    second = NPC(2, 1, "bird")
+    first = NPC(1, 1)
+    second = NPC(2, 1)
     npcs_map = {(1, 1): first, (2, 1): second}
     world = _world({(3, 1): CellType.STONE})
 

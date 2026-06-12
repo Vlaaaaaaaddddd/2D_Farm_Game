@@ -8,10 +8,9 @@ class NPC:
     Базовый класс для всех NPC
     """
 
-    def __init__(self, x: int, y: int, texture_name: str):
+    def __init__(self, x: int, y: int):
         self._x = x
         self._y = y
-        self.texture_name = texture_name
         self.fsm = FSM()
 
     @property

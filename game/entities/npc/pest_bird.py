@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class PestBird(NPC):
     def __init__(self, x: int, y: int, world: "World", weather_system: "WeatherSystem"):
-        super().__init__(x, y, "bird")
+        super().__init__(x, y)
         self.world = world
         self.weather_system = weather_system
         self.pathfinder = PathFinder(world)

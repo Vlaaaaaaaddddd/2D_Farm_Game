@@ -11,6 +11,7 @@ from game.config import (
 from game.ui.camera import Camera
 from game.ui.renderers.textures import TextureManager
 from game.core.interfaces import IPlayer
+from game.entities.npc import Merchant, PestBird
 
 
 class PlayerRenderer:
@@ -37,7 +38,14 @@ class NPCRenderer:
         self.textures: TextureManager = texture_manager
 
     def draw(self, npc, camera: Camera) -> None:
-        texture = self.textures.get(npc.texture_name)
+        if isinstance(npc, Merchant):
+            key = "merchant_sleep" if npc.fsm.current_state_name == "sleep" else "merchant"
+        elif isinstance(npc, PestBird):
+            key = "bird"
+        else:
+            return
+
+        texture = self.textures.get(key)
         if texture:
             self.screen.blit(texture, camera.apply(npc.x, npc.y))
 
