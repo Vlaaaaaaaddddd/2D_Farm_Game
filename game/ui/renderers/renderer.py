@@ -33,8 +33,9 @@ class Renderer:
     def draw_player(self, player: IPlayer) -> None:
         self.player_renderer.draw(player, self.camera)
 
-    def draw_hud(self, player: IPlayer) -> None:
-        self.hud_renderer.draw_hud(player)
+    def draw_hud(self, player: IPlayer, fps: float) -> None:
+        self.hud_renderer.draw_hud(player, fps)
+
 
     def draw_npc(self, npc) -> None:
         self.npc_renderer.draw(npc, self.camera)
@@ -55,6 +56,7 @@ class Renderer:
         state: GameState,
         merchant_menu: MerchantMenu,
         build_menu: BuildMenu,
+        fps: float,
     ) -> None:
         """Отрисовать полный кадр"""
         self.update_camera(player)
@@ -63,7 +65,7 @@ class Renderer:
         for npc in npcs:
             self.draw_npc(npc)
         self.draw_weather(weather)
-        self.draw_hud(player)
+        self.draw_hud(player, fps)
         self.draw_events(event_manager)
 
         if state == GameState.SHOP:

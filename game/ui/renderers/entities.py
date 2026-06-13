@@ -58,14 +58,14 @@ class HUDRenderer:
         self.screen: pygame.Surface = screen
         self.font: pygame.font.Font = pygame.font.SysFont(None, 24)
 
-    def draw_hud(self, player: IPlayer) -> None:
+    def draw_hud(self, player: IPlayer, fps: float) -> None:
         """
         Отрисовать HUD
         """
-        text: str = f"{player.storage.get_inventory_str()}"
-        text_surf: pygame.Surface = self.font.render(text, True, COLORS['TEXT'])
+        # Инвентарь
+        text = f"{player.storage.get_inventory_str()}"
+        text_surf = self.font.render(text, True, COLORS['TEXT'])
 
-        # Фон
         pygame.draw.rect(
             self.screen, HUD_BG_COLOR,
             (HUD_PADDING, HUD_PADDING,
@@ -73,6 +73,20 @@ class HUDRenderer:
              text_surf.get_height() + 2 * HUD_PADDING)
         )
         self.screen.blit(text_surf, (2 * HUD_PADDING, 2 * HUD_PADDING))
+
+        # ФПС
+        fps_text = f"FPS: {int(fps)}"
+        fps_surf = self.font.render(fps_text, True, COLORS['TEXT'])
+        fps_x = self.screen.get_width() - fps_surf.get_width() - 2 * HUD_PADDING
+        fps_y = HUD_PADDING
+
+        pygame.draw.rect(
+            self.screen, HUD_BG_COLOR,
+            (fps_x - HUD_PADDING, fps_y,
+            fps_surf.get_width() + 2 * HUD_PADDING,
+            fps_surf.get_height() + 2 * HUD_PADDING),
+        )
+        self.screen.blit(fps_surf, (fps_x, fps_y))
 
     def draw_events(self, event_manager: EventManager) -> None:
         events = event_manager.get_active()

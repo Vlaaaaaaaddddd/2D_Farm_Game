@@ -20,11 +20,12 @@ class GameLoop:
     def set_state(self, state: GameState) -> None:
         self.state = state
 
-    def tick_frame(self) -> None:
+    def tick_frame(self, dt: float) -> None:
         self.tick += 1
-        self.update()
+        self.dt = dt 
+        self.update(dt)
 
-    def update(self) -> None:
+    def update(self, dt: float) -> None:
         session = self.session
         session.event_manager.clear_old()
 

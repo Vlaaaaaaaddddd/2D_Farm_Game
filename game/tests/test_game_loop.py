@@ -38,7 +38,7 @@ def test_update_pauses_simulation_in_menus(game_loop, menu_state):
     loop.state = menu_state
     loop.tick = 10
 
-    loop.update()
+    loop.update(0.016)
 
     event_manager.clear_old.assert_called_once()
     weather.update.assert_not_called()
@@ -54,7 +54,7 @@ def test_update_runs_simulation_in_game_state(game_loop):
     loop.state = GameState.GAME
     loop.tick = 10
 
-    loop.update()
+    loop.update(0.016)
 
     event_manager.clear_old.assert_called_once()
     world.update_plants.assert_called_once_with(1.5)
@@ -68,7 +68,7 @@ def test_weather_and_forest_skip_tick_zero_and_run_on_interval(game_loop):
     loop.state = GameState.GAME
 
     loop.tick = 0
-    loop.update()
+    loop.update(0.016)
     weather.update.assert_not_called()
     world.spread_forest.assert_not_called()
 
@@ -76,7 +76,7 @@ def test_weather_and_forest_skip_tick_zero_and_run_on_interval(game_loop):
     world.spread_forest.reset_mock()
 
     loop.tick = WEATHER_CHANGE_INTERVAL
-    loop.update()
+    loop.update(0.016)
     weather.update.assert_called_once()
     world.spread_forest.assert_not_called()
 
@@ -84,6 +84,6 @@ def test_weather_and_forest_skip_tick_zero_and_run_on_interval(game_loop):
     world.spread_forest.reset_mock()
 
     loop.tick = FOREST_SPREAD_INTERVAL
-    loop.update()
+    loop.update(0.016)
     weather.update.assert_not_called()
     world.spread_forest.assert_called_once()

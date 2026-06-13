@@ -1,4 +1,3 @@
-"""Основной класс игры."""
 import pygame
 
 from game.bootstrap import build_game_session
@@ -12,10 +11,11 @@ from game.config import (
     SOUND_DIR,
 )
 from game.game_loop import GameLoop
+from game.core import FpsCounter
 
 
 class Game:
-    """Тонкая обёртка над pygame: окно, ввод, отрисовка."""
+    """Основной класс игры"""
 
     def __init__(self):
         pygame.init()
@@ -42,6 +42,7 @@ class Game:
         self.pest_bird = session.pest_bird
         self.npcs = session.npcs
         self.input_handler = session.input_handler
+        self.fps_counter = FpsCounter(maxlen=60)
 
     def _load_music(self) -> None:
         try:
@@ -56,9 +57,10 @@ class Game:
 
     def run(self) -> None:
         while self.loop.running:
-            self.clock.tick(FPS)
+            dt = self.clock.tick(FPS) / 1000.0  # Переводим в секунды
+            self.fps_counter.update(dt)
             self._handle_events()
-            self.loop.tick_frame()
+            self.loop.tick_frame(dt)
             self._draw()
             pygame.display.flip()
 
@@ -81,4 +83,5 @@ class Game:
             state=self.loop.state,
             merchant_menu=self.merchant_menu,
             build_menu=self.build_menu,
+            fps=self.fps_counter.fps,
         )
