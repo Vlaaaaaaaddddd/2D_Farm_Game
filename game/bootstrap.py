@@ -5,7 +5,6 @@ from typing import Callable
 import pygame
 
 from game.config import (
-    BIRD_SPAWN,
     EventManager,
     GameState,
     MERCHANT_SPAWN,
@@ -14,7 +13,7 @@ from game.config import (
 from game.core import WeatherSystem
 from game.core.input_handler import InputHandler
 from game.entities import Player
-from game.entities.npc import Merchant, PestBird
+from game.entities.npc import Merchant, PestBirdFlock
 from game.ui import BuildMenu, MerchantMenu, Renderer
 from game.world import World
 
@@ -31,7 +30,7 @@ class GameSession:
     event_manager: EventManager
     weather: WeatherSystem
     merchant: Merchant
-    pest_bird: PestBird
+    pest_bird_flock: PestBirdFlock
     npcs: list
     input_handler: InputHandler
 
@@ -52,8 +51,8 @@ def build_game_session(
     weather = WeatherSystem(event_manager)
 
     merchant = Merchant(*MERCHANT_SPAWN, world, weather)
-    pest_bird = PestBird(*BIRD_SPAWN, world, weather)
-    npcs = [merchant, pest_bird]
+    pest_bird_flock = PestBirdFlock.create(world, weather)
+    npcs = [merchant, *pest_bird_flock.birds]
 
     input_handler = InputHandler(
         player=player,
@@ -74,7 +73,7 @@ def build_game_session(
         event_manager=event_manager,
         weather=weather,
         merchant=merchant,
-        pest_bird=pest_bird,
+        pest_bird_flock=pest_bird_flock,
         npcs=npcs,
         input_handler=input_handler,
     )

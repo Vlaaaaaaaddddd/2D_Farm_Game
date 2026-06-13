@@ -6,7 +6,7 @@ SCREEN_WIDTH_CELLS = 15
 SCREEN_HEIGHT_CELLS = 8
 
 # Размеры мира
-WORLD_WIDTH_CELLS = 50   
+WORLD_WIDTH_CELLS = 50
 WORLD_HEIGHT_CELLS = 50
 
 CELL = 128
@@ -37,10 +37,23 @@ MERCHANT_SLEEP_MIN = 2
 MERCHANT_SLEEP_MAX = 3
 MERCHANT_MOVE_INTERVAL = 60
 
-# Птица 
-BIRD_SPAWN = (10, 10)
+# Птицы-вредители
+BIRD_SPAWNS = [
+    (20, 4),
+    (2, 16),
+    (50, 12),
+]
+BIRD_SPAWN = BIRD_SPAWNS[0]  # первая точка
 BIRD_MOVE_INTERVAL = 15
-BIRD_PROTECTION_RADIUS = 1 #радиус от игрока, на котором птица не нападает на грядки 
+BIRD_PROTECTION_RADIUS = 1  # радиус, на котором птица не нападает на грядки
+
+# Boids
+BOID_SEPARATION_RADIUS = 3.0   # отталкивание от соседей
+BOID_PERCEPTION_RADIUS = 8.0   # видимость стаи
+BOID_WEIGHT_SEPARATION = 1.5
+BOID_WEIGHT_ALIGNMENT = 0.5
+BOID_WEIGHT_COHESION = 0.3
+BOID_TARGET_OFFSET_CLAMP = 5     # макс. смещение случайной цели
 
 
 # Распространение леса

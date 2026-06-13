@@ -13,13 +13,13 @@ class BaseMoveState(State):
         self.move_timer: int = 0
 
     def reset_movement(self):
-        self.path.clear()
+        self.path = []
         self.path_index = 0
         self.move_timer = 0
         
     def move_to(self, target_pos: Tuple[int, int]):
         """Строит путь к цели и сбрасывает индексы."""
-        self.path = self.npc.pathfinder.find_path((self.npc.x, self.npc.y), target_pos)
+        self.path = self.npc.pathfinder.find_path((self.npc.x, self.npc.y), target_pos) or []
         self.path_index = 0
         return bool(self.path)
 
@@ -32,6 +32,8 @@ class BaseMoveState(State):
         if self.move_timer >= self.move_interval:
             self.move_timer = 0
             next_x, next_y = self.path[self.path_index]
+            self.npc.last_dx = next_x - self.npc.x
+            self.npc.last_dy = next_y - self.npc.y
             self.npc.set_cell(next_x, next_y)
             self.path_index += 1
 

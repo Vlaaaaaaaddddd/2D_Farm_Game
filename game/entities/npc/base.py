@@ -1,4 +1,3 @@
-"""Базовый класс NPC."""
 import math
 from game.core.fsm import FSM
 from game.config.enums import CellType
@@ -12,6 +11,8 @@ class NPC:
         self._x = x
         self._y = y
         self.fsm = FSM()
+        self.last_dx = 0
+        self.last_dy = 0
 
     @property
     def x(self) -> int:

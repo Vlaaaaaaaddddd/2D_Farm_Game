@@ -1,5 +1,5 @@
 from game.config.settings import (
-    BIRD_SPAWN,
+    BIRD_SPAWNS,
     MERCHANT_SPAWN,
     PLAYER_SPAWN,
     SPAWN_SAFE_RADIUS,
@@ -68,12 +68,9 @@ def test_generate_stone_has_priority_over_tree(monkeypatch):
 
     world = World()
 
+    spawn_points = (PLAYER_SPAWN, MERCHANT_SPAWN, *BIRD_SPAWNS)
     for x, y, cell in world.iter_cells():
-        if (x, y) in _spawn_zone_cells(PLAYER_SPAWN):
-            continue
-        if (x, y) in _spawn_zone_cells(MERCHANT_SPAWN):
-            continue
-        if (x, y) in _spawn_zone_cells(BIRD_SPAWN):
+        if any((x, y) in _spawn_zone_cells(point) for point in spawn_points):
             continue
         assert cell == CellType.STONE
 
@@ -86,8 +83,10 @@ def test_generate_clears_spawn_zones(monkeypatch):
 
     world = World()
 
-    for spawn_point in (PLAYER_SPAWN, MERCHANT_SPAWN, BIRD_SPAWN):
+    for spawn_point in (PLAYER_SPAWN, MERCHANT_SPAWN, *BIRD_SPAWNS):
         for x, y in _spawn_zone_cells(spawn_point):
+            if not world.is_valid_position(x, y):
+                continue
             assert world.get_cell(x, y) == CellType.EMPTY
 
 

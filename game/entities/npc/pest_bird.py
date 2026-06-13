@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 
 class PestBird(NPC):
-    def __init__(self, x: int, y: int, world: "World", weather_system: "WeatherSystem"):
+    def __init__(self, x: int, y: int, world, weather_system):
         super().__init__(x, y)
         self.world = world
         self.weather_system = weather_system
@@ -21,4 +21,5 @@ class PestBird(NPC):
             "attack": BirdAttackState(self),
             "idle": IdleState(self),
         })
+        self.flock = None
         self.fsm.set_state("walk")
