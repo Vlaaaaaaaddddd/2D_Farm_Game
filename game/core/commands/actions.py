@@ -1,5 +1,5 @@
 """Команды действий игрока."""
-from typing import Callable, Optional, Tuple
+from typing import Optional, Tuple
 
 from game.core.commands.base import Command
 from game.config.enums import CellType
@@ -46,36 +46,26 @@ class MoveCommand(Command):
         return None
 
 
-class _PlayerActionCommand(PlayerWorldCommand):
-    """Делегирует действие игроку"""
-
-    _action: Callable
-
-    def execute(self) -> Optional[Tuple[bool, str]]:
-        return self._action(self.player, self.world)
-
-
-class PlaceBuildingCommand(_PlayerActionCommand):
+class PlaceBuildingCommand(PlayerWorldCommand):
     """Строительство"""
+    def execute(self) -> Optional[Tuple[bool, str]]:
+        return self.player.place_building(self.world)
 
-    _action = Player.place_building
 
-
-class DestroyBuildingCommand(_PlayerActionCommand):
+class DestroyBuildingCommand(PlayerWorldCommand):
     """Убрать постройку"""
+    def execute(self) -> Optional[Tuple[bool, str]]:
+        return self.player.destroy_building(self.world)
 
-    _action = Player.destroy_building
 
-
-class PlantSeedCommand(_PlayerActionCommand):
+class PlantSeedCommand(PlayerWorldCommand):
     """Посадка семян"""
-
-    _action = Player.plant_seed
+    def execute(self) -> Optional[Tuple[bool, str]]:
+        return self.player.plant_seed(self.world)
 
 
 class ActionPrimaryCommand(PlayerWorldCommand):
     """Основное действие (пробел)"""
-
     def execute(self) -> Optional[Tuple[bool, str]]:
         cell = self.world.get_cell(self.player.x, self.player.y)
 
