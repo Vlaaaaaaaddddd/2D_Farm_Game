@@ -1,7 +1,14 @@
 from dataclasses import dataclass
 
-from game.config import BIRD_SPAWNS
-from game.core.boids import BirdFlock
+from game.config import (
+    BIRD_BOID_PERCEPTION_RADIUS,
+    BIRD_BOID_SEPARATION_RADIUS,
+    BIRD_BOID_WEIGHT_ALIGNMENT,
+    BIRD_BOID_WEIGHT_COHESION,
+    BIRD_BOID_WEIGHT_SEPARATION,
+    BIRD_SPAWNS,
+)
+from game.core.boids import BirdFlock, BoidSteering
 from game.entities.npc.pest_bird import PestBird
 
 
@@ -9,11 +16,19 @@ from game.entities.npc.pest_bird import PestBird
 class PestBirdFlock:
     birds: list[PestBird]
     boids: BirdFlock
+
     @staticmethod
     def create(world, weather) -> "PestBirdFlock":
+        steering = BoidSteering(
+            separation_radius=BIRD_BOID_SEPARATION_RADIUS,
+            perception_radius=BIRD_BOID_PERCEPTION_RADIUS,
+            weight_separation=BIRD_BOID_WEIGHT_SEPARATION,
+            weight_alignment=BIRD_BOID_WEIGHT_ALIGNMENT,
+            weight_cohesion=BIRD_BOID_WEIGHT_COHESION,
+        )
         flock = PestBirdFlock(
             birds=[PestBird(x, y, world, weather) for x, y in BIRD_SPAWNS],
-            boids=BirdFlock(),
+            boids=BirdFlock(steering),
         )
         for bird in flock.birds:
             bird.flock = flock

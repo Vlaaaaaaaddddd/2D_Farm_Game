@@ -41,7 +41,9 @@ class GameLoop:
             session.world.spread_forest(FOREST_SPREAD_CHANCE)
 
         session.world.random_spawn(RANDOM_TREE_CHANCE)
-        session.merchant.update()
+        for merchant in session.merchant_group.merchants:
+            merchant.update()
+        session.merchant_group.boids.apply(session.merchant_group.merchants)
         for bird in session.pest_bird_flock.birds:
             bird.update()
         session.pest_bird_flock.boids.apply(session.pest_bird_flock.birds)

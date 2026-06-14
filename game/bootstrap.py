@@ -7,13 +7,12 @@ import pygame
 from game.config import (
     EventManager,
     GameState,
-    MERCHANT_SPAWN,
     PLAYER_SPAWN,
 )
 from game.core import WeatherSystem
 from game.core.input_handler import InputHandler
 from game.entities import Player
-from game.entities.npc import Merchant, PestBirdFlock
+from game.entities.npc import MerchantGroup, PestBirdFlock
 from game.ui import BuildMenu, MerchantMenu, Renderer
 from game.world import World
 
@@ -29,7 +28,7 @@ class GameSession:
     build_menu: BuildMenu
     event_manager: EventManager
     weather: WeatherSystem
-    merchant: Merchant
+    merchant_group: MerchantGroup
     pest_bird_flock: PestBirdFlock
     npcs: list
     input_handler: InputHandler
@@ -50,9 +49,9 @@ def build_game_session(
     event_manager = EventManager()
     weather = WeatherSystem(event_manager)
 
-    merchant = Merchant(*MERCHANT_SPAWN, world, weather)
+    merchant_group = MerchantGroup.create(world, weather)
     pest_bird_flock = PestBirdFlock.create(world, weather)
-    npcs = [merchant, *pest_bird_flock.birds]
+    npcs = [*merchant_group.merchants, *pest_bird_flock.birds]
 
     input_handler = InputHandler(
         player=player,
@@ -72,7 +71,7 @@ def build_game_session(
         build_menu=build_menu,
         event_manager=event_manager,
         weather=weather,
-        merchant=merchant,
+        merchant_group=merchant_group,
         pest_bird_flock=pest_bird_flock,
         npcs=npcs,
         input_handler=input_handler,

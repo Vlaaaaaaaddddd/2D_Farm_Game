@@ -38,7 +38,7 @@ class Game:
         self.build_menu = session.build_menu
         self.event_manager = session.event_manager
         self.weather = session.weather
-        self.merchant = session.merchant
+        self.merchant_group = session.merchant_group
         self.pest_bird_flock = session.pest_bird_flock
         self.npcs = session.npcs
         self.input_handler = session.input_handler

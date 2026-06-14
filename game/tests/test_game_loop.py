@@ -13,6 +13,8 @@ def game_loop():
     weather = MagicMock()
     weather.growth_modifier = 1.5
     merchant = MagicMock()
+    merchant_group = MagicMock()
+    merchant_group.merchants = [merchant]
     pest_bird = MagicMock()
     pest_bird_flock = MagicMock()
     pest_bird_flock.birds = [pest_bird]
@@ -26,7 +28,7 @@ def game_loop():
         build_menu=MagicMock(),
         event_manager=event_manager,
         weather=weather,
-        merchant=merchant,
+        merchant_group=merchant_group,
         pest_bird_flock=pest_bird_flock,
         npcs=[merchant, pest_bird],
         input_handler=MagicMock(),

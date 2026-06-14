@@ -31,7 +31,7 @@ class InputHandler:
         build_menu: BuildMenu,
         on_state_change: IStateHandler,
         event_manager: IEventManager,
-        npcs: list | None = None,
+        npcs: list,
     ):
         self.player = player
         self.world = world
@@ -40,7 +40,6 @@ class InputHandler:
         self.on_state_change = on_state_change
         self.event_manager = event_manager
         self.npcs = npcs or []
-        self.merchant = next((n for n in self.npcs if isinstance(n, Merchant)), None)
 
         # Реестр команд
         self.registry = CommandRegistry()
@@ -66,6 +65,9 @@ class InputHandler:
             return
         event_type = "success" if result[0] else "error"
         self.event_manager.add(result[1], event_type)
+
+    def _merchants(self) -> list[Merchant]:
+        return [npc for npc in self.npcs if isinstance(npc, Merchant)]
 
     def handle_event(self, event: pygame.event.Event, state: GameState) -> None:
         """
@@ -95,14 +97,22 @@ class InputHandler:
                 self.on_state_change(GameState.GAME)
 
     def _handle_tab(self, state: GameState) -> None:
-        """Открыть магазин, только если игрок рядом с торговцем"""
-        if state == GameState.GAME:
-            if not self.merchant: #просто для безопасности
-                return
+        """Открыть магазин у ближайшего торговца, если можно"""
+        if state == GameState.SHOP:
+            self.on_state_change(GameState.GAME)
+            return
 
-        success, message = self.merchant.try_open_shop(self.player)
+        if state != GameState.GAME:
+            return
+
+        merchants = self._merchants()
+        if not merchants:
+            return
+
+        merchant = min(merchants, key=lambda m: m.distance_to(self.player))
+        success, message = merchant.try_open_shop(self.player)
         self._add_event_from_result((success, message))
-        
+
         if success:
             self.on_state_change(GameState.SHOP)
 

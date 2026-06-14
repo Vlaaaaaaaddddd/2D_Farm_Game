@@ -29,6 +29,7 @@ class Merchant(NPC):
             "walk": MerchantWalkState(self), 
             "idle": IdleState(self)
         })
+        self.group = None
         self.fsm.set_state("sleep")
 
 

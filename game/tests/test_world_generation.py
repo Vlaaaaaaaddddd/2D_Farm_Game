@@ -1,6 +1,6 @@
 from game.config.settings import (
     BIRD_SPAWNS,
-    MERCHANT_SPAWN,
+    MERCHANT_SPAWNS,
     PLAYER_SPAWN,
     SPAWN_SAFE_RADIUS,
     WORLD_HEIGHT_CELLS,
@@ -68,7 +68,7 @@ def test_generate_stone_has_priority_over_tree(monkeypatch):
 
     world = World()
 
-    spawn_points = (PLAYER_SPAWN, MERCHANT_SPAWN, *BIRD_SPAWNS)
+    spawn_points = (PLAYER_SPAWN, *MERCHANT_SPAWNS, *BIRD_SPAWNS)
     for x, y, cell in world.iter_cells():
         if any((x, y) in _spawn_zone_cells(point) for point in spawn_points):
             continue
@@ -83,7 +83,7 @@ def test_generate_clears_spawn_zones(monkeypatch):
 
     world = World()
 
-    for spawn_point in (PLAYER_SPAWN, MERCHANT_SPAWN, *BIRD_SPAWNS):
+    for spawn_point in (PLAYER_SPAWN, *MERCHANT_SPAWNS, *BIRD_SPAWNS):
         for x, y in _spawn_zone_cells(spawn_point):
             if not world.is_valid_position(x, y):
                 continue

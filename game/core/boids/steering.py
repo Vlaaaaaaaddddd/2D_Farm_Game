@@ -65,4 +65,8 @@ class BoidSteering:
         fx = sx * self.weight_separation + cx * self.weight_cohesion + ax * self.weight_alignment
         fy = sy * self.weight_separation + cy * self.weight_cohesion + ay * self.weight_alignment
         return fx, fy
-    
+
+
+def clamp_boid_offset(value: float, limit: int) -> int:
+    """Ограничивает смещение цели от boids."""
+    return int(max(-limit, min(limit, round(value))))
