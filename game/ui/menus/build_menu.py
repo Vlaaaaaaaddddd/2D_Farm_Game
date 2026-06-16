@@ -4,7 +4,8 @@ import pygame
 from game.config import (
     COLORS,
     MENU_ITEM_X_OFFSET, MENU_ITEM_Y_OFFSET, SHOP_ITEM_Y_START,
-    CellType,
+    CellType, MINI_MENUS_HIGHT, 
+    MINI_MENUS_WIDTH,
 )
 from game.ui.menus.base import BaseMenu
 from game.config.recipes import BUILD_RECIPES
@@ -12,7 +13,7 @@ from game.entities import Player
 
 class BuildMenu(BaseMenu):
     def __init__(self, screen: pygame.Surface):
-        super().__init__(screen, width=400, height=350, title="СТРОИТЕЛЬСТВО")
+        super().__init__(screen, width=MINI_MENUS_WIDTH, height=MINI_MENUS_HIGHT, title="СТРОИТЕЛЬСТВО")
         self.recipes = list(BUILD_RECIPES.items()) 
 
     def handle_input(self, event: pygame.event.Event, player: Player) -> Optional[Tuple[bool, str]]:

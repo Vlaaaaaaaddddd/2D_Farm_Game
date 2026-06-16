@@ -37,6 +37,8 @@ class GameSession:
 def build_game_session(
     screen: pygame.Surface,
     on_state_change: Callable[[GameState], None],
+    pause_menu,
+    on_save,
     save_data: dict = None,
 ) -> GameSession:
 
@@ -78,6 +80,8 @@ def build_game_session(
         world=world,
         merchant_menu=merchant_menu,
         build_menu=build_menu,
+        pause_menu=pause_menu,
+        on_save=on_save,
         on_state_change=on_state_change,
         event_manager=event_manager,
         npcs=npcs,

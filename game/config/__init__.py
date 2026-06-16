@@ -89,6 +89,8 @@ __all__ = [
     "MENU_ITEM_X_OFFSET",
     "MENU_ITEM_Y_OFFSET",
     "MENU_ITEM_Y_START",
+    "MINI_MENU_WIDTH",
+    "MINI_MENU_HIGHT",
     "TAB_LINE_Y_OFFSET",
     "HUD_PADDING",
     "HUD_BG_COLOR",

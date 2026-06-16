@@ -2,12 +2,11 @@
 from typing import Optional, Tuple
 import pygame
 
-from game.config.enums import GameState
-from game.config.keybinds import GAME_KEYBINDS, TOGGLE_STATE_KEY
+from game.config import GameState, PauseMenuAction, GAME_KEYBINDS, TOGGLE_STATE_KEY
 from game.entities import Player
 from game.entities.npc import Merchant
 from game.core.interfaces import IWorld, IEventManager, IStateHandler
-from game.ui import MerchantMenu, BuildMenu
+from game.ui import MerchantMenu, BuildMenu, PauseMenu
 from game.core.commands import (
     CommandRegistry,
     MoveCommand,
@@ -29,6 +28,8 @@ class InputHandler:
         world: IWorld,
         merchant_menu: MerchantMenu,
         build_menu: BuildMenu,
+        pause_menu: PauseMenu,
+        on_save,
         on_state_change: IStateHandler,
         event_manager: IEventManager,
         npcs: list,
@@ -37,6 +38,8 @@ class InputHandler:
         self.world = world
         self.merchant_menu = merchant_menu
         self.build_menu = build_menu
+        self.pause_menu = pause_menu
+        self.on_save = on_save
         self.on_state_change = on_state_change
         self.event_manager = event_manager
         self.npcs = npcs or []
@@ -79,6 +82,8 @@ class InputHandler:
         if event.key == pygame.K_ESCAPE:
             if state == GameState.SHOP or state == GameState.BUILD_MENU:
                 self.on_state_change(GameState.GAME)
+            if state == GameState.GAME:
+                self.on_state_change(GameState.PAUSE_MENU)
             return
 
         if event.key == TOGGLE_STATE_KEY:
@@ -95,6 +100,10 @@ class InputHandler:
             self._add_event_from_result(result)
             if result and result[0]: 
                 self.on_state_change(GameState.GAME)
+        elif state == GameState.PAUSE_MENU:
+            action = self.pause_menu.handle_input(event)
+            self._handle_pause_action(action)
+            return
 
     def _handle_tab(self, state: GameState) -> None:
         """Открыть магазин у ближайшего торговца, если можно"""
@@ -130,3 +139,12 @@ class InputHandler:
         """Ввод в меню торговца"""
         result = self.merchant_menu.handle_input(event, self.player)
         self._add_event_from_result(result)
+
+    def _handle_pause_action(self, action: PauseMenuAction) -> None:
+        if action == PauseMenuAction.RESUME:
+            self.on_state_change(GameState.GAME)
+        elif action == PauseMenuAction.SAVE_GAME:
+            self.on_save()
+            self.on_state_change(GameState.GAME)
+        elif action == PauseMenuAction.QUIT_TO_MAIN_MENU:
+            self.on_state_change(GameState.MAIN_MENU)

@@ -1,7 +1,7 @@
 import pygame
 
 from game.bootstrap import build_game_session
-from game.ui.menus.main_menu import MainMenu
+from game.ui import MainMenu, PauseMenu
 from game.config import (
     BGMUSIC_FILE,
     BGMUSIC_VOLUME,
@@ -11,7 +11,7 @@ from game.config import (
     SCREEN_WIDTH_CELLS,
     SOUND_DIR,
     GameState,
-    MainMenuAction
+    MainMenuAction, 
 )
 from game.game_loop import GameLoop
 from game.core import FpsCounter
@@ -31,8 +31,15 @@ class Game:
         pygame.display.set_caption("Sberma Farm")
         self.clock = pygame.time.Clock()
         self._load_music()
-        self.loop = GameLoop(build_game_session(self.screen, on_state_change=self._set_state))
+        
         self.main_menu = MainMenu(self.screen)
+        self.pause_menu = PauseMenu(self.screen)
+        self.loop = GameLoop(build_game_session(
+            self.screen, 
+            on_state_change=self._set_state,
+            pause_menu=self.pause_menu,
+            on_save=self.save_game
+            ))
         self.loop.state = GameState.MAIN_MENU
         self.fps_counter = FpsCounter()
 
@@ -91,7 +98,13 @@ class Game:
             
         try:
             save_data = SaveSystem.load_game()
-            self.loop.session = build_game_session(self.screen, on_state_change=self._set_state, save_data=save_data)
+            self.loop.session = build_game_session(
+                self.screen, 
+                on_state_change=self._set_state,
+                pause_menu=self.pause_menu,
+                on_save=self.save_game, 
+                save_data=save_data
+            )
             print("Игра загружена")
         except Exception as e:
             print(f"Не удалось загрузить: {e}")
@@ -112,6 +125,7 @@ class Game:
             if event.type == pygame.QUIT:
                 self.loop.running = False
                 return
+
             if self.loop.state == GameState.MAIN_MENU:
                 action = self.main_menu.handle_input(event)
                 self._handle_menu_action(action)
@@ -127,7 +141,12 @@ class Game:
             self._quit_game()
 
     def _setup_new_game_session(self) -> None:
-        self.loop.session = build_game_session(self.screen, on_state_change=self._set_state)
+        self.loop.session = build_game_session(
+            self.screen, 
+            on_state_change=self._set_state,
+            pause_menu=self.pause_menu,
+            on_save=self.save_game
+        )
         self._set_state(GameState.GAME)
 
     def _load_game_session(self) -> None:
@@ -150,5 +169,6 @@ class Game:
                 state=self.loop.state,
                 merchant_menu=self.merchant_menu,
                 build_menu=self.build_menu,
+                pause_menu=self.pause_menu,
                 fps=self.fps_counter.fps,
             )

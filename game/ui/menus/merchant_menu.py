@@ -5,7 +5,8 @@ import pygame
 from game.config import (
     COLORS,
     MENU_ITEM_X_OFFSET, MENU_ITEM_Y_OFFSET, TAB_LINE_Y_OFFSET,
-    SHOP_BALANCE_Y_OFFSET, SHOP_ITEM_Y_START,
+    SHOP_BALANCE_Y_OFFSET, SHOP_ITEM_Y_START, MINI_MENUS_HIGHT, 
+    MINI_MENUS_WIDTH,
 )
 from game.ui.menus.base import BaseMenu
 from game.config.recipes import ShopItem, SHOP_ITEMS
@@ -19,7 +20,7 @@ class MerchantMenu(BaseMenu):
     """
 
     def __init__(self, screen: pygame.Surface):
-        super().__init__(screen, width=480, height=400, title="ТОРГОВЕЦ")
+        super().__init__(screen, width=MINI_MENUS_WIDTH, height=MINI_MENUS_HIGHT, title="ТОРГОВЕЦ")
         self.shop_items = SHOP_ITEMS
 
     def prepare_open(self) -> None:

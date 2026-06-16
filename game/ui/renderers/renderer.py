@@ -3,8 +3,7 @@ import pygame
 from game.config import EventManager, GameState
 from game.core.interfaces import IPlayer, IWorld
 from game.ui.camera import Camera
-from game.ui.menus.build_menu import BuildMenu
-from game.ui.menus.merchant_menu import MerchantMenu
+from game.ui import BuildMenu, MerchantMenu, PauseMenu
 from game.ui.renderers.entities import HUDRenderer, NPCRenderer, PlayerRenderer
 from game.ui.renderers.textures import TextureManager
 from game.ui.renderers.weather import WeatherRenderer
@@ -56,6 +55,7 @@ class Renderer:
         state: GameState,
         merchant_menu: MerchantMenu,
         build_menu: BuildMenu,
+        pause_menu: PauseMenu,
         fps: float,
     ) -> None:
         """Отрисовать полный кадр"""
@@ -72,3 +72,5 @@ class Renderer:
             merchant_menu.draw(player)
         elif state == GameState.BUILD_MENU:
             build_menu.draw(player)
+        elif state == GameState.PAUSE_MENU:
+            pause_menu.draw()
