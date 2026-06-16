@@ -20,6 +20,18 @@ class WeatherSystem:
 
         self._current_duration = 1
 
+    def to_dict(self) -> dict:
+        return {
+            "current_state": self.current_state.name,
+            "history": [state.name for state in self._history],
+            "current_duration": self._current_duration
+        }
+
+    def from_dict(self, data: dict) -> None:
+        self.current_state = WeatherType[data["current_state"]]
+        self._history = tuple(WeatherType[name] for name in data["history"])
+        self._current_duration = data["current_duration"]
+
     @property
     def growth_modifier(self) -> float:
         return WEATHER_MODIFIERS[self.current_state]

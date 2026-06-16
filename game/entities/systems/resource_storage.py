@@ -3,19 +3,37 @@ from dataclasses import dataclass, field
 from typing import Tuple
 
 from game.config.enums import ResourceType
+from game.config.settings import (
+    STARTING_WOOD,
+    STARTING_SEEDS,
+    STARTING_COINS,
+    STARTING_TOOLS,
+)
 from game.config.errors import Errors
 
 
 @dataclass
 class ResourceStorage:
     """Хранение ресурсов игрока"""
-    wood: int = 5
-    seeds: int = 0
-    coins: int = 10
-    _tools: dict[str, bool] = field(default_factory=lambda: {
-        "hoe": False,
-        "hummer": False,
-    })
+    wood: int = STARTING_WOOD
+    seeds: int = STARTING_SEEDS
+    coins: int = STARTING_COINS
+    _tools: dict[str, bool] = field(default_factory=lambda: STARTING_TOOLS.copy())
+
+    def to_dict(self) -> dict:
+        return {
+            "wood": self.wood,
+            "seeds": self.seeds,
+            "coins": self.coins,
+            "tools": self._tools.copy()
+        }
+
+    def from_dict(self, data: dict) -> None:
+        self.wood = data.get("wood", self.wood)
+        self.seeds = data.get("seeds", self.seeds)
+        self.coins = data.get("coins", self.coins)
+        if "tools" in data:
+            self._tools.update(data["tools"])
 
     @property
     def has_hoe(self) -> bool:

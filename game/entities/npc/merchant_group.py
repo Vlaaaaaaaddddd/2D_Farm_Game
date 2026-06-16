@@ -16,6 +16,13 @@ from game.entities.npc.merchant import Merchant
 class MerchantGroup:
     merchants: list[Merchant]
     boids: BirdFlock
+    
+    def to_dict(self) -> list:
+        return [merchant.to_dict() for merchant in self.merchants]
+
+    def from_dict(self, data_list: list) -> None:
+        for merchant, data in zip(self.merchants, data_list):
+            merchant.from_dict(data)
 
     @staticmethod
     def create(world, weather) -> "MerchantGroup":

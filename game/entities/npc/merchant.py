@@ -32,6 +32,31 @@ class Merchant(NPC):
         self.group = None
         self.fsm.set_state("sleep")
 
+    def to_dict(self) -> dict:
+        data = {
+            "x": self.x,
+            "y": self.y,
+            "state": self.fsm.current_state_name
+        }
+        if data["state"] == "sleep":
+            data["sleep_timer"] = self.fsm.states["sleep"].sleep_timer
+        elif data["state"] == "idle":
+            data["timer"] = self.fsm.states["idle"].timer
+        return data
+
+    def from_dict(self, data: dict) -> None:
+        self.set_cell(data["x"], data["y"])
+
+
+        state_name = data["state"]
+        kwargs = {}
+        if state_name == "sleep" and "sleep_timer" in data:
+            kwargs["sleep_timer"] = data["sleep_timer"]
+        elif state_name == "idle" and "timer" in data:
+            kwargs["duration"] = data["timer"]
+
+        self.fsm.set_state(state_name, **kwargs)
+
 
     @property
     def sleep_point(self) -> Tuple[int, int]:

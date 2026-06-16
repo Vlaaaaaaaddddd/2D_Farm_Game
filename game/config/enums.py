@@ -3,7 +3,6 @@ from enum import Enum
 
 
 class CellType(Enum):
-    """Типы клеток игрового мира"""
     EMPTY = 0
     TREE = 1
     FARM_PLOT = 2
@@ -17,14 +16,19 @@ class CellType(Enum):
 
 
 class GameState(Enum):
-    """Состояния игры"""
-    GAME = 0
-    SHOP = 1
-    BUILD_MENU = 2
+    MAIN_MENU = 0
+    GAME = 1
+    SHOP = 2
+    BUILD_MENU = 3
+    PAUSE_MENU = 4
 
+class PauseMenuAction(Enum):
+    NONE = 0
+    RESUME = 1
+    SAVE_GAME = 2
+    QUIT_TO_MAIN_MENU = 3
 
 class PlantStage(Enum):
-    """Стадии роста растения"""
     NONE = -1
     STAGE_1 = 0
     STAGE_2 = 300
@@ -32,21 +36,12 @@ class PlantStage(Enum):
     MATURE = 1200
 
 class WeatherType(Enum):
-    """Типы погоды"""
     STANDARD = "standard"
     RAIN = "rain"
     DROUGHT = "drought"
 
 
 class ResourceType(str, Enum):
-    """
-    Типы ресурсов
-
-    Использование:
-
-        if resource == ResourceType.WOOD:
-            storage.add(ResourceType.SEEDS, 5)
-    """
     WOOD = "wood"
     SEEDS = "seeds"
     COINS = "coins"
@@ -54,4 +49,10 @@ class ResourceType(str, Enum):
     HUMMER = "hummer"
     FENCE = "fence"
     SCARECROW = "scarecrow"
+
+class MainMenuAction(Enum):
+    NONE = 0
+    START_NEW_GAME = 1
+    LOAD_EXISTING_GAME = 2
+    QUIT_APPLICATION = 3
 

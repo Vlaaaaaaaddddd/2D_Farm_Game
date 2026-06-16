@@ -23,6 +23,17 @@ class Player:
         self.selected_building: Optional[CellType] = None
         self._trading = TradingSystem(self._storage)
 
+    def to_dict(self) -> dict:
+        return {
+            "position": {"x": self._x, "y": self._y},
+            "inventory": self._storage.to_dict()
+        }
+
+    def from_dict(self, data: dict) -> None:
+        self._x = data["position"]["x"]
+        self._y = data["position"]["y"]
+        self._storage.from_dict(data["inventory"])
+
     @property
     def x(self) -> int:
         return self._x

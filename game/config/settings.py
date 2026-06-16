@@ -23,6 +23,15 @@ THRESHOLD_TREE = 0.2
 RANDOM_TREE_CHANCE = 0.0015 
 
 # БАЛАНС ИГРЫ 
+# Начальные ресурсы
+STARTING_WOOD = 2
+STARTING_SEEDS = 0
+STARTING_COINS = 3
+STARTING_TOOLS = {
+    "hoe": False,
+    "hummer": False,
+}
+
 # Рост растений
 GROWTH_TIME = 1200
 STAGE_2_AGE = 300

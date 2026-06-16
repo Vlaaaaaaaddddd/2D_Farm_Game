@@ -16,16 +16,30 @@ from game.config.settings import (
 
 class World:
     """Игровой мир с клетками и растениями"""
-    
 
-    def __init__(self):
+    def __init__(self, generate_new: bool = True):
         self._rows = WORLD_HEIGHT_CELLS
         self._cols = WORLD_WIDTH_CELLS
         self._grid: list[list[CellType]] = []
         self._plant_age: list[list[int]] = []
         self.active_crops = set()  # Активные грядки
         self.protectors = []  # Защитники грядок
-        self.generate()
+        if generate_new:
+            self.generate()
+
+    def to_dict(self) -> dict:
+        """Сохранить"""
+        return {
+            "grid": [[cell.name for cell in row] for row in self._grid],
+            "plant_age": self._plant_age,
+            "active_crops": [list(pos) for pos in self.active_crops]
+        }
+    
+    def from_dict(self, data: dict) -> None:
+        """Загрузить"""
+        self._grid = [[CellType[cell_name] for cell_name in row] for row in data["grid"]]
+        self._plant_age = data["plant_age"]
+        self.active_crops = {tuple(pos) for pos in data.get("active_crops", [])}
 
     @property
     def rows(self) -> int:
@@ -239,3 +253,5 @@ class World:
         for y in range(self._rows):
             for x in range(self._cols):
                 yield x, y, self._grid[y][x]
+
+    

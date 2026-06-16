@@ -1,6 +1,7 @@
 import pygame
 
 from game.bootstrap import build_game_session
+from game.ui.menus.main_menu import MainMenu
 from game.config import (
     BGMUSIC_FILE,
     BGMUSIC_VOLUME,
@@ -9,9 +10,12 @@ from game.config import (
     SCREEN_HEIGHT_CELLS,
     SCREEN_WIDTH_CELLS,
     SOUND_DIR,
+    GameState,
+    MainMenuAction
 )
 from game.game_loop import GameLoop
 from game.core import FpsCounter
+from game.save_system import SaveSystem
 
 
 class Game:
@@ -26,23 +30,44 @@ class Game:
         )
         pygame.display.set_caption("Sberma Farm")
         self.clock = pygame.time.Clock()
-
         self._load_music()
-
         self.loop = GameLoop(build_game_session(self.screen, on_state_change=self._set_state))
-        session = self.loop.session
-        self.world = session.world
-        self.player = session.player
-        self.renderer = session.renderer
-        self.merchant_menu = session.merchant_menu
-        self.build_menu = session.build_menu
-        self.event_manager = session.event_manager
-        self.weather = session.weather
-        self.merchant_group = session.merchant_group
-        self.pest_bird_flock = session.pest_bird_flock
-        self.npcs = session.npcs
-        self.input_handler = session.input_handler
-        self.fps_counter = FpsCounter(maxlen=60)
+        self.main_menu = MainMenu(self.screen)
+        self.loop.state = GameState.MAIN_MENU
+        self.fps_counter = FpsCounter()
+
+        
+    
+    @property
+    def session(self): return self.loop.session
+
+    @property
+    def world(self): return self.session.world
+
+    @property
+    def player(self): return self.session.player
+
+    @property
+    def renderer(self): return self.session.renderer
+
+    @property
+    def merchant_menu(self): return self.session.merchant_menu
+
+    @property
+    def build_menu(self): return self.session.build_menu
+
+    @property
+    def event_manager(self): return self.session.event_manager
+
+    @property
+    def weather(self): return self.session.weather
+
+    @property
+    def npcs(self): return self.session.npcs
+
+    @property
+    def input_handler(self): return self.session.input_handler
+
 
     def _load_music(self) -> None:
         try:
@@ -54,6 +79,22 @@ class Game:
 
     def _set_state(self, state) -> None:
         self.loop.set_state(state)
+
+    def save_game(self) -> None:
+        SaveSystem.save_game(self.loop.session)
+        print("Сохранено")
+    
+    def load_game(self) -> None:
+        if not SaveSystem.save_exists():
+            print("Нет доступных сохранений")
+            return
+            
+        try:
+            save_data = SaveSystem.load_game()
+            self.loop.session = build_game_session(self.screen, on_state_change=self._set_state, save_data=save_data)
+            print("Игра загружена")
+        except Exception as e:
+            print(f"Не удалось загрузить: {e}")
 
     def run(self) -> None:
         while self.loop.running:
@@ -71,17 +112,43 @@ class Game:
             if event.type == pygame.QUIT:
                 self.loop.running = False
                 return
-            self.input_handler.handle_event(event, self.loop.state)
+            if self.loop.state == GameState.MAIN_MENU:
+                action = self.main_menu.handle_input(event)
+                self._handle_menu_action(action)
+            else:
+                self.input_handler.handle_event(event, self.loop.state)
+        
+    def _handle_menu_action(self, action: MainMenuAction) -> None:
+        if action == MainMenuAction.START_NEW_GAME:
+            self._setup_new_game_session()
+        elif action == MainMenuAction.LOAD_EXISTING_GAME:
+            self._load_game_session()
+        elif action == MainMenuAction.QUIT_APPLICATION:
+            self._quit_game()
+
+    def _setup_new_game_session(self) -> None:
+        self.loop.session = build_game_session(self.screen, on_state_change=self._set_state)
+        self._set_state(GameState.GAME)
+
+    def _load_game_session(self) -> None:
+        self.load_game()
+        self._set_state(GameState.GAME)
+
+    def _quit_game(self) -> None:
+        self.loop.running = False
 
     def _draw(self) -> None:
-        self.renderer.render_frame(
-            world=self.world,
-            player=self.player,
-            npcs=self.npcs,
-            weather=self.weather,
-            event_manager=self.event_manager,
-            state=self.loop.state,
-            merchant_menu=self.merchant_menu,
-            build_menu=self.build_menu,
-            fps=self.fps_counter.fps,
-        )
+        if self.loop.state == GameState.MAIN_MENU:
+            self.main_menu.draw()
+        else:
+            self.renderer.render_frame(
+                world=self.world,
+                player=self.player,
+                npcs=self.npcs,
+                weather=self.weather,
+                event_manager=self.event_manager,
+                state=self.loop.state,
+                merchant_menu=self.merchant_menu,
+                build_menu=self.build_menu,
+                fps=self.fps_counter.fps,
+            )

@@ -119,7 +119,6 @@ class InputHandler:
     def _handle_game_input(self, event: pygame.event.Event) -> None:
         """
         Ввод в режиме игры
-        Использует реестр команд вместо прямых вызовов
         """
         command_key = GAME_KEYBINDS.get(event.key)
         if command_key:

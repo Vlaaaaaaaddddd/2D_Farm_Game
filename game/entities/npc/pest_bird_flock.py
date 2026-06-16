@@ -17,6 +17,13 @@ class PestBirdFlock:
     birds: list[PestBird]
     boids: BirdFlock
 
+    def to_dict(self) -> list:
+        return [bird.to_dict() for bird in self.birds]
+
+    def from_dict(self, data_list: list) -> None:
+        for bird, data in zip(self.birds, data_list):
+            bird.from_dict(data)
+
     @staticmethod
     def create(world, weather) -> "PestBirdFlock":
         steering = BoidSteering(

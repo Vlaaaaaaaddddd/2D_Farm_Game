@@ -37,20 +37,40 @@ class GameSession:
 def build_game_session(
     screen: pygame.Surface,
     on_state_change: Callable[[GameState], None],
+    save_data: dict = None,
 ) -> GameSession:
 
-    world = World()
-    player = Player(*PLAYER_SPAWN)
+    if save_data:
+        # Загрузка сохранения
+        world = World(generate_new=False)
+        world.from_dict(save_data["world"])
+        
+        player = Player(0, 0)  # Создаем игрока, потом перезаписываем его характеристики 
+        player.from_dict(save_data["player"])
+    
+    else:
+        # Новая игра
+        world = World(generate_new=True)
+        player = Player(*PLAYER_SPAWN)
+
     world.register_protector(player)
 
     renderer = Renderer(screen)
     merchant_menu = MerchantMenu(screen)
     build_menu = BuildMenu(screen)
     event_manager = EventManager()
+
     weather = WeatherSystem(event_manager)
+    if save_data:
+        weather.from_dict(save_data["weather"])
 
     merchant_group = MerchantGroup.create(world, weather)
     pest_bird_flock = PestBirdFlock.create(world, weather)
+    if save_data:
+        if "merchants" in save_data:
+            merchant_group.from_dict(save_data["merchants"])
+        if "pest_birds" in save_data:
+            pest_bird_flock.from_dict(save_data["pest_birds"])
     npcs = [*merchant_group.merchants, *pest_bird_flock.birds]
 
     input_handler = InputHandler(
