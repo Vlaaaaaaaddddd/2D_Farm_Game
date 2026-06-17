@@ -80,9 +80,11 @@ class InputHandler:
             return
 
         if event.key == pygame.K_ESCAPE:
-            if state == GameState.SHOP or state == GameState.BUILD_MENU:
+            if state == GameState.PAUSE_MENU:
                 self.on_state_change(GameState.GAME)
-            if state == GameState.GAME:
+            elif state in (GameState.SHOP, GameState.BUILD_MENU):
+                self.on_state_change(GameState.GAME)
+            elif state == GameState.GAME:
                 self.on_state_change(GameState.PAUSE_MENU)
             return
 

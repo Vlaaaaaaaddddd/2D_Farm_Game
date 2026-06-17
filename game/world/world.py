@@ -40,6 +40,17 @@ class World:
         self._grid = [[CellType[cell_name] for cell_name in row] for row in data["grid"]]
         self._plant_age = data["plant_age"]
         self.active_crops = {tuple(pos) for pos in data.get("active_crops", [])}
+        self._restore_scarecrow_protectors()
+
+    def _restore_scarecrow_protectors(self) -> None:
+        """Восстановить пугал"""
+        self.protectors = [
+            protector for protector in self.protectors
+            if not isinstance(protector, Scarecrow)
+        ]
+        for x, y, cell in self.iter_cells():
+            if cell == CellType.SCARECROW:
+                self.register_protector(Scarecrow(x, y))
 
     @property
     def rows(self) -> int:
@@ -129,7 +140,7 @@ class World:
         return 0 <= x < self._cols and 0 <= y < self._rows
 
     def register_protector(self, protector) -> None:
-        """Добавить защитника грядок (пугало, игрок и т.д.)."""
+        """Добавить защитника грядок"""
         self.protectors.append(protector)
     
     def is_area_protected(self, x: int, y: int, default_radius: int) -> bool:

@@ -62,6 +62,12 @@ class Messages:
     CROP_HARVESTED_SINGULAR = "Собрано {} семя и 1 дерево"
     DESTROYED = "Разрушено"
 
+    # Сохранение
+    GAME_SAVED = "Игра сохранена"
+    GAME_LOADED = "Игра загружена"
+    NO_SAVE_FILE = "Нет доступных сохранений"
+    LOAD_FAILED = "Не удалось загрузить: {}"
+
     # Погода 
     WEATHER_STANDARD = "Погода нормализовалась."
     WEATHER_RAIN = "Начался проливной дождь. Урожай растет быстрее!"

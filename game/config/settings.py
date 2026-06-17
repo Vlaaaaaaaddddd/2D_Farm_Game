@@ -62,6 +62,9 @@ BIRD_SPAWN = BIRD_SPAWNS[0]  # первая точка
 BIRD_MOVE_INTERVAL = 15
 BIRD_PROTECTION_RADIUS = 1  # радиус, на котором птица не нападает на грядки
 
+# Постройки
+SCARECROW_PROTECTION_RADIUS = 2
+
 # Boids птиц
 BIRD_BOID_SEPARATION_RADIUS = 3.0
 BIRD_BOID_PERCEPTION_RADIUS = 8.0

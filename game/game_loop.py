@@ -11,22 +11,31 @@ from game.config import (
 class GameLoop:
     """Обновление состояния игры"""
 
-    def __init__(self, session: GameSession):
+    def __init__(self, session: GameSession | None = None):
         self.session = session
-        self.state = GameState.GAME
+        self.state = GameState.GAME if session else GameState.MAIN_MENU
         self.tick = 0
         self.running = True
 
     def set_state(self, state: GameState) -> None:
         self.state = state
 
+    def set_session(self, session: GameSession) -> None:
+        self.session = session
+        self.tick = 0
+
     def tick_frame(self, dt: float) -> None:
+        self.dt = dt
+        if self.session is None:
+            return
         self.tick += 1
-        self.dt = dt 
         self.update(dt)
 
     def update(self, dt: float) -> None:
         session = self.session
+        if session is None:
+            return
+
         session.event_manager.clear_old()
 
         if self.state != GameState.GAME:

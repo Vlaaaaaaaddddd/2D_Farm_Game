@@ -67,6 +67,29 @@ def test_update_runs_simulation_in_game_state(game_loop):
     pest_bird_flock.birds[0].update.assert_called_once()
 
 
+def test_set_session_resets_tick(game_loop):
+    loop, _, _, _, _, _ = game_loop
+    loop.tick = 42
+
+    new_session = GameSession(
+        world=MagicMock(),
+        player=MagicMock(),
+        renderer=MagicMock(),
+        merchant_menu=MagicMock(),
+        build_menu=MagicMock(),
+        event_manager=MagicMock(),
+        weather=MagicMock(),
+        merchant_group=MagicMock(merchants=[]),
+        pest_bird_flock=MagicMock(birds=[]),
+        npcs=[],
+        input_handler=MagicMock(),
+    )
+    loop.set_session(new_session)
+
+    assert loop.tick == 0
+    assert loop.session is new_session
+
+
 def test_weather_and_forest_skip_tick_zero_and_run_on_interval(game_loop):
     loop, world, weather, merchant, pest_bird_flock, _ = game_loop
     loop.state = GameState.GAME

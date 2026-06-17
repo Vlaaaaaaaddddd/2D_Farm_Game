@@ -11,7 +11,8 @@ from game.config import (
     SCREEN_WIDTH_CELLS,
     SOUND_DIR,
     GameState,
-    MainMenuAction, 
+    MainMenuAction,
+    Messages,
 )
 from game.game_loop import GameLoop
 from game.core import FpsCounter
@@ -34,17 +35,9 @@ class Game:
         
         self.main_menu = MainMenu(self.screen)
         self.pause_menu = PauseMenu(self.screen)
-        self.loop = GameLoop(build_game_session(
-            self.screen, 
-            on_state_change=self._set_state,
-            pause_menu=self.pause_menu,
-            on_save=self.save_game
-            ))
+        self.loop = GameLoop()
         self.loop.state = GameState.MAIN_MENU
         self.fps_counter = FpsCounter()
-
-        
-    
     @property
     def session(self): return self.loop.session
 
@@ -88,26 +81,36 @@ class Game:
         self.loop.set_state(state)
 
     def save_game(self) -> None:
-        SaveSystem.save_game(self.loop.session)
-        print("Сохранено")
-    
-    def load_game(self) -> None:
-        if not SaveSystem.save_exists():
-            print("Нет доступных сохранений")
+        session = self.loop.session
+        if session is None:
             return
-            
+        SaveSystem.save_game(session)
+        session.event_manager.add(Messages.GAME_SAVED, "success")
+
+    def load_game(self) -> bool:
+        if not SaveSystem.save_exists():
+            session = self.loop.session
+            if session is not None:
+                session.event_manager.add(Messages.NO_SAVE_FILE, "error")
+            return False
+
         try:
             save_data = SaveSystem.load_game()
-            self.loop.session = build_game_session(
-                self.screen, 
+            session = build_game_session(
+                self.screen,
                 on_state_change=self._set_state,
                 pause_menu=self.pause_menu,
-                on_save=self.save_game, 
-                save_data=save_data
+                on_save=self.save_game,
+                save_data=save_data,
             )
-            print("Игра загружена")
+            self.loop.set_session(session)
+            session.event_manager.add(Messages.GAME_LOADED, "success")
+            return True
         except Exception as e:
-            print(f"Не удалось загрузить: {e}")
+            session = self.loop.session
+            if session is not None:
+                session.event_manager.add(Messages.LOAD_FAILED.format(e), "error")
+            return False
 
     def run(self) -> None:
         while self.loop.running:
@@ -141,17 +144,18 @@ class Game:
             self._quit_game()
 
     def _setup_new_game_session(self) -> None:
-        self.loop.session = build_game_session(
-            self.screen, 
+        session = build_game_session(
+            self.screen,
             on_state_change=self._set_state,
             pause_menu=self.pause_menu,
-            on_save=self.save_game
+            on_save=self.save_game,
         )
+        self.loop.set_session(session)
         self._set_state(GameState.GAME)
 
     def _load_game_session(self) -> None:
-        self.load_game()
-        self._set_state(GameState.GAME)
+        if self.load_game():
+            self._set_state(GameState.GAME)
 
     def _quit_game(self) -> None:
         self.loop.running = False

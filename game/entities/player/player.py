@@ -26,13 +26,18 @@ class Player:
     def to_dict(self) -> dict:
         return {
             "position": {"x": self._x, "y": self._y},
-            "inventory": self._storage.to_dict()
+            "inventory": self._storage.to_dict(),
+            "selected_building": (
+                self.selected_building.name if self.selected_building else None
+            ),
         }
 
     def from_dict(self, data: dict) -> None:
         self._x = data["position"]["x"]
         self._y = data["position"]["y"]
         self._storage.from_dict(data["inventory"])
+        building = data.get("selected_building")
+        self.selected_building = CellType[building] if building else None
 
     @property
     def x(self) -> int:

@@ -18,7 +18,11 @@ class SleepState(State):
         self.sleep_timer = 0
 
     def enter(self, **kwargs) -> None:
-        self.sleep_timer = random.randint(MERCHANT_SLEEP_MIN, MERCHANT_SLEEP_MAX)
+        sleep_timer = kwargs.get("sleep_timer")
+        if sleep_timer is not None:
+            self.sleep_timer = sleep_timer
+        else:
+            self.sleep_timer = random.randint(MERCHANT_SLEEP_MIN, MERCHANT_SLEEP_MAX)
 
     def update(self) -> None:
         weather = self.merchant.weather_system.current_weather
