@@ -1,3 +1,4 @@
+import os
 # Меню
 MENU_BORDER_WIDTH = 3
 MENU_TITLE_Y_OFFSET = 40
@@ -56,6 +57,25 @@ ASSETS_DIR = "game/assets/images"
 SOUND_DIR = "game/assets/sounds"
 BGMUSIC_FILE = "background.mp3"
 BGMUSIC_VOLUME = 0.5
+
+SFX_VOLUME = 0.7
+
+SFX_MAPPING = {
+    "chop": os.path.join(SOUND_DIR, "chop.wav"),
+    "seed": os.path.join(SOUND_DIR, "seed.wav"),
+    "build": os.path.join(SOUND_DIR, "build.wav"),
+    "destroy": os.path.join(SOUND_DIR, "destroy.wav"),
+    "attack": os.path.join(SOUND_DIR, "attack.wav"),
+    "choose": os.path.join(SOUND_DIR, "choose.wav"),
+    "error": os.path.join(SOUND_DIR, "error.wav"),
+}
+
+COMMAND_SFX = {
+    "place_building": "build",
+    "destroy_building": "destroy",
+    "plant_seed": "seed",
+    "action_primary": "chop",
+}
 
 # ТЕКСТУРЫ
 TEXTURE_FILES = {

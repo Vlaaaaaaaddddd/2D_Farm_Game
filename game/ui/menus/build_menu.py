@@ -12,8 +12,14 @@ from game.config.recipes import BUILD_RECIPES
 from game.entities import Player
 
 class BuildMenu(BaseMenu):
-    def __init__(self, screen: pygame.Surface):
-        super().__init__(screen, width=MINI_MENUS_WIDTH, height=MINI_MENUS_HIGHT, title="СТРОИТЕЛЬСТВО")
+    def __init__(self, screen: pygame.Surface, sound_manager):
+        super().__init__(
+            screen,
+            width=MINI_MENUS_WIDTH,
+            height=MINI_MENUS_HIGHT,
+            title="СТРОИТЕЛЬСТВО",
+            sound_manager=sound_manager,
+        )
         self.recipes = list(BUILD_RECIPES.items()) 
 
     def handle_input(self, event: pygame.event.Event, player: Player) -> Optional[Tuple[bool, str]]:
@@ -26,9 +32,11 @@ class BuildMenu(BaseMenu):
             
             # Проверка молотка
             if cell_type != CellType.FARM_PLOT and not player.has_hummer:
+                self.sound_manager.play("error")
                 return False, "Нужен молоток!"
                 
             player.selected_building = cell_type
+            self.sound_manager.play("choose")
             return True, f"Выбран чертеж: {recipe.name}"
         return None
 

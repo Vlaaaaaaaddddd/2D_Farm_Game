@@ -10,10 +10,11 @@ if TYPE_CHECKING:
 
 
 class PestBird(NPC):
-    def __init__(self, x: int, y: int, world, weather_system):
+    def __init__(self, x: int, y: int, world, weather_system, sound_manager):
         super().__init__(x, y)
         self.world = world
         self.weather_system = weather_system
+        self.sound_manager = sound_manager
         self.pathfinder = PathFinder(world)
 
         self.add_states({

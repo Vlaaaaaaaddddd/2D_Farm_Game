@@ -19,8 +19,14 @@ class MerchantMenu(BaseMenu):
     Меню торговца
     """
 
-    def __init__(self, screen: pygame.Surface):
-        super().__init__(screen, width=MINI_MENUS_WIDTH, height=MINI_MENUS_HIGHT, title="ТОРГОВЕЦ")
+    def __init__(self, screen: pygame.Surface, sound_manager):
+        super().__init__(
+            screen,
+            width=MINI_MENUS_WIDTH,
+            height=MINI_MENUS_HIGHT,
+            title="ТОРГОВЕЦ",
+            sound_manager=sound_manager,
+        )
         self.shop_items = SHOP_ITEMS
 
     def prepare_open(self) -> None:
@@ -48,8 +54,11 @@ class MerchantMenu(BaseMenu):
         if event.key == pygame.K_SPACE:
             item: ShopItem = self.shop_items[self.selected_index]
             if item.is_buyable():
-                return player.buy_item(item)
-            return player.sell_resource(item)
+                result = player.buy_item(item)
+            else:
+                result = player.sell_resource(item)
+            self.sound_manager.play("error" if not result[0] else "choose")
+            return result
 
 
         return None

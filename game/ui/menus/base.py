@@ -20,11 +20,13 @@ class BaseMenu:
         width: int,
         height: int,
         title: str,
+        sound_manager,
     ):
         self.screen: pygame.Surface = screen
         self.width: int = width
         self.height: int = height
         self.title: str = title
+        self.sound_manager = sound_manager
         self.selected_index: int = 0
         self.x: int = (SCREEN_WIDTH_CELLS*CELL - width) // 2
         self.y: int = (SCREEN_HEIGHT_CELLS*CELL - height) // 2
@@ -37,6 +39,7 @@ class BaseMenu:
     def move_selection(self, delta: int, count: int) -> None:
         """Переместить выделение"""
         self.selected_index = (self.selected_index + delta) % count
+        self.sound_manager.play("choose")
 
     def _draw_overlay(self) -> None:
         """Затенение фона"""

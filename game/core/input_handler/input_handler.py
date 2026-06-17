@@ -1,8 +1,7 @@
-"""Обработчик ввода игрока на основе команд."""
 from typing import Optional, Tuple
 import pygame
 
-from game.config import GameState, PauseMenuAction, GAME_KEYBINDS, TOGGLE_STATE_KEY
+from game.config import GameState, PauseMenuAction, GAME_KEYBINDS, TOGGLE_STATE_KEY, COMMAND_SFX
 from game.entities import Player
 from game.entities.npc import Merchant
 from game.core.interfaces import IWorld, IEventManager, IStateHandler
@@ -31,8 +30,10 @@ class InputHandler:
         pause_menu: PauseMenu,
         on_save,
         on_state_change: IStateHandler,
+        on_toggle_music,
         event_manager: IEventManager,
         npcs: list,
+        sound_manager,
     ):
         self.player = player
         self.world = world
@@ -41,8 +42,10 @@ class InputHandler:
         self.pause_menu = pause_menu
         self.on_save = on_save
         self.on_state_change = on_state_change
+        self.on_toggle_music = on_toggle_music
         self.event_manager = event_manager
         self.npcs = npcs or []
+        self.sound_manager = sound_manager
 
         # Реестр команд
         self.registry = CommandRegistry()
@@ -68,6 +71,20 @@ class InputHandler:
             return
         event_type = "success" if result[0] else "error"
         self.event_manager.add(result[1], event_type)
+
+    def _play_result_sfx(
+        self,
+        result: Optional[Tuple[bool, str]],
+        command_key: str | None = None,
+    ) -> None:
+        if not isinstance(result, tuple) or len(result) < 2:
+            return
+        if result[0]:
+            sfx = COMMAND_SFX.get(command_key) if command_key else None
+            if sfx:
+                self.sound_manager.play(sfx)
+        else:
+            self.sound_manager.play("error")
 
     def _merchants(self) -> list[Merchant]:
         return [npc for npc in self.npcs if isinstance(npc, Merchant)]
@@ -122,7 +139,9 @@ class InputHandler:
 
         merchant = min(merchants, key=lambda m: m.distance_to(self.player))
         success, message = merchant.try_open_shop(self.player)
-        self._add_event_from_result((success, message))
+        result = (success, message)
+        self._add_event_from_result(result)
+        self._play_result_sfx(result)
 
         if success:
             self.on_state_change(GameState.SHOP)
@@ -135,6 +154,7 @@ class InputHandler:
         if command_key:
             result = self.registry.execute(command_key)
             self._add_event_from_result(result)
+            self._play_result_sfx(result, command_key)
 
 
     def _handle_shop_input(self, event: pygame.event.Event) -> None:
@@ -148,5 +168,7 @@ class InputHandler:
         elif action == PauseMenuAction.SAVE_GAME:
             self.on_save()
             self.on_state_change(GameState.GAME)
+        elif action == PauseMenuAction.TOGGLE_MUSIC:
+            self.on_toggle_music()
         elif action == PauseMenuAction.QUIT_TO_MAIN_MENU:
             self.on_state_change(GameState.MAIN_MENU)

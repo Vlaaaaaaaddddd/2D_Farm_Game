@@ -39,6 +39,8 @@ def build_game_session(
     on_state_change: Callable[[GameState], None],
     pause_menu,
     on_save,
+    on_toggle_music,
+    sound_manager,
     save_data: dict = None,
 ) -> GameSession:
 
@@ -58,8 +60,8 @@ def build_game_session(
     world.register_protector(player)
 
     renderer = Renderer(screen)
-    merchant_menu = MerchantMenu(screen)
-    build_menu = BuildMenu(screen)
+    merchant_menu = MerchantMenu(screen, sound_manager=sound_manager)
+    build_menu = BuildMenu(screen, sound_manager=sound_manager)
     event_manager = EventManager()
 
     weather = WeatherSystem(event_manager)
@@ -67,7 +69,7 @@ def build_game_session(
         weather.from_dict(save_data["weather"])
 
     merchant_group = MerchantGroup.create(world, weather)
-    pest_bird_flock = PestBirdFlock.create(world, weather)
+    pest_bird_flock = PestBirdFlock.create(world, weather, sound_manager=sound_manager)
     if save_data:
         if "merchants" in save_data:
             merchant_group.from_dict(save_data["merchants"])
@@ -83,8 +85,10 @@ def build_game_session(
         pause_menu=pause_menu,
         on_save=on_save,
         on_state_change=on_state_change,
+        on_toggle_music=on_toggle_music,
         event_manager=event_manager,
         npcs=npcs,
+        sound_manager=sound_manager,
     )
 
     return GameSession(

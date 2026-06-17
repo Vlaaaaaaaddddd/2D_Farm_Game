@@ -25,7 +25,7 @@ class PestBirdFlock:
             bird.from_dict(data)
 
     @staticmethod
-    def create(world, weather) -> "PestBirdFlock":
+    def create(world, weather, sound_manager) -> "PestBirdFlock":
         steering = BoidSteering(
             separation_radius=BIRD_BOID_SEPARATION_RADIUS,
             perception_radius=BIRD_BOID_PERCEPTION_RADIUS,
@@ -34,7 +34,10 @@ class PestBirdFlock:
             weight_cohesion=BIRD_BOID_WEIGHT_COHESION,
         )
         flock = PestBirdFlock(
-            birds=[PestBird(x, y, world, weather) for x, y in BIRD_SPAWNS],
+            birds=[
+                PestBird(x, y, world, weather, sound_manager=sound_manager)
+                for x, y in BIRD_SPAWNS
+            ],
             boids=BirdFlock(steering),
         )
         for bird in flock.birds:

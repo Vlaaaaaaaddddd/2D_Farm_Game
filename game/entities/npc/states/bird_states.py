@@ -107,6 +107,7 @@ class BirdAttackState(BaseMoveState):
         """Как только дошли до цели, атакуем и уходим"""
         if self.target_pos:
             self.npc.world.destroy_crop(*self.target_pos)
+            self.npc.sound_manager.play("attack")
         self.npc.fsm.set_state("walk")
 
     def exit(self) -> None:

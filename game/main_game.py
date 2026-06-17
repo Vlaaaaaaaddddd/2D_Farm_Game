@@ -15,7 +15,7 @@ from game.config import (
     Messages,
 )
 from game.game_loop import GameLoop
-from game.core import FpsCounter
+from game.core import FpsCounter, SoundManager
 from game.save_system import SaveSystem
 
 
@@ -31,10 +31,12 @@ class Game:
         )
         pygame.display.set_caption("Sberma Farm")
         self.clock = pygame.time.Clock()
+        self.sound_manager = SoundManager()
         self._load_music()
+        self.music_enabled = True
         
-        self.main_menu = MainMenu(self.screen)
-        self.pause_menu = PauseMenu(self.screen)
+        self.main_menu = MainMenu(self.screen, sound_manager=self.sound_manager)
+        self.pause_menu = PauseMenu(self.screen, sound_manager=self.sound_manager)
         self.loop = GameLoop()
         self.loop.state = GameState.MAIN_MENU
         self.fps_counter = FpsCounter()
@@ -76,6 +78,18 @@ class Game:
             pygame.mixer.music.set_volume(BGMUSIC_VOLUME)
         except pygame.error as e:
             print(f"Не удалось загрузить музыку: {e}")
+        
+    def toggle_music(self) -> None:
+        """Вкл/выкл музыки"""
+        self.music_enabled = not self.music_enabled
+        
+        if self.music_enabled:
+            pygame.mixer.music.unpause()
+        else:
+            pygame.mixer.music.pause()
+
+        self.main_menu.set_music_text(self.music_enabled)
+        self.pause_menu.set_music_text(self.music_enabled)
 
     def _set_state(self, state) -> None:
         self.loop.set_state(state)
@@ -101,6 +115,8 @@ class Game:
                 on_state_change=self._set_state,
                 pause_menu=self.pause_menu,
                 on_save=self.save_game,
+                on_toggle_music=self.toggle_music,
+                sound_manager=self.sound_manager,
                 save_data=save_data,
             )
             self.loop.set_session(session)
@@ -140,6 +156,8 @@ class Game:
             self._setup_new_game_session()
         elif action == MainMenuAction.LOAD_EXISTING_GAME:
             self._load_game_session()
+        elif action == MainMenuAction.TOGGLE_MUSIC: 
+            self.toggle_music()
         elif action == MainMenuAction.QUIT_APPLICATION:
             self._quit_game()
 
@@ -149,6 +167,8 @@ class Game:
             on_state_change=self._set_state,
             pause_menu=self.pause_menu,
             on_save=self.save_game,
+            on_toggle_music=self.toggle_music,
+            sound_manager=self.sound_manager,
         )
         self.loop.set_session(session)
         self._set_state(GameState.GAME)

@@ -22,12 +22,6 @@ class GameState(Enum):
     BUILD_MENU = 3
     PAUSE_MENU = 4
 
-class PauseMenuAction(Enum):
-    NONE = 0
-    RESUME = 1
-    SAVE_GAME = 2
-    QUIT_TO_MAIN_MENU = 3
-
 class PlantStage(Enum):
     NONE = -1
     STAGE_1 = 0
@@ -55,4 +49,12 @@ class MainMenuAction(Enum):
     START_NEW_GAME = 1
     LOAD_EXISTING_GAME = 2
     QUIT_APPLICATION = 3
+    TOGGLE_MUSIC = 4
 
+
+class PauseMenuAction(Enum):
+    NONE = 0
+    RESUME = 1
+    SAVE_GAME = 2
+    QUIT_TO_MAIN_MENU = 3
+    TOGGLE_MUSIC = 4
