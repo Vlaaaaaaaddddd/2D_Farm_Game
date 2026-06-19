@@ -1,4 +1,3 @@
-"""Перечисления игры"""
 from enum import Enum
 
 
@@ -21,6 +20,7 @@ class GameState(Enum):
     SHOP = 2
     BUILD_MENU = 3
     PAUSE_MENU = 4
+    INTRO = 5
 
 class PlantStage(Enum):
     NONE = -1

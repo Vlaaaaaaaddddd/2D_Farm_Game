@@ -1,7 +1,7 @@
 import pygame
 
 from game.bootstrap import build_game_session
-from game.ui import MainMenu, PauseMenu
+from game.ui import MainMenu, PauseMenu, IntroCutscene
 from game.config import (
     BGMUSIC_FILE,
     BGMUSIC_VOLUME,
@@ -10,6 +10,9 @@ from game.config import (
     SCREEN_HEIGHT_CELLS,
     SCREEN_WIDTH_CELLS,
     SOUND_DIR,
+    INPUT_REPEAT_DELAY,
+    INPUT_REPEAT_INTERVAL,
+    INTRO_SLIDES,
     GameState,
     MainMenuAction,
     Messages,
@@ -37,9 +40,14 @@ class Game:
         
         self.main_menu = MainMenu(self.screen, sound_manager=self.sound_manager)
         self.pause_menu = PauseMenu(self.screen, sound_manager=self.sound_manager)
+
+        self.intro_cutscene = IntroCutscene(self.screen, INTRO_SLIDES)
+
         self.loop = GameLoop()
         self.loop.state = GameState.MAIN_MENU
         self.fps_counter = FpsCounter()
+
+        pygame.key.set_repeat(INPUT_REPEAT_DELAY, INPUT_REPEAT_INTERVAL)
     @property
     def session(self): return self.loop.session
 
@@ -127,6 +135,20 @@ class Game:
             if session is not None:
                 session.event_manager.add(Messages.LOAD_FAILED.format(e), "error")
             return False
+        
+    def _setup_new_game_session(self) -> None:
+        self.intro_cutscene.reset()
+        session = build_game_session(
+            self.screen,
+            on_state_change=self._set_state,
+            pause_menu=self.pause_menu,
+            on_save=self.save_game,
+            on_toggle_music=self.toggle_music,
+            intro_cutscene=self.intro_cutscene,
+            sound_manager=self.sound_manager,
+        )
+        self.loop.set_session(session)
+        self._set_state(GameState.INTRO)
 
     def run(self) -> None:
         while self.loop.running:
@@ -161,18 +183,6 @@ class Game:
         elif action == MainMenuAction.QUIT_APPLICATION:
             self._quit_game()
 
-    def _setup_new_game_session(self) -> None:
-        session = build_game_session(
-            self.screen,
-            on_state_change=self._set_state,
-            pause_menu=self.pause_menu,
-            on_save=self.save_game,
-            on_toggle_music=self.toggle_music,
-            sound_manager=self.sound_manager,
-        )
-        self.loop.set_session(session)
-        self._set_state(GameState.GAME)
-
     def _load_game_session(self) -> None:
         if self.load_game():
             self._set_state(GameState.GAME)
@@ -183,6 +193,8 @@ class Game:
     def _draw(self) -> None:
         if self.loop.state == GameState.MAIN_MENU:
             self.main_menu.draw()
+        elif self.loop.state == GameState.INTRO:
+            self.intro_cutscene.draw()
         else:
             self.renderer.render_frame(
                 world=self.world,

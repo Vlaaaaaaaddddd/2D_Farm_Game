@@ -1,4 +1,3 @@
-"""Класс игрока."""
 import random
 from typing import Optional, Tuple
 

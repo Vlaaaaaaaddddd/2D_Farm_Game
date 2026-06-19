@@ -1,15 +1,11 @@
 import pygame
 from game.config import (
     COLORS,
-    CELL,
-    SCREEN_WIDTH_CELLS,
-    SCREEN_HEIGHT_CELLS,
     MENU_ITEM_X_OFFSET,
     MENU_ITEM_Y_OFFSET,
     MENU_ITEM_Y_START,
     MINI_MENUS_HIGHT, 
     MINI_MENUS_WIDTH,
-    MainMenuAction,
     PauseMenuAction
 )
 from game.ui.menus.base import BaseMenu

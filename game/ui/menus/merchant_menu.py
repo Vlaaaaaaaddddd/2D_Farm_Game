@@ -1,4 +1,3 @@
-"""Меню торговца: магазин и крафт"""
 from typing import Literal, Optional, Tuple
 import pygame
 

@@ -5,7 +5,6 @@ from game.core.perlin_noise import PerlinNoise
 
 @pytest.fixture
 def deterministic_perlin(monkeypatch):
-    """Фиксирует таблицу перестановок для воспроизводимых результатов."""
     monkeypatch.setattr(
         "game.core.perlin_noise.perlin_noise.random.shuffle",
         lambda permutation: None,

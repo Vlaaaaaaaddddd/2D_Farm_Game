@@ -1,4 +1,3 @@
-"""Класс торговца (Merchant NPC)."""
 from typing import Tuple, TYPE_CHECKING
 
 from game.entities.npc.base import NPC
@@ -17,7 +16,7 @@ class Merchant(NPC):
     NPC Торговец
     """
 
-    def __init__(self, x: int, y: int, world: "IWorld", weather_system: "WeatherSystem"):
+    def __init__(self, x: int, y: int, world: "IWorld", weather_system):
         super().__init__(x, y)
 
         self._sleep_point: Tuple[int, int] = (x, y)

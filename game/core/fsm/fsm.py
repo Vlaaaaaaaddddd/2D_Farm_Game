@@ -1,6 +1,3 @@
-"""Конечный автомат (FSM)."""
-
-
 class FSM:
     """
     Finite State Machine

@@ -1,4 +1,3 @@
-"""Рецепты крафта и товары магазина."""
 from dataclasses import dataclass
 from typing import Optional
 from game.config.enums import CellType, ResourceType

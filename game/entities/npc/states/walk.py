@@ -1,4 +1,3 @@
-"""Состояние WALK — торговец гуляет."""
 import random
 from typing import TYPE_CHECKING, List, Tuple
 

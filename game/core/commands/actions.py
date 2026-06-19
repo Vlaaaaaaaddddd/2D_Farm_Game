@@ -1,4 +1,3 @@
-"""Команды действий игрока."""
 from typing import Optional, Tuple
 
 from game.core.commands.base import Command

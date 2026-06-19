@@ -1,4 +1,3 @@
-"""Базовый класс для команд."""
 from abc import ABC, abstractmethod
 from typing import Optional, Tuple
 

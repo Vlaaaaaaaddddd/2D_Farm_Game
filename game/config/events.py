@@ -1,4 +1,3 @@
-"""Система игровых событий."""
 from dataclasses import dataclass
 from time import time
 from typing import Literal

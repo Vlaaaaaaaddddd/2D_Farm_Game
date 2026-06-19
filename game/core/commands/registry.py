@@ -1,4 +1,3 @@
-"""Реестр команд для регистрации и выполнения действий."""
 from typing import Callable, Dict, Optional, Tuple
 
 from game.core.commands.base import Command

@@ -1,10 +1,3 @@
-"""Настройки и баланс игры."""
-
-# ВИДЕО
-# Размеры окна
-SCREEN_WIDTH_CELLS = 15  
-SCREEN_HEIGHT_CELLS = 8
-
 # Размеры мира
 WORLD_WIDTH_CELLS = 50
 WORLD_HEIGHT_CELLS = 50

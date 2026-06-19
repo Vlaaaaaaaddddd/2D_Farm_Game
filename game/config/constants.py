@@ -1,4 +1,12 @@
 import os
+
+# Размеры окна
+SCREEN_WIDTH_CELLS = 11
+SCREEN_HEIGHT_CELLS = 7
+
+# Управление
+INPUT_REPEAT_DELAY = 250     # Задержка перед началом повтора
+INPUT_REPEAT_INTERVAL = 80   # Интервал между повторами
 # Меню
 MENU_BORDER_WIDTH = 3
 MENU_TITLE_Y_OFFSET = 40
@@ -94,3 +102,8 @@ TEXTURE_FILES = {
     'scarecrow': 'scarecrow.png',
     
 }
+
+INTRO_SLIDES = [
+    os.path.join(ASSETS_DIR, "story_1.jpg"),
+    os.path.join(ASSETS_DIR, "story_2.jpg")
+]

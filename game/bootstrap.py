@@ -40,6 +40,7 @@ def build_game_session(
     pause_menu,
     on_save,
     on_toggle_music,
+    intro_cutscene,
     sound_manager,
     save_data: dict = None,
 ) -> GameSession:
@@ -86,6 +87,7 @@ def build_game_session(
         on_save=on_save,
         on_state_change=on_state_change,
         on_toggle_music=on_toggle_music,
+        intro_cutscene=intro_cutscene,
         event_manager=event_manager,
         npcs=npcs,
         sound_manager=sound_manager,

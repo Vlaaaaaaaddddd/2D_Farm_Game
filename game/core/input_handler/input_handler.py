@@ -31,6 +31,7 @@ class InputHandler:
         on_save,
         on_state_change: IStateHandler,
         on_toggle_music,
+        intro_cutscene,
         event_manager: IEventManager,
         npcs: list,
         sound_manager,
@@ -43,6 +44,7 @@ class InputHandler:
         self.on_save = on_save
         self.on_state_change = on_state_change
         self.on_toggle_music = on_toggle_music
+        self.intro_cutscene = intro_cutscene
         self.event_manager = event_manager
         self.npcs = npcs or []
         self.sound_manager = sound_manager
@@ -93,6 +95,11 @@ class InputHandler:
         """
         Обработать событие
         """
+
+        if state == GameState.INTRO:
+            self._handle_intro_input(event)
+            return
+        
         if event.type != pygame.KEYDOWN:
             return
 
@@ -172,3 +179,12 @@ class InputHandler:
             self.on_toggle_music()
         elif action == PauseMenuAction.QUIT_TO_MAIN_MENU:
             self.on_state_change(GameState.MAIN_MENU)
+
+    def _handle_intro_input(self, event: pygame.event.Event) -> None:
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                if self.intro_cutscene:
+                    is_finished = self.intro_cutscene.advance()
+                    
+                    if is_finished:
+                        self.on_state_change(GameState.GAME)

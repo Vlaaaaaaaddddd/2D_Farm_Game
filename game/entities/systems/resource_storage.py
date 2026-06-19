@@ -1,4 +1,3 @@
-"""Хранение и управление ресурсами игрока."""
 from dataclasses import dataclass, field
 from typing import Tuple
 

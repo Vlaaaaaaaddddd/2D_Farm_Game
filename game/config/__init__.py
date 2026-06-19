@@ -83,6 +83,8 @@ __all__ = [
     "GameEvent",
     "EventManager",
     # UI / assets
+    "INPUT_REPEAT_DELAY",
+    "INPUT_REPEAT_INTERVAL",
     "MENU_BORDER_WIDTH",
     "MENU_TITLE_Y_OFFSET",
     "MENU_HINT_Y_OFFSET",

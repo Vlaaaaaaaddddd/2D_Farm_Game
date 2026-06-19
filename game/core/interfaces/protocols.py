@@ -1,4 +1,3 @@
-"""Интерфейсы (Protocol) для основных компонентов игры."""
 from typing import Iterator, Optional, Protocol, Tuple
 
 from game.config.enums import CellType, GameState

@@ -7,12 +7,10 @@ from game.config import (
     MENU_ITEM_X_OFFSET,
     MENU_ITEM_Y_OFFSET,
     MENU_ITEM_Y_START,
-    GameState, 
     MainMenuAction
 )
 from game.ui.menus.base import BaseMenu
 from game.save_system import SaveSystem
-from typing import Optional
 
 class MainMenu(BaseMenu):
     """Класс главного меню"""

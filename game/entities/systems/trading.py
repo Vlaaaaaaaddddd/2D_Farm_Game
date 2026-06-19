@@ -1,4 +1,3 @@
-"""Система торговли (магазин)"""
 from typing import Tuple
 
 from game.config.enums import ResourceType

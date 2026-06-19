@@ -1,4 +1,3 @@
-"""Алгоритм A* для поиска кратчайшего пути."""
 import heapq
 from typing import List, Tuple, Optional, Dict
 

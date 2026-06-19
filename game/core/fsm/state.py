@@ -1,4 +1,3 @@
-"""Базовый интерфейс состояния FSM."""
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
