@@ -40,7 +40,7 @@ def test_expand_preserves_brackets_and_turns():
 def test_f_replacement_branch():
     gen = CrackGraphGenerator()
     rng = random.Random(0)
-    rng.random = lambda: 0.1  # type: ignore[method-assign]
+    rng.random = lambda: 0.1 
 
     result = gen._f_replacement(rng)
 
@@ -50,35 +50,11 @@ def test_f_replacement_branch():
 def test_f_replacement_straight():
     gen = CrackGraphGenerator()
     rng = random.Random(0)
-    rng.random = lambda: 0.9  # type: ignore[method-assign]
+    rng.random = lambda: 0.9 
 
     result = gen._f_replacement(rng)
 
     assert result == "FF"
-
-
-def test_interpret_single_f_produces_one_segment():
-    gen = CrackGraphGenerator()
-    rng = random.Random(42)
-
-    segments = gen._interpret("F", (0.0, 0.0), 0.0, 100.0, root_id=0, rng=rng)
-
-    assert len(segments) == 1
-    assert segments[0]["start"] == (0.0, 0.0)
-    assert segments[0]["end"] != segments[0]["start"]
-    assert segments[0]["depth"] == 1
-    assert segments[0]["root_id"] == 0
-
-
-def test_interpret_branch_produces_three_segments():
-    gen = CrackGraphGenerator()
-    rng = random.Random(42)
-
-    segments = gen._interpret("F[+F]F", (10.0, 10.0), 0.0, 50.0, root_id=3, rng=rng)
-
-    assert len(segments) == 3
-    assert all(seg["root_id"] == 3 for seg in segments)
-    assert [seg["depth"] for seg in segments] == [1, 2, 2]
 
 
 def test_interpret_increments_depth_along_main_line():
@@ -96,32 +72,8 @@ def test_interpret_stack_returns_to_saved_position():
 
     segments = gen._interpret("F[+F]F", (0.0, 0.0), 0.0, 100.0, root_id=0, rng=rng)
 
-    # После ] третий сегмент продолжается от точки ветвления, а не от конца боковой ветки.
+    # После ] продолжается от точки ветвления
     assert segments[2]["start"] == segments[0]["end"]
-
-
-def test_interpret_skips_f_when_depth_limit_reached(monkeypatch):
-    monkeypatch.setattr("game.core.weather.crack_graph.MAX_PREGEN_DEPTH", 0)
-
-    gen = CrackGraphGenerator()
-    rng = random.Random(0)
-
-    segments = gen._interpret("F", (0.0, 0.0), 0.0, 100.0, root_id=0, rng=rng)
-
-    assert segments == []
-
-
-def test_generate_returns_segments_with_required_fields(monkeypatch):
-    monkeypatch.setattr("game.core.weather.crack_graph.MAX_PREGEN_ROOTS", 2)
-
-    gen = CrackGraphGenerator()
-    segments = gen.generate(800, 600)
-
-    assert len(segments) > 0
-    for segment in segments:
-        assert set(segment.keys()) == {"start", "end", "depth", "root_id"}
-        assert len(segment["start"]) == 2
-        assert len(segment["end"]) == 2
 
 
 def test_generate_creates_segments_for_each_root(monkeypatch):

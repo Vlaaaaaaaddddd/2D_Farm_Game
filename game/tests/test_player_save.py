@@ -21,12 +21,12 @@ def test_player_load_restores_selected_building():
             "coins": 3,
             "tools": {"hoe": True, "hummer": False},
         },
-        "selected_building": "FENCE",
+        "selected_building": "FARM_PLOT",
     })
 
     assert player.x == 5
     assert player.y == 7
-    assert player.selected_building == CellType.FENCE
+    assert player.selected_building == CellType.FARM_PLOT
 
 
 def test_player_load_without_selected_building_defaults_to_none():

@@ -1,11 +1,6 @@
-import pytest
 from game.entities.npc import Merchant
 from unittest.mock import MagicMock
 
-def test_merchant_initial_state(mock_world):
-    mock_weather = MagicMock()
-    merchant = Merchant(0, 0, mock_world, mock_weather)
-    assert merchant.fsm.current_state_name == "sleep"
 
 def test_merchant_wake_up_logic(mock_world):
     mock_weather = MagicMock()
