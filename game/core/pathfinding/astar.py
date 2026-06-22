@@ -1,5 +1,4 @@
 import heapq
-from typing import List, Tuple, Optional, Dict
 
 from game.config.enums import CellType
 
@@ -14,9 +13,9 @@ class PathFinder:
 
     def find_path(
         self,
-        start: Tuple[int, int],
-        end: Tuple[int, int]
-    ) -> Optional[List[Tuple[int, int]]]:
+        start: tuple,
+        end: tuple
+    ) -> list:
 
         start_cell = self.world.get_cell(*start)
         end_cell = self.world.get_cell(*end)
@@ -26,8 +25,8 @@ class PathFinder:
 
         open_set = []
         heapq.heappush(open_set, (0, start[0], start[1]))
-        came_from: Dict[Tuple[int, int], Tuple[int, int]] = {}
-        g_score: Dict[Tuple[int, int], int] = {start: 0}
+        came_from = {}
+        g_score = {start: 0} #стоимость пути до точки
         
         while open_set:
             # Достань точку с наименьшим f_score
@@ -60,19 +59,18 @@ class PathFinder:
         return None
 
 
-    def _heuristic(self, a: Tuple[int, int], b: Tuple[int, int]) -> int:
+    def _heuristic(self, a: tuple, b: tuple) -> int:
         """
         A* - оценка расстояния между точками
-
         """
         # Формула: |x1-x2| + |y1-y2|
         return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
     def _reconstruct_path(
         self,
-        came_from: Dict[Tuple[int, int], Tuple[int, int]],
-        current: Tuple[int, int]
-    ) -> List[Tuple[int, int]]:
+        came_from: dict,
+        current: tuple
+    ) -> list:
         """
         Восстановить путь из словаря
         """

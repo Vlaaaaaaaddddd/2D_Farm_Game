@@ -1,5 +1,3 @@
-from typing import Optional, Tuple
-
 from game.core.commands.base import Command
 from game.config.enums import CellType
 from game.core.interfaces import IWorld
@@ -26,20 +24,15 @@ class MoveCommand(Command):
     """Команда перемещения игрока"""
 
     def __init__(
-        self,
-        player: Player,
-        world: IWorld,
-        dx: int,
-        dy: int,
-        npcs: list | None = None,
-    ):
+        self, player: Player, world: IWorld, dx: int, dy: int, npcs = None):
+
         self.player = player
         self.world = world
         self.dx = dx
         self.dy = dy
-        self.npcs = npcs or []
+        self.npcs = npcs
 
-    def execute(self) -> Optional[Tuple[bool, str]]:
+    def execute(self) -> tuple:
         npcs_map = {(npc.x, npc.y): npc for npc in self.npcs}
         self.player.move(self.dx, self.dy, self.world, npcs_map)
         return None
@@ -47,25 +40,25 @@ class MoveCommand(Command):
 
 class PlaceBuildingCommand(PlayerWorldCommand):
     """Строительство"""
-    def execute(self) -> Optional[Tuple[bool, str]]:
+    def execute(self) -> tuple:
         return self.player.place_building(self.world)
 
 
 class DestroyBuildingCommand(PlayerWorldCommand):
     """Убрать постройку"""
-    def execute(self) -> Optional[Tuple[bool, str]]:
+    def execute(self) -> tuple:
         return self.player.destroy_building(self.world)
 
 
 class PlantSeedCommand(PlayerWorldCommand):
     """Посадка семян"""
-    def execute(self) -> Optional[Tuple[bool, str]]:
+    def execute(self) -> tuple:
         return self.player.plant_seed(self.world)
 
 
 class ActionPrimaryCommand(PlayerWorldCommand):
     """Основное действие (пробел)"""
-    def execute(self) -> Optional[Tuple[bool, str]]:
+    def execute(self) -> tuple:
         cell = self.world.get_cell(self.player.x, self.player.y)
 
         if cell == CellType.TREE:

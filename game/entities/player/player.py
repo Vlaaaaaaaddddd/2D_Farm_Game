@@ -1,6 +1,4 @@
 import random
-from typing import Optional, Tuple
-
 from game.config.enums import CellType
 from game.config.settings import SEED_DROP_CHANCE
 from game.config.recipes import BUILD_RECIPES, PLANT_RECIPES, ShopItem
@@ -19,7 +17,7 @@ class Player:
         self._y = y
 
         self._storage = ResourceStorage()
-        self.selected_building: Optional[CellType] = None
+        self.selected_building = None
         self._trading = TradingSystem(self._storage)
 
     def to_dict(self) -> dict:
@@ -62,10 +60,10 @@ class Player:
     def has_hummer(self) -> bool:
         return self._storage.has_hummer
 
-    def buy_item(self, item: ShopItem) -> Tuple[bool, str]:
+    def buy_item(self, item: ShopItem) -> tuple:
         return self._trading.buy_item(item)
 
-    def sell_resource(self, item: ShopItem) -> Tuple[bool, str]:
+    def sell_resource(self, item: ShopItem) -> tuple:
         return self._trading.sell_resource(item)
 
     def can_buy(self, item: ShopItem) -> bool:
@@ -81,7 +79,7 @@ class Player:
         world: IWorld,
         npcs_map: dict,
     ) -> bool:
-        """Перемещение игрока"""
+
         new_x = self._x + dx
         new_y = self._y + dy
 
@@ -101,7 +99,7 @@ class Player:
         self._y = new_y
         return True
 
-    def chop_tree(self, world: IWorld) -> Tuple[bool, str]:
+    def chop_tree(self, world: IWorld) -> tuple:
         """Срубить дерево"""
         cell = world.get_cell(self._x, self._y)
         if cell != CellType.TREE:
@@ -115,7 +113,7 @@ class Player:
             return True, Messages.TREE_CHOPPED_WITH_SEEDS
         return True, Messages.TREE_CHOPPED
 
-    def harvest_crop(self, world: IWorld) -> Tuple[bool, str]:
+    def harvest_crop(self, world: IWorld) -> tuple:
         """Собрать урожай"""
         cell = world.get_cell(self._x, self._y)
         if cell in (CellType.STAGE_1, CellType.STAGE_2, CellType.STAGE_3):
@@ -134,7 +132,7 @@ class Player:
             return True, Messages.CROP_HARVESTED.format(harvested)
         return True, Messages.CROP_HARVESTED_SINGULAR.format(harvested)
 
-    def place_building(self, world: IWorld) -> Tuple[bool, str]:
+    def place_building(self, world: IWorld) -> tuple:
         """Установить выбранную постройку"""
         if not self.selected_building:
             return False, Errors.NO_BUILDING_SELECTED
@@ -161,7 +159,7 @@ class Player:
         self._storage.seeds -= recipe.cost_seeds
         return True, Messages.PLOT_BUILT.format(recipe.name)
     
-    def destroy_building(self, world: IWorld) -> Tuple[bool, str]:
+    def destroy_building(self, world: IWorld) -> tuple:
         """Уничтожить постройку"""
         cell = world.get_cell(self._x, self._y)
         if cell not in BUILD_RECIPES:
@@ -170,7 +168,7 @@ class Player:
         return True, Messages.DESTROYED
 
 
-    def plant_seed(self, world: IWorld) -> Tuple[bool, str]:
+    def plant_seed(self, world: IWorld) -> tuple:
         """Посадить семя"""
         cell = world.get_cell(self._x, self._y)
         if cell != CellType.FARM_PLOT:

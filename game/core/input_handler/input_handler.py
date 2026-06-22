@@ -1,4 +1,3 @@
-from typing import Optional, Tuple
 import pygame
 
 from game.config import GameState, PauseMenuAction, GAME_KEYBINDS, TOGGLE_STATE_KEY, COMMAND_SFX
@@ -46,7 +45,7 @@ class InputHandler:
         self.on_toggle_music = on_toggle_music
         self.intro_cutscene = intro_cutscene
         self.event_manager = event_manager
-        self.npcs = npcs or []
+        self.npcs = npcs
         self.sound_manager = sound_manager
 
         # Реестр команд
@@ -67,18 +66,15 @@ class InputHandler:
         self.registry.register("plant_seed", lambda: PlantSeedCommand(self.player, self.world))
         self.registry.register("action_primary", lambda: ActionPrimaryCommand(self.player, self.world))
 
-    def _add_event_from_result(self, result: Optional[Tuple[bool, str]]) -> None:
+    def _add_event_from_result(self, result) -> None:
         """Добавить событие по результату действия"""
         if not isinstance(result, tuple) or len(result) < 2:
             return
         event_type = "success" if result[0] else "error"
         self.event_manager.add(result[1], event_type)
 
-    def _play_result_sfx(
-        self,
-        result: Optional[Tuple[bool, str]],
-        command_key: str | None = None,
-    ) -> None:
+    def _play_result_sfx(self, result, command_key = None ) -> None:
+
         if not isinstance(result, tuple) or len(result) < 2:
             return
         if result[0]:
@@ -88,7 +84,7 @@ class InputHandler:
         else:
             self.sound_manager.play("error")
 
-    def _merchants(self) -> list[Merchant]:
+    def _merchants(self) -> list:
         return [npc for npc in self.npcs if isinstance(npc, Merchant)]
 
     def handle_event(self, event: pygame.event.Event, state: GameState) -> None:
@@ -141,8 +137,6 @@ class InputHandler:
             return
 
         merchants = self._merchants()
-        if not merchants:
-            return
 
         merchant = min(merchants, key=lambda m: m.distance_to(self.player))
         success, message = merchant.try_open_shop(self.player)

@@ -20,6 +20,7 @@ class PerlinNoise:
         """Линейная интерполяция"""
         return a + t * (b - a)
     def _gradient(self, hash_value: int, x: float, y: float) -> float:
+        # Упрощение скалярного произведения для сетки 
         h = hash_value & 3
         u = x if h<2 else y
         v = y if h<2 else x
@@ -27,20 +28,24 @@ class PerlinNoise:
 
     def _noise(self, x: float, y: float) -> float:
         """Базовый шум для одной октавы"""
+        # Округление координат
         X = int(math.floor(x)) & 255
         Y = int(math.floor(y)) & 255
 
+        # Удаленность от левого нижнего угла
         xf = x - math.floor(x)
         yf = y - math.floor(y)
 
-        u = self._fade(xf)
-        v = self._fade(yf)
+        u = self._fade(xf) # Сглаживание для x
+        v = self._fade(yf) # Сглаживание для yЫ
 
-        aa = self.p[self.p[X] + Y]
+        # Получаем уникальные значения для четырех углов
+        aa = self.p[self.p[X] + Y] #Хеш левого нижнего угла
         ab = self.p[self.p[X] + Y + 1]
-        ba = self.p[self.p[X + 1] + Y]
+        ba = self.p[self.p[X + 1] + Y] #Хеш правого нижнего угла
         bb = self.p[self.p[X + 1] + Y + 1]
 
+        # Склеиваем углы и стороны
         x1 = self._lerp(u, self._gradient(aa, xf, yf), self._gradient(ba, xf - 1, yf))
         x2 = self._lerp(u, self._gradient(ab, xf, yf - 1), self._gradient(bb, xf - 1, yf - 1))
         

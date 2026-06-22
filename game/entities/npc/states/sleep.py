@@ -2,18 +2,14 @@ import random
 from game.core.fsm import State
 from game.config.settings import MERCHANT_SLEEP_MIN, MERCHANT_SLEEP_MAX
 from game.config.enums import WeatherType
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from game.entities.npc.merchant import Merchant
 
 
 class SleepState(State):
     """
-    Состояние. Торговец спит в точке спавна
+    Торговец спит в точке спавна
     """
 
-    def __init__(self, merchant: "Merchant"):
+    def __init__(self, merchant):
         self.merchant = merchant
         self.sleep_timer = 0
 

@@ -5,7 +5,7 @@ from game.world import World
 
 @pytest.fixture
 def mock_world():
-    """Возвращает фейковый мир, чтобы не загружать реальные ресурсы"""
+    """Создаем фейковый мир"""
     return MagicMock(spec=World)
 
 @pytest.fixture

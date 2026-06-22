@@ -1,6 +1,5 @@
 import math
 import random
-from typing import TypedDict
 
 from game.config import (
     CRACK_LSYSTEM_AXIOM,
@@ -35,7 +34,7 @@ class CrackGraphGenerator:
     def _interpret(
         self,
         commands: str,
-        start: tuple[float, float],
+        start: tuple,
         angle: float,
         length: float,
         root_id: int,
@@ -49,7 +48,7 @@ class CrackGraphGenerator:
         x, y = start
         depth = 1
         segments = []
-        stack: list[tuple[float, float, float, float, int]] = []
+        stack = []
         apply_branch_scale = False
 
         for char in commands:

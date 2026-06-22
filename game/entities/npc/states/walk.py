@@ -1,5 +1,4 @@
 import random
-from typing import TYPE_CHECKING, List, Tuple
 
 from game.core.boids import clamp_boid_offset
 from game.entities.npc.states.base_move_state import BaseMoveState
@@ -9,26 +8,25 @@ from game.config.settings import (
     MERCHANT_MOVE_INTERVAL,
     WORLD_WIDTH_CELLS,
     WORLD_HEIGHT_CELLS,
+    MERCHANT_RANDOM_POINTS
 )
 
-if TYPE_CHECKING:
-    from game.entities.npc.merchant import Merchant
 
 
 class MerchantWalkState(BaseMoveState):
     """Торговец идёт по случайному маршруту"""
 
-    def __init__(self, merchant: "Merchant"):
+    def __init__(self, merchant):
         super().__init__(merchant, MERCHANT_MOVE_INTERVAL)
-        self.route: List[Tuple[int, int]] = []
+        self.route = []
         self.waypoint_index: int = 0
 
-    def enter(self, **kwargs) -> None:
+    def enter(self) -> None:
         super().reset_movement()
         self.waypoint_index = 0
         self.route = []
 
-        num_points = random.randint(3, 5)
+        num_points = MERCHANT_RANDOM_POINTS
         while len(self.route) < num_points:
             x, y = self._random_waypoint()
             if self.npc.world.get_cell(x, y) != CellType.STONE:
@@ -37,7 +35,7 @@ class MerchantWalkState(BaseMoveState):
         self.route.append(self.npc.sleep_point)
         self._find_path_to_next_waypoint()
 
-    def _random_waypoint(self) -> Tuple[int, int]:
+    def _random_waypoint(self) -> tuple:
         x = random.randint(0, WORLD_WIDTH_CELLS - 1)
         y = random.randint(0, WORLD_HEIGHT_CELLS - 1)
 
@@ -57,7 +55,7 @@ class MerchantWalkState(BaseMoveState):
             self.npc.fsm.set_state("sleep")
 
     def on_path_end(self) -> None:
-        """Логика перехода к следующей точке или ко сну."""
+        """Логика перехода к следующей точке или ко сну"""
         self.waypoint_index += 1
         if self.waypoint_index >= len(self.route):
             self.npc.fsm.set_state("sleep")
@@ -69,7 +67,7 @@ class MerchantWalkState(BaseMoveState):
         self.move_to(target)
 
     def exit(self) -> None:
-        """Вызывается при выходе из состояния."""
+        """Вызывается при выходе из состояния"""
         self.route.clear()
         self.waypoint_index = 0
         super().reset_movement()

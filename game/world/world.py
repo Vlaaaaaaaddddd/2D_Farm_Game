@@ -20,8 +20,8 @@ class World:
     def __init__(self, generate_new: bool = True):
         self._rows = WORLD_HEIGHT_CELLS
         self._cols = WORLD_WIDTH_CELLS
-        self._grid: list[list[CellType]] = []
-        self._plant_age: list[list[int]] = []
+        self._grid = []
+        self._plant_age = []
         self.active_crops = set()  # Активные грядки
         self.protectors = []  # Защитники грядок
         if generate_new:

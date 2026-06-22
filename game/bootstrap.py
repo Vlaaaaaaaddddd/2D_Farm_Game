@@ -1,7 +1,5 @@
 """Сборка игровой сессии: связывание мира, сущностей и UI."""
 from dataclasses import dataclass
-from typing import Callable
-
 import pygame
 
 from game.config import (
@@ -36,7 +34,7 @@ class GameSession:
 
 def build_game_session(
     screen: pygame.Surface,
-    on_state_change: Callable[[GameState], None],
+    on_state_change,
     pause_menu,
     on_save,
     on_toggle_music,

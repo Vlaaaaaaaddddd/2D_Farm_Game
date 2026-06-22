@@ -24,7 +24,7 @@ class MerchantGroup:
         for merchant, data in zip(self.merchants, data_list):
             merchant.from_dict(data)
 
-    @staticmethod
+    @staticmethod # нужен, чтобы метод можно было применить до появления стаи
     def create(world, weather) -> "MerchantGroup":
         steering = BoidSteering(
             separation_radius=MERCHANT_BOID_SEPARATION_RADIUS,

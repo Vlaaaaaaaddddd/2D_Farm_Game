@@ -10,19 +10,14 @@ from game.config.settings import (
     BIRD_PROTECTION_RADIUS,
     BIRD_BOID_TARGET_OFFSET_CLAMP,
 )
-from typing import TYPE_CHECKING, List, Tuple, Optional
-
-if TYPE_CHECKING:
-    from game.entities.npc.pest_bird import PestBird
-
 
 class BirdWalkState(BaseMoveState):
     """Птица ищет случайную точку и параллельно высматривает грядки"""
 
-    def __init__(self, bird: "PestBird"):
+    def __init__(self, bird):
         super().__init__(bird, BIRD_MOVE_INTERVAL)
     
-    def enter(self, **kwargs) -> None:
+    def enter(self, ) -> None:
         """Выбор случайной точки"""
         self._generate_random_path()
     
@@ -45,7 +40,7 @@ class BirdWalkState(BaseMoveState):
         else:
             self.npc.fsm.set_state("idle", duration=5)
     
-    def _find_target_plot(self) -> Optional[Tuple[int, int]]:
+    def _find_target_plot(self) -> tuple:
         """Ищет ближайшую незащищенную грядку"""
         active_crops = self.npc.world.active_crops
         if not active_crops:
@@ -78,7 +73,7 @@ class BirdWalkState(BaseMoveState):
 
 class BirdAttackState(BaseMoveState):
     """Птица атакует грядку, когда игрок отошел"""
-    def __init__(self, bird: "PestBird"):
+    def __init__(self, bird):
         super().__init__(bird, BIRD_MOVE_INTERVAL)
         self.target_pos = None
 

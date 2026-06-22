@@ -1,31 +1,23 @@
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from game.core.fsm.fsm import FSM
 
 
 class State(ABC):
     """
-    Базовый класс для состояний конечного автомата.
-
-    Каждое состояние должно реализовать три метода:
-    - enter: вызывается при входе в состояние
-    - update: вызывается каждый кадр, пока активно состояние
-    - exit: вызывается при выходе из состояния
+    Базовый класс для состояний конечного автомата
     """
 
     @abstractmethod
     def enter(self, **kwargs) -> None:
-        """Вызывается при входе в состояние."""
-        ...
+        """Вход в состояние"""
+        pass
 
     @abstractmethod
     def update(self) -> None:
-        """Вызывается каждый кадр."""
-        ...
+        """Обновление"""
+        pass
 
     @abstractmethod
     def exit(self) -> None:
-        """Вызывается при выходе из состояния."""
-        ...
+        """Выход из состояния"""
+        pass

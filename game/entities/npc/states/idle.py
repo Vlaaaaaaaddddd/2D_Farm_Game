@@ -1,6 +1,5 @@
 import random
 from game.core.fsm import State
-from typing import Optional
 
 class IdleState(State):
     """

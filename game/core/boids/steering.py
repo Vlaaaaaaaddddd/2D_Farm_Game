@@ -15,7 +15,8 @@ class BoidSteering:
         self.weight_alignment = weight_alignment
         self.weight_cohesion = weight_cohesion  
 
-    def separation(self, bird, flock: list) -> tuple[float, float]:
+    def separation(self, bird, flock: list) -> tuple: 
+        """Отталкивает от соседей"""
         sx, sy = 0.0, 0.0
         for other in flock:
             if other is bird:
@@ -28,7 +29,8 @@ class BoidSteering:
                 sy += dy / dist
         return sx, sy
 
-    def cohesion(self, bird, flock: list) -> tuple[float, float]:
+    def cohesion(self, bird, flock: list) -> tuple:
+        """Сплочение. Ищем центр масс"""
         xs, ys, count = 0.0, 0.0, 0
         for other in flock:
             if other is bird:
@@ -43,7 +45,8 @@ class BoidSteering:
         cx, cy = xs / count, ys / count
         return cx - bird.x, cy - bird.y
 
-    def alignment(self, bird, flock: list) -> tuple[float, float]:
+    def alignment(self, bird, flock: list) -> tuple:
+        """Выравнивание. Высчитываем средний вектор направления"""
         ax, ay, count = 0.0, 0.0, 0
         for other in flock:
             if other is bird:
@@ -57,7 +60,8 @@ class BoidSteering:
             return 0.0, 0.0
         return ax / count, ay / count
 
-    def combine(self, bird, flock: list) -> tuple[float, float]:
+    def combine(self, bird, flock: list) -> tuple:
+        """Суммируем все силы"""
         sx, sy = self.separation(bird, flock)
         cx, cy = self.cohesion(bird, flock)
         ax, ay = self.alignment(bird, flock)
@@ -68,5 +72,5 @@ class BoidSteering:
 
 
 def clamp_boid_offset(value: float, limit: int) -> int:
-    """Ограничивает смещение цели от boids."""
+    """Ограничивает смещение цели от boids"""
     return int(max(-limit, min(limit, round(value))))

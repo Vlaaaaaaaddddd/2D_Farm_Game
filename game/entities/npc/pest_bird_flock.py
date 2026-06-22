@@ -24,7 +24,7 @@ class PestBirdFlock:
         for bird, data in zip(self.birds, data_list):
             bird.from_dict(data)
 
-    @staticmethod
+    @staticmethod # нужен, чтобы метод можно было применить до появления стаи
     def create(world, weather, sound_manager) -> "PestBirdFlock":
         steering = BoidSteering(
             separation_radius=BIRD_BOID_SEPARATION_RADIUS,

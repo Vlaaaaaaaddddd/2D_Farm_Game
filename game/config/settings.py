@@ -42,7 +42,8 @@ MERCHANT_SPAWNS = [
 ]
 MERCHANT_SLEEP_MIN = 2
 MERCHANT_SLEEP_MAX = 3
-MERCHANT_MOVE_INTERVAL = 60
+MERCHANT_MOVE_INTERVAL = 40
+MERCHANT_RANDOM_POINTS = 1
 
 # Птицы-вредители
 BIRD_SPAWNS = [
@@ -81,7 +82,7 @@ FOREST_SPREAD_INTERVAL = 480
 FOREST_SPREAD_RANGE = 2
 
 # Шансы действий
-SEED_DROP_CHANCE = 0.5
+SEED_DROP_CHANCE = 0.3
 
 #Расстояния 
 SPAWN_SAFE_RADIUS = 1
@@ -89,7 +90,7 @@ PLAYER_NEARBY_DISTANCE = 1
 
 # Погода 
 from game.config.enums import WeatherType
-WEATHER_CHANGE_INTERVAL = 100 #Как часто меняется 
+WEATHER_CHANGE_INTERVAL = 2000 #Как часто меняется 
 WEATHER_MODIFIERS = { # Какой модификатор применяется к каждому типу погоды
     WeatherType.STANDARD: 1.0,
     WeatherType.RAIN: 2.0,
@@ -121,11 +122,11 @@ WEATHER_TRANSITIONS = { #Матрица переходоов Маркова
 
     (WeatherType.STANDARD, WeatherType.RAIN): (
         [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT],
-        [0.35, 0.55, 0.10]
+        [0.30, 0.65, 0.05]
     ),
     (WeatherType.RAIN, WeatherType.RAIN): ( 
         [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT],
-        [0.65, 0.25, 0.10] 
+        [0.55, 0.35, 0.10] 
     ),
     (WeatherType.DROUGHT, WeatherType.RAIN): ( 
         [WeatherType.STANDARD, WeatherType.RAIN, WeatherType.DROUGHT],

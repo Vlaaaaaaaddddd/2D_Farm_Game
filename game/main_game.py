@@ -32,7 +32,7 @@ class Game:
         self.screen = pygame.display.set_mode(
             (SCREEN_WIDTH_CELLS * CELL, SCREEN_HEIGHT_CELLS * CELL)
         )
-        pygame.display.set_caption("Sberma Farm")
+        pygame.display.set_caption("My Little Farm")
         self.clock = pygame.time.Clock()
         self.sound_manager = SoundManager()
         self._load_music()
@@ -44,10 +44,13 @@ class Game:
         self.intro_cutscene = IntroCutscene(self.screen, INTRO_SLIDES)
 
         self.loop = GameLoop()
-        self.loop.state = GameState.MAIN_MENU
         self.fps_counter = FpsCounter()
 
+        self.loop.state = GameState.MAIN_MENU
+        
+
         pygame.key.set_repeat(INPUT_REPEAT_DELAY, INPUT_REPEAT_INTERVAL)
+        
     @property
     def session(self): return self.loop.session
 

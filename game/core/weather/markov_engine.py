@@ -1,23 +1,20 @@
 import random
-from typing import Generic, TypeVar
 
-T = TypeVar('T')
-
-class MarkovEngine(Generic[T]):
+class MarkovEngine:
     """
     Универсальный движок Цепей Маркова К-го порядка
     """
-    def __init__(self, transition_matrix: dict[tuple[T, ...], tuple[list[T], list[float]]], order: int = 1):
+    def __init__(self, transition_matrix: dict, order: int = 1):
         self._matrix = transition_matrix
         self._order = order
         
 
-    def get_next_state(self, current_history: tuple[T, ...]) -> T:
+    def get_next_state(self, current_history: tuple):
         """Возвращает следующее случайное состояние на основе переданной истории"""
         population, weights = self._matrix[current_history]
         return random.choices(population, weights=weights, k=1)[0]
 
-    def predict_future_distribution(self, current_history: tuple[T, ...], steps: int) -> dict[T, float]:
+    def predict_future_distribution(self, current_history: tuple, steps: int) -> dict:
         """
         Аналитическое прогнозирование
         """

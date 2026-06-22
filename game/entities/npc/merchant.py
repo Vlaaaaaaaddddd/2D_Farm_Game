@@ -1,4 +1,4 @@
-from typing import Tuple, TYPE_CHECKING
+from typing import TYPE_CHECKING
 
 from game.entities.npc.base import NPC
 from game.config.errors import Errors
@@ -6,20 +6,15 @@ from game.entities.npc.states import IdleState, MerchantWalkState, SleepState
 from game.core.pathfinding import PathFinder
 from game.config.settings import PLAYER_NEARBY_DISTANCE
 
-if TYPE_CHECKING:
-    from game.core.interfaces import IWorld
-    from game.entities import Player
-
-
 class Merchant(NPC):
     """
     NPC Торговец
     """
 
-    def __init__(self, x: int, y: int, world: "IWorld", weather_system):
+    def __init__(self, x: int, y: int, world, weather_system):
         super().__init__(x, y)
 
-        self._sleep_point: Tuple[int, int] = (x, y)
+        self._sleep_point = (x, y)
         self.world = world
         self.weather_system = weather_system
         self.pathfinder = PathFinder(world)
@@ -45,8 +40,6 @@ class Merchant(NPC):
 
     def from_dict(self, data: dict) -> None:
         self.set_cell(data["x"], data["y"])
-
-
         state_name = data["state"]
         kwargs = {}
         if state_name == "sleep" and "sleep_timer" in data:
@@ -58,11 +51,11 @@ class Merchant(NPC):
 
 
     @property
-    def sleep_point(self) -> Tuple[int, int]:
+    def sleep_point(self) -> tuple:
         """Точка спавна (откуда начинает и куда возвращается)"""
         return self._sleep_point
 
-    def is_player_nearby(self, player: "Player", distance: int = 1) -> bool:
+    def is_player_nearby(self, player, distance: int = 1) -> bool:
         """
         Проверить, что игрок рядом
         """
@@ -74,7 +67,7 @@ class Merchant(NPC):
         return True
 
 
-    def try_open_shop(self, player) -> Tuple[bool, str]:
+    def try_open_shop(self, player) -> tuple:
         """Проверка условий для открытия магазина"""
         if not self.is_player_nearby(player, PLAYER_NEARBY_DISTANCE):
             return False, Errors.MERCHANT_TOO_FAR

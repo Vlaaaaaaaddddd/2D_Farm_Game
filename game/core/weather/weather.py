@@ -16,7 +16,7 @@ class WeatherSystem:
         self.engine = MarkovEngine(WEATHER_TRANSITIONS, order=2)
 
         self.current_state = WeatherType.STANDARD
-        self._history: tuple[WeatherType, WeatherType] = (WeatherType.STANDARD, WeatherType.STANDARD)
+        self._history: tuple = (WeatherType.STANDARD, WeatherType.STANDARD)
 
         self._current_duration = 1
 

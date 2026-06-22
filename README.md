@@ -1,12 +1,12 @@
 # SberMA Farm
 
-2D-ферма на Pygame — учебный инди-проект по программированию.
+Игра, симулятор фермы с видом сверху. Учебный проект
 
 ## Описание
 
-Игрок исследует сеточное поле: рубит деревья, строит грядки и пугала, сажает семена и собирает урожай. Ресурсы можно покупать и продавать у **трёх NPC-торговцев** на карте (**TAB** открывает магазин у ближайшего). Погода влияет на рост культур и скорость NPC; в засуху на экране появляются трещины (L-system).
+Игрок исследует сеточное поле: рубит деревья, строит грядки и пугала, сажает семена и собирает урожай. Ресурсы можно покупать и продавать у **NPC-торговцев** на карте. Погода влияет на рост культур и скорость NPC.
 
-**Стая вредительных птиц** (3 NPC) бродит по карте, ищет незащищённые грядки и портит урожай. Поведение стаи строится на **Boids** (separation, cohesion, alignment). Торговцы при прогулке используют Boids с **отдельными настройками** — в основном separation, чтобы не сбиваться в одну точку. От птиц спасают пугало и близость игрока.
+**Стая вредительных птиц** бродит по карте, ищет незащищённые грядки и портит урожай.
 
 ## Запуск
 
@@ -14,16 +14,12 @@
 pip install -r requirements.txt
 python main.py
 ```
-
 Требования: Python 3.10+, Pygame 2.5+.
 
-Фоновая музыка (опционально): положите `background.mp3` в `game/assets/sounds/`. Если файла нет, игра запустится без звука.
 
 ## Управление
 
-Привязки в режиме поля — `game/config/keybinds.py`. Меню — `game/ui/menus/`.
-
-### Поле (`GameState.GAME`)
+### Поле
 
 | Клавиша | Действие |
 |---------|----------|
@@ -56,7 +52,7 @@ python main.py
 ## Игровой цикл
 
 1. Рубите деревья → дерево и с шансом семена.
-2. В меню **B** выберите грядку → **F** на пустой клетке (нужна мотыга и ресурсы).
+2. В меню **B** выберите грядку → **F** на пустой клетке (нужна мотыга или молоток и ресурсы).
 3. **S** на грядке — посадка; растение проходит стадии роста до зрелости (скорость зависит от погоды).
 4. **SPACE** на зрелой культуре — сбор урожая.
 5. **TAB** у торговца — покупка инструментов и продажа лишнего.
@@ -64,71 +60,93 @@ python main.py
 
 Баланс, спавны, Boids и погода настраиваются в `game/config/settings.py`.
 
-## Алгоритмы
+## Архитектура
 
+Проект построен по принципу **слоистой архитектуры** с явным разделением модели, логики и представления.
+
+### Поведение NPC (FSM)
+
+Каждый NPC наследует `NPC` и получает свой **конечный автомат** (`core/fsm/`):
+
+| NPC | Состояния | Алгоритмы внутри состояний |
+|-----|-----------|---------------------------|
+| **Merchant** | sleep → walk → idle | A* к точкам маршрута, Boids через `MerchantGroup` |
+| **PestBird** | walk → attack → idle | A* к грядкам, Boids через `PestBirdFlock` |
+
+
+### Ввод игрока
+Действия на поле оформлены как **команды** (`core/commands/`):
+
+
+### Абстракции (Protocol)
+
+`core/interfaces/protocols.py` задаёт контракты для слабой связанности:
+
+| Protocol | Реализации | Зачем |
+|----------|-----------|-------|
+| `IWorld` | `World` | Pathfinding, команды, NPC не зависят от конкретного мира |
+| `IPlayer` / `IStorage` | `Player` / `ResourceStorage` | UI и торговля читают инвентарь через интерфейс |
+| `IProtector` | `Player`, `Scarecrow` | Защита грядок от птиц |
+| `IPushable` | `NPC` | Цепочка толкания при движении игрока |
+| `IEventManager` | `EventManager` | Обратная связь без привязки к Pygame |
+| `IStateHandler` | `Game._set_state` | Смена `GameState` из ввода |
+
+## Алгоритмы
 | Алгоритм | Сложность | Где | Назначение |
 |----------|-----------|-----|------------|
 | **A\*** | лёгкий | `core/pathfinding/astar.py` | Путь торговца и птиц по сетке |
-| **Markov chain** | средний | `core/weather/markov_engine.py` | Переходы между типами погоды |
-| **Perlin noise** | сложный | `core/perlin_noise/perlin_noise.py` | Генерация ландшафта (камень, деревья) |
-| **L-system** | средний | `core/weather/crack_graph.py` | Трещины на экране в засуху |
-| **Boids** | сложный | `core/boids/` | Стая птиц и группа торговцев (разные параметры в `settings.py`) |
 | **deltaTime** | лёгкий | `main_game.py`, `game_loop.py` | Время кадра для FPS-счётчика |
 | **Circular buffer (FPS)** | лёгкий | `core/debug/fps_counter.py` | Сглаженный FPS в HUD |
+| **Markov chain** | средний | `core/weather/markov_engine.py` | Переходы между типами погоды |
+| **L-system** | средний | `core/weather/crack_graph.py` | Трещины на экране в засуху |
+| **Boids** | средний | `core/boids/` | Стая птиц и группа торговцев |
+| **Perlin noise** | сложный | `core/perlin_noise/perlin_noise.py` | Генерация ландшафта (камень, деревья) |
 
-### Boids — как подключено
 
-**Птицы** (`BIRD_BOID_*` в `settings.py`):
-- **Сборка** — `entities/npc/pest_bird_flock.py`
-- **Выбор цели** — `entities/npc/states/bird_states.py`
-- **Развод** — `BirdFlock.apply()` в `game_loop.py`
-
-**Торговцы** (`MERCHANT_BOID_*` — сильнее separation, без cohesion):
-- **Сборка** — `entities/npc/merchant_group.py`
-- **Точки маршрута** — `entities/npc/states/walk.py` (`MerchantWalkState`)
-- **Развод** — `merchant_group.boids.apply()` в `game_loop.py`
-
-**Общее:** alignment через `last_dx` / `last_dy` в `base_move_state.py`; `clamp_boid_offset()` в `core/boids/steering.py`.
 
 ## Структура проекта
 
 ```
 SberMA_game/
-├── main.py                 # Точка входа
+├── main.py                 # Точка входа → Game().run()
 ├── requirements.txt
 ├── pytest.ini
 ├── README.md
 │
 ├── game/
 │   ├── __init__.py         # Реэкспорт Game
-│   ├── main_game.py        # Класс Game: pygame, окно, dt, FPS, ввод, отрисовка
-│   ├── bootstrap.py        # Сборка GameSession (composition root)
-│   ├── game_loop.py        # Тик симуляции (мир, погода, NPC, стая)
+│   ├── main_game.py        # Game: Pygame, главный цикл, сохранение, музыка
+│   ├── bootstrap.py        # Composition root → GameSession
+│   ├── game_loop.py        # Тик симуляции (мир, погода, NPC, Boids)
+│   ├── save_system.py      # JSON-сериализация сессии (savegame.json)
 │   │
-│   ├── core/
-│   │   ├── input_handler/  # Обработка клавиатурного ввода
+│   ├── core/               # Инфраструктура без UI
+│   │   ├── input_handler/  # Маршрутизация ввода по GameState
 │   │   ├── fsm/            # Конечный автомат для NPC
 │   │   ├── pathfinding/    # A* по сетке
 │   │   ├── perlin_noise/   # Генерация шума Перлина
 │   │   ├── boids/          # BoidSteering, BirdFlock
-│   │   ├── commands/       # Command + Registry для ввода в поле
+│   │   ├── commands/       # Command + Registry для действий на поле
 │   │   ├── debug/          # FpsCounter (кольцевой буфер)
-│   │   ├── interfaces/     # Protocol-интерfaces (IWorld, IProtector, …)
+│   │   ├── interfaces/     # Protocol-интерфейсы (IWorld, IProtector, …)
+│   │   ├── audio.py        # SoundManager — SFX
 │   │   └── weather/        # WeatherSystem, Markov, crack_graph (L-system)
 │   │
-│   ├── entities/
-│   │   ├── player/
+│   ├── entities/           # Доменные объекты
+│   │   ├── player/         # Player + действия на клетках
 │   │   ├── systems/        # ResourceStorage, TradingSystem
-│   │   ├── buildings/      # Scarecrow
-│   │   └── npc/            # NPC, Merchant, MerchantGroup, PestBird, PestBirdFlock + states/
+│   │   ├── buildings/      # Scarecrow (IProtector)
+│   │   └── npc/            # NPC, Merchant, MerchantGroup, PestBird, PestBirdFlock
+│   │       └── states/     # sleep, walk, idle, bird_states, base_move_state
 │   │
 │   ├── world/
-│   │   └── world.py        # Сетка, рост, лес, защита грядок
+│   │   └── world.py        # Сетка, рост, лес, active_crops, protectors
 │   │
-│   ├── ui/
-│   │   ├── renderers/      # Renderer, world, entities, weather
-│   │   ├── menus/          # MerchantMenu, BuildMenu
-│   │   └── camera.py       # Камера и deadzone
+│   ├── ui/                 # Представление
+│   │   ├── renderers/      # Renderer (фасад), world, entities, weather, textures
+│   │   ├── menus/          # MainMenu, PauseMenu, BuildMenu, MerchantMenu
+│   │   ├── camera.py       # Камера и deadzone
+│   │   └── intro_cutscene.py
 │   │
 │   ├── config/
 │   │   ├── settings.py     # Сетка, FPS, баланс, погода, спавны, Boids
@@ -152,31 +170,27 @@ SberMA_game/
 │       ├── test_npc_push.py
 │       ├── test_pathfinder.py
 │       ├── test_perlin_noise.py
+│       ├── test_player_save.py
 │       ├── test_trading_system.py
 │       ├── test_world_generation.py
 │       └── test_world_plants.py
 ```
 
-## Архитектура
-
-| Компонент | Описание |
-|-----------|----------|
-| **Game** | Обёртка pygame: окно, clock, `dt`, FPS-счётчик, события, `GameLoop`, `Renderer` |
-| **bootstrap** | Composition root: сборка `GameSession` (мир, игрок, UI, NPC, стая, ввод) |
-| **GameLoop** | Симуляция по тикам; обновление торговцев и птиц, `Boids.apply()` для обеих групп |
-| **World** | Сетка клеток, рост растений, распространение леса, `active_crops`, `protectors` |
-| **Player** | Позиция, действия; `ResourceStorage`, `TradingSystem`; защитник грядок |
-| **MerchantGroup** | Три торговца + `BirdFlock`; TAB к ближайшему |
-| **Merchant** | NPC с FSM (sleep / walk / idle), A*, Boids в маршруте |
-| **PestBirdFlock** | Сборка стаи: список птиц + `BirdFlock`; каждая птица знает `flock` |
-| **PestBird** | NPC-вредитель, FSM (walk / attack / idle), A*, Boids при выборе цели |
-| **Scarecrow** | Защитник грядок с радиусом |
-| **FSM** | Состояния NPC (паттерн «Состояние») |
-| **PathFinder (A\*)** | Путь по сетке; непроходимы камни и границы |
-| **Command + Registry** | Ввод в поле: `MoveCommand`, `PlaceBuildingCommand`, `ActionPrimaryCommand`, … |
-| **Renderer** | Фасад: мир, сущности, HUD (ресурсы + FPS), события, погода |
+## Ключевые компоненты
+| Компонент | Роль |
+|-----------|------|
+| **Game** | Обёртка Pygame: окно, clock, `dt`, FPS, события, делегирование в `GameLoop` и `Renderer` |
+| **bootstrap / GameSession** |единая сборка всех зависимостей сессии |
+| **GameLoop** | Симуляция по тикам|
+| **World** | Сетка клеток, рост растений, распространение леса |
+| **Player** | Позиция, действия; системы игрока; защитник грядок |
+| **MerchantGroup** | Четыре торговца + `BirdFlock`; TAB к ближайшему |
+| **PestBirdFlock** | Сборка стаи: список птиц + `BirdFlock` |
+| **InputHandler** | Маршрутизация ввода: меню, пауза, команды на поле |
+| **CommandRegistry** | Реестр команд игрока |
+| **Renderer** | Фасад: мир, сущности, HUD, события, погода, меню |
 | **WeatherSystem** | Смена погоды (Markov), модификаторы роста и скорости NPC, трещины |
-| **FpsCounter** | Скользящее среднее FPS за последние 60 кадров |
+| **SaveSystem** | Сохранение/загрузка |
 
 ## Тесты
 
@@ -185,20 +199,10 @@ pip install pytest
 pytest
 ```
 
-47 тестов: pathfinder, Perlin, Markov, L-system (трещины), торговля, торговец, мир, game loop, толкание NPC и др. (`game/tests/`).
+50 тестов: pathfinder, Perlin, Markov, L-system (трещины), торговля, торговец, мир, game loop, толкание NPC, сериализация игрока и др. (`game/tests/`).
 
 ## Технологии
 
 - Python 3.10+
 - Pygame ≥ 2.5
 - pytest (разработка)
-
-## Паттерны и принципы
-
-- **SRP / композиция** — ресурсы и торговля в `entities/systems/`
-- **Command** — команды для действий игрока на поле (`core/commands/`)
-- **FSM** — поведение NPC (торговец и птицы)
-- **Facade** — `Renderer`
-- **Protocol** — абстракции в `core/interfaces/`
-- **Dependency Injection** — зависимости собираются в `bootstrap.build_game_session()`
-- **Model / View** — логика в `world` / `entities` / `core`, отрисовка в `ui/`

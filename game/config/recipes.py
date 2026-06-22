@@ -32,20 +32,18 @@ class PlantRecipe:
 
 # ТОВАРЫ В МАГАЗИНЕ
 SHOP_ITEMS = [
-    ShopItem(name="Семена (3 шт)", item_type="buy", resource=ResourceType.SEEDS, amount=1000, cost=0),
-    ShopItem(name="Дерево (2 шт)", item_type="buy", resource=ResourceType.WOOD, amount=1000, cost=0),
-    ShopItem(name="Мотыга", item_type="buy", resource=ResourceType.HOE, amount=1, cost=0),
-    ShopItem(name="Молоток", item_type="buy", resource=ResourceType.HUMMER, amount=1, cost=0),
+    ShopItem(name="Семена (3 шт)", item_type="buy", resource=ResourceType.SEEDS, amount=3, cost=10),
+    ShopItem(name="Дерево (2 шт)", item_type="buy", resource=ResourceType.WOOD, amount=2, cost=10),
+    ShopItem(name="Мотыга", item_type="buy", resource=ResourceType.HOE, amount=1, cost=30),
+    ShopItem(name="Молоток", item_type="buy", resource=ResourceType.HUMMER, amount=1, cost=100),
     ShopItem(name="Продать дерево (1 шт)", item_type="sell", resource=ResourceType.WOOD, amount=1, price=3),
     ShopItem(name="Продать семена (1 шт)", item_type="sell", resource=ResourceType.SEEDS, amount=1, price=2),
 ]
 
 # СТРОИТЕЛЬСТВА
 BUILD_RECIPES = {
-    CellType.FARM_PLOT: BuildRecipe(name="Грядка", cost_wood=3, cost_seeds=0, cell_type=CellType.FARM_PLOT),
-    CellType.SCARECROW: BuildRecipe(name="Пугало", cost_wood=5, cost_seeds=3, cell_type=CellType.SCARECROW),
-    # CellType.FENCE: BuildRecipe(name="Забор", cost_wood=4, cost_seeds=0, cell_type=CellType.FENCE),
-
+    CellType.FARM_PLOT: BuildRecipe(name="Грядка", cost_wood=15, cost_seeds=0, cell_type=CellType.FARM_PLOT),
+    CellType.SCARECROW: BuildRecipe(name="Пугало", cost_wood=30, cost_seeds=20, cell_type=CellType.SCARECROW),
 }
 
 # ПОСАДКИ
